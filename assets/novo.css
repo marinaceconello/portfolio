@@ -19,7 +19,7 @@
 .pg-novo{ background:var(--bg-novo); color:var(--texto-novo); font-family:'GlacialIndifference',sans-serif; font-size:var(--t-corpo); line-height:1; }
 .pg-novo a{ color:inherit; text-decoration:none; }
 .pg-novo .icone-rede{ display:inline-flex; align-items:center; justify-content:center; height:var(--t-icone); color:var(--texto-novo); transition:color .3s ease-out, transform .2s ease-out; }
-.pg-novo .icone-rede:hover{ color:var(--azul-novo); transform:translateY(-4px); }
+.pg-novo .icone-rede:hover{ color:var(--azul-novo); transform:scale(1.12); }
 .pg-novo .icone-rede svg{ height:var(--t-icone); width:var(--t-icone); }
 .pg-novo .icone-rede .txt{ font-family:'GlacialIndifference'; font-weight:700; font-size:var(--t-icone); line-height:1; letter-spacing:-0.02em; }
 
@@ -60,8 +60,8 @@
 .pg-sobre .cartao .sobre-intro{ margin:48px 0 0; text-align:justify; line-height:.97; letter-spacing:-0.02em; font-size:var(--t-corpo); color:var(--roxo-cartao); }
 .pg-sobre .cartao .sobre-col-texto h2{ margin:64px 0 0; font-size:var(--t-sub); }
 .formacoes{ margin:24px 0 0; display:flex; flex-direction:column; gap:24px; }
-.formacao{ all:unset; box-sizing:border-box; cursor:pointer; display:flex; align-items:center; gap:32px; padding:16px; margin:-16px; border-radius:32px; background:transparent; transition:background .25s ease-out; font-size:var(--t-corpo); line-height:1; color:var(--roxo-cartao); }
-.formacao:hover,.formacao:focus-visible{ background:rgba(26,0,65,.12); outline:none; }
+.formacao{ all:unset; box-sizing:border-box; cursor:pointer; display:flex; align-items:center; gap:32px; padding:12px 16px; margin:-12px -16px; border-radius:32px; background:transparent; transition:none; font-size:var(--t-corpo); line-height:1; color:var(--roxo-cartao); }
+.formacao:hover,.formacao:focus-visible{ background:rgba(26,0,65,.12); outline:none; transition:background .25s ease-out; }
 .formacao img{ width:104px; height:104px; border-radius:24px; object-fit:cover; flex:none; display:block; }
 .formacao .txt-form{ display:flex; flex-direction:column; gap:8px; }
 .formacao .txt-form b{ font-weight:700; }
@@ -73,7 +73,7 @@
 .sobre-foto-wrap .sobre-foto.piscando{ opacity:0; transition:none; }
 .sobre-foto-wrap .sobre-foto.piscando.ativa{ opacity:1; }
 .pg-sobre .icone-rede{ color:var(--roxo-cartao); }
-.pg-sobre .icone-rede:hover{ color:#fff; }
+.pg-sobre .icone-rede:hover{ color:#4A2A9E; }
 
 @media (max-width:1759px){
   .pg-sobre{ --fora:96px; --dentro:96px; --foto:400px; --vao:64px; }
@@ -170,6 +170,16 @@
 .cert-caixa{ position:relative; display:inline-block; max-width:min(1200px,100%); max-height:100%; transform:scale(.96); transition:transform .25s ease-out; }
 .cert-overlay.aberto .cert-caixa{ transform:scale(1); }
 .cert-caixa img{ display:block; max-width:100%; max-height:calc(100vh - 96px); border-radius:16px; box-shadow:0 32px 96px rgba(0,0,0,.5); }
-.cert-fechar{ all:unset; position:absolute; top:16px; right:16px; width:48px; height:48px; border-radius:50%; box-sizing:border-box; background:var(--x-fundo,rgba(10,0,34,.7)); color:var(--x-cor,#fff); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:transform .2s ease-out, opacity .2s ease-out; }
+.cert-fechar{ all:unset; position:absolute; top:16px; right:16px; width:48px; height:48px; border-radius:50%; box-sizing:border-box; background:none; color:var(--x-cor,#fff); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:transform .2s ease-out, opacity .2s ease-out; }
 .cert-fechar svg{ width:24px; height:24px; }
 .cert-fechar:hover,.cert-fechar:focus-visible{ transform:scale(1.1); }
+
+/* social media: botão Instagram, views grandes no topo do vídeo */
+.abrir-insta{ width:40px; height:40px; }
+.views-topo{ position:absolute; top:16px; left:16px; z-index:2; display:flex; align-items:center; gap:8px; font-size:40px; line-height:1; font-weight:700; color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.55); pointer-events:none; }
+.views-topo svg{ width:32px; height:32px; flex:none; }
+.metricas svg{ width:1.1em; height:1.1em; }
+/* youtube: título e canal */
+.video-yt{ display:flex; flex-direction:column; gap:8px; }
+.yt-titulo{ margin:8px 0 0; font-size:var(--t-corpo); line-height:1.25; font-weight:700; color:var(--texto-novo); }
+.yt-canal{ margin:0; font-size:16px; line-height:1.25; color:var(--texto-novo); opacity:.7; }
