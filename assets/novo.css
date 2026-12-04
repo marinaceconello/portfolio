@@ -263,14 +263,14 @@
   .home-topo .nome{ display:block; grid-column:1; grid-row:1; justify-self:start; font-size:16px; }
   .home-meio{ position:relative !important; top:auto; bottom:auto; left:auto; right:auto; flex:1 1 0; min-height:0; display:flex; align-items:flex-start; justify-content:center; margin-top:24px; }
   .home-meio h1{ white-space:normal; text-align:center; line-height:.74; -webkit-text-stroke-width:2px; }
-  .home-links{ flex-direction:column; flex-wrap:nowrap; justify-content:flex-start; gap:12px; }
-  .home-links a{ display:flex; align-items:center; justify-content:center; width:100%; box-sizing:border-box; text-decoration:none; font-size:24px; padding:12px 24px; border:1px solid var(--azul-novo); border-radius:999px; transform:none !important; }
+  .home-links{ flex-direction:row; flex-wrap:wrap; justify-content:center; gap:12px 8px; }
+  .home-links a{ display:flex; align-items:center; justify-content:center; flex:1 1 auto; box-sizing:border-box; text-decoration:none; font-size:16px; padding:16px 8px; border:1px solid var(--azul-novo); border-radius:999px; transform:none !important; }
   .home-links a:hover{ transform:none !important; }
 }
 @media (max-width:767px) and (max-height:720px){
   .home{ padding-top:40px; padding-bottom:32px; }
   .home-links{ gap:8px; }
-  .home-links a{ padding:8px 24px; }
+  .home-links a{ padding:8px 16px; }
 }
 
 /* celular: Sobre mim compacto para caber na tela sem rolar */
@@ -361,3 +361,4 @@
   .sobre-foto-wrap .sobre-foto{ transition:transform .35s cubic-bezier(.34,2.2,.4,1); }
   .sobre-foto-wrap.apertada .sobre-foto{ transform:scale(var(--enc,.98)); transition:transform .06s ease-out; }
 }
+@media (max-width:380px){ .home-links{ gap:12px 4px; } .home-links a{ padding:16px 4px; font-size:16px; } }
