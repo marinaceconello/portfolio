@@ -342,3 +342,4 @@
 
 /* celular: toque no texto não abre seleção nem busca; só segurando */
 @media (hover:none) and (pointer:coarse){ .cartao{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; } .cartao .sobre-intro.sel{ -webkit-user-select:text; user-select:text; -webkit-touch-callout:default; } }
+.sobre-foto-wrap{ touch-action:manipulation; }
