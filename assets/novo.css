@@ -176,8 +176,8 @@
 
 /* social media: botão Instagram, views grandes no topo do vídeo */
 .abrir-insta{ width:40px; height:40px; }
-.views-topo{ position:absolute; top:16px; left:16px; z-index:2; display:flex; align-items:center; gap:8px; font-family:'GlacialIndifference',sans-serif !important; font-size:var(--t-corpo); line-height:1; font-weight:400 !important; letter-spacing:0; color:var(--texto-novo); text-shadow:0 1px 3px rgba(0,0,0,.7), 0 0 14px rgba(0,0,0,.6); pointer-events:none; }
-.views-topo svg{ width:1.3em; height:1em; flex:none; filter:drop-shadow(0 1px 3px rgba(0,0,0,.7)) drop-shadow(0 0 8px rgba(0,0,0,.5)); }
+.views-topo{ position:absolute; top:16px; left:16px; z-index:2; display:flex; align-items:center; gap:8px; font-family:'GlacialIndifference',sans-serif !important; font-size:var(--t-corpo); line-height:1; font-weight:700 !important; letter-spacing:0; color:var(--texto-novo); text-shadow:0 1px 3px rgba(0,0,0,.95), 0 0 14px rgba(0,0,0,.9), 0 0 28px rgba(0,0,0,.6); pointer-events:none; }
+.views-topo svg{ width:1.3em; height:1em; flex:none; filter:drop-shadow(0 1px 3px rgba(0,0,0,.95)) drop-shadow(0 0 8px rgba(0,0,0,.8)); }
 .metricas svg{ width:1.1em; height:1.1em; }
 /* youtube: título e canal */
 .video-yt{ display:flex; flex-direction:column; gap:0; }
@@ -220,3 +220,15 @@
 .slide.fim .fim-texto p{ margin:0; font-family:'LovelaceBold',serif; font-weight:700; font-size:var(--t-sub); line-height:1; color:var(--azul-novo); }
 .slide.fim .fim-texto a{ font-size:var(--t-corpo); color:var(--texto-novo); text-decoration:none; transition:color .25s ease-out, transform .2s ease-out; }
 .slide.fim .fim-texto a:hover{ color:var(--acento); transform:scale(1.05); }
+
+/* troca de slides: um some enquanto o outro aparece, os dois andando para o lado */
+.behance-modal .slide{ display:flex; opacity:0; pointer-events:none; animation:none; }
+.behance-modal .slide.ativo{ opacity:1; pointer-events:auto; animation:slideEntra .45s ease-out; }
+.behance-modal .slide.saindo{ animation:slideSai .45s ease-out forwards; }
+@keyframes slideEntra{ from{ opacity:0; transform:translateX(calc(24px * var(--dir,1))); } to{ opacity:1; transform:none; } }
+@keyframes slideSai{ from{ opacity:1; transform:none; } to{ opacity:0; transform:translateX(calc(-24px * var(--dir,1))); } }
+/* tela final: capa desfocada ao fundo */
+.slide.fim{ overflow:hidden; }
+.slide.fim .fim-fundo{ position:absolute; inset:-48px; background-size:cover; background-position:center; filter:blur(32px); opacity:.25; }
+.slide.fim .fim-texto{ position:relative; gap:8px; }
+.slide.fim .fim-texto p{ font-family:'GlacialIndifference',sans-serif; font-weight:700; font-size:var(--t-sub); line-height:1.1; color:var(--azul-novo); }

@@ -51,8 +51,15 @@ document.querySelectorAll('.behance-modal').forEach((modal) => {
 
   function mostrar(i){
     if (!slides.length) return;
+    const antes = atual, dir = i >= antes ? 1 : -1;
     atual = (i + slides.length) % slides.length;
-    slides.forEach((s, k) => s.classList.toggle('ativo', k === atual));
+    slides.forEach((s, k) => {
+      if (k === atual){ s.classList.remove('saindo'); s.style.setProperty('--dir', dir); s.classList.add('ativo'); }
+      else if (s.classList.contains('ativo')){
+        s.classList.remove('ativo'); s.style.setProperty('--dir', dir); s.classList.add('saindo');
+        clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove('saindo'), 450);
+      }
+    });
     const fim = slides[atual].classList.contains('fim');
     contador.textContent = fim ? '' : (atual + 1) + ' / ' + (slides.length - 1);
     const btnX = modal.querySelector('.cert-fechar'), im = slides[atual].querySelector('img');
@@ -84,7 +91,8 @@ document.querySelectorAll('.behance-modal').forEach((modal) => {
         return;
       }
       const f = document.createElement('div'); f.className = 'slide fim';
-      f.innerHTML = '<div class="fim-texto"><p>Gostou do que viu?</p><a href="' + link + '" target="_blank" rel="noopener">Ver projeto no Behance →</a></div>';
+      const capa = slides[0].querySelector('img');
+      f.innerHTML = '<div class="fim-fundo" style="background-image:url(\'' + (capa ? capa.src : '') + '\')"></div><div class="fim-texto"><p>Gostou do que viu?</p><a href="' + link + '" target="_blank" rel="noopener">Ver projeto no Behance →</a></div>';
       slides.push(f);
       slides.forEach(s => slidesEl.appendChild(s));
       mostrar(0);
