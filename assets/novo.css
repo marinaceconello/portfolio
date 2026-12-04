@@ -144,3 +144,8 @@
 .cert-fechar:hover,.cert-fechar:focus-visible{ color:var(--azul-novo); background:rgba(10,0,34,.95); transform:scale(1.1); }
 
 .em-construcao{ margin:48px 0 0; font-size:var(--t-sub); color:var(--texto-novo); }
+
+/* logos de Behance e LinkedIn pintados com a cor do texto (acompanham o hover) */
+.ic-img{ display:block; height:100%; aspect-ratio:var(--r); background:currentColor; -webkit-mask:var(--ic) center/contain no-repeat; mask:var(--ic) center/contain no-repeat; }
+.pg-novo .icone-rede .ic-img{ height:calc(var(--t-icone) * var(--k,1)); }
+.home-topo .redes .ic-img{ height:calc(24px * var(--k,1)); }
