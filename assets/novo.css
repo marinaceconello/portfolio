@@ -256,7 +256,7 @@
 .home-topo a.nome:hover{ color:var(--acento); transform:scale(1.08); }
 /* celular: home preenche a tela sem rolar, sem o nome, topo mais para baixo e links mais para cima */
 @media (max-width:767px){
-  html, body.pg-novo:not(.pg-interna){ overflow:hidden; height:100%; }
+  html.pg-home, html.pg-home body{ overflow:hidden; height:100%; }
   .home{ height:100dvh; min-height:0; padding:112px 24px 112px; }
   .home-topo .nome{ display:none; }
 }
@@ -312,4 +312,18 @@
   .cert-overlay{ padding:12px; }
   .cert-caixa{ width:100%; max-width:100%; }
   .cert-caixa img{ width:100%; height:auto; max-width:100%; max-height:calc(100dvh - 24px); object-fit:contain; }
+}
+
+@media (max-width:767px){
+  /* portfólios (Taiken e Atlas) ocupam a tela como os certificados */
+  .behance-modal{ padding:12px 12px 64px; }
+  .behance-modal-conteudo{ width:min(100%, calc((100dvh - 88px) * 16 / 9)); }
+  .behance-modal .ver-mais{ margin-top:16px; }
+  /* ícones de redes maiores, espaçados e alinhados à margem do cartão */
+  .sobre-redes{ --t-icone:48px; width:100%; justify-content:space-between; gap:0; }
+  /* títulos mais perto dos textos */
+  .pg-sobre .cartao .sobre-col-texto h1{ margin-bottom:-2px; }
+  .pg-sobre .cartao .sobre-intro{ margin-top:0; }
+  .pg-sobre .cartao .sobre-col-texto h2{ margin-bottom:-2px; }
+  .formacoes{ margin-top:0; }
 }
