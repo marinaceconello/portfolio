@@ -119,24 +119,17 @@
   /* clique na foto: pisca rapidinho para a outra foto e volta (se a foto de piscada existir) */
   var foto=document.getElementById('foto'), piscada=foto.querySelector('.piscando'), tem=false, ocupado=false;
   var teste=new Image(); teste.onload=function(){ tem=true; }; teste.src=piscada.getAttribute('src');
-  var t1,t2;
+  var t1,t2,t3,n=0;
   foto.addEventListener('click',function(){
     if(!tem) return;
-    clearTimeout(t1); clearTimeout(t2);
+    clearTimeout(t1); clearTimeout(t2); clearTimeout(t3);
+    n=Math.min(n+1,5);
+    foto.style.setProperty('--enc',(1-.02*n).toFixed(2));
     foto.classList.remove('apertada'); void foto.offsetWidth;
     piscada.classList.add('ativa'); foto.classList.add('apertada');
     t1=setTimeout(function(){ piscada.classList.remove('ativa'); },80);
     t2=setTimeout(function(){ foto.classList.remove('apertada'); },100);
-  });
-  /* clique duplo: pisca duas vezes seguidas, só para teste */
-  foto.addEventListener('dblclick',function(){
-    if(!tem) return;
-    clearTimeout(t1); clearTimeout(t2);
-    piscada.classList.add('ativa'); foto.classList.add('apertada');
-    t1=setTimeout(function(){ piscada.classList.remove('ativa'); },80);
-    setTimeout(function(){ piscada.classList.add('ativa'); },200);
-    setTimeout(function(){ piscada.classList.remove('ativa'); },280);
-    t2=setTimeout(function(){ foto.classList.remove('apertada'); },300);
+    t3=setTimeout(function(){ n=0; },500);
   });
 
   /* cartão de visita: inclina de leve e o brilho segue o mouse */
