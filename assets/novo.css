@@ -343,3 +343,9 @@
 /* celular: toque no texto não abre seleção nem busca; só segurando */
 @media (hover:none) and (pointer:coarse){ .cartao{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; } .cartao .sobre-intro.sel{ -webkit-user-select:text; user-select:text; -webkit-touch-callout:default; } }
 .sobre-foto-wrap{ touch-action:manipulation; }
+/* celular: o contêiner fica parado e só a imagem dentro dele diminui e volta */
+@media (hover:none) and (pointer:coarse){
+  .sobre-foto-wrap.apertada{ transform:none; transition:none; }
+  .sobre-foto-wrap .sobre-foto{ transition:transform .35s cubic-bezier(.34,2.2,.4,1); }
+  .sobre-foto-wrap.apertada .sobre-foto{ transform:scale(var(--enc,.98)); transition:transform .06s ease-out; }
+}
