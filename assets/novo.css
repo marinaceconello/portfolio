@@ -285,3 +285,10 @@
 .cam-disco{ transform:translate(calc(var(--mx,0) * 8px), calc(var(--my,0) * -6px)) scale(var(--k,1)); }
 .cam-mic{ transform:translate(calc(var(--mx,0) * -6px), calc(var(--my,0) * 8px)) scale(var(--k,1)); }
 .cam-rec{ transform:translate(calc(var(--mx,0) * 8px), calc(var(--my,0) * 6px)) scale(var(--k,1)); }
+
+/* cabeçalho: ícone de casa no lugar do nome (só no celular) */
+.logo-casa{ display:none; }
+@media (max-width:767px){
+  .pg-interna .barra-nav .logo-voltar .logo-texto{ display:none; }
+  .pg-interna .barra-nav .logo-voltar .logo-casa{ display:block; width:24px; height:24px; }
+}
