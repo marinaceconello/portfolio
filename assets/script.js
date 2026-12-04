@@ -1,8 +1,15 @@
 const observador = new IntersectionObserver((entradas) => {
   entradas.forEach(entrada => {
     if (entrada.isIntersecting){
-      entrada.target.classList.add('visivel');
-      observador.unobserve(entrada.target);
+      const el = entrada.target;
+      el.classList.add('visivel');
+      observador.unobserve(el);
+      // terminada a entrada, solta as classes de reveal para os efeitos de hover/transição normais valerem
+      const atraso = parseFloat(el.style.transitionDelay || '0') * 1000;
+      setTimeout(() => {
+        el.classList.remove('surge','visivel','surge-esq','surge-dir');
+        el.style.transitionDelay = '';
+      }, atraso + 1500);
     }
   });
 }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
