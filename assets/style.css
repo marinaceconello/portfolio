@@ -39,25 +39,9 @@ a{ color: var(--branco); }
   *{ scroll-behavior: auto !important; }
 }
 
-.bg-glow{
-  position: fixed; inset: 0; z-index: -2;
-  background:
-    radial-gradient(680px 480px at 85% -5%, rgba(99,149,236,0.10), transparent 60%),
-    radial-gradient(600px 500px at -10% 40%, rgba(146,130,223,0.09), transparent 60%),
-    var(--fundo);
-  animation: derivar 22s ease-in-out infinite alternate;
-}
-@keyframes derivar{
-  from{ background-position: 0% 0%, 0% 0%; }
-  to{ background-position: 6% 4%, -4% -6%; }
-}
 
-.revela{
-  opacity: 0;
-  transform: translateY(32px);
-  animation: subir 1.3s cubic-bezier(.25,.1,.25,1) forwards;
-}
-@keyframes subir{ to{ opacity: 1; transform: translateY(0); } }
+@keyframes subir{ from{ opacity:0; transform:translateY(24px); } to{ opacity:1; transform:none; } }
+.revela{ animation: subir .5s ease-out both; }
 
 /* ---------- PÁGINA INICIAL: capa em tela cheia ---------- */
 .hero-full{
@@ -243,19 +227,9 @@ main .kicker{
   margin: 0 0 2rem;
 }
 
-.surge{
-  opacity: 0;
-  transform: translateY(34px) scale(0.965);
-  transition: opacity 1.2s ease-out, transform 1.2s cubic-bezier(.25,.1,.25,1);
-  will-change: opacity, transform;
-}
-.surge.visivel{ opacity: 1; transform: translateY(0) scale(1); }
-
-/* variação com leve rotação lateral, pra cards que merecem mais dinamismo */
-.surge-esq{ transform: translateY(34px) translateX(-18px) scale(0.965) rotate(-1.2deg); }
-.surge-esq.visivel{ transform: translateY(0) translateX(0) scale(1) rotate(0deg); }
-.surge-dir{ transform: translateY(34px) translateX(18px) scale(0.965) rotate(1.2deg); }
-.surge-dir.visivel{ transform: translateY(0) translateX(0) scale(1) rotate(0deg); }
+/* entrada de imagens e vídeos: fade in up simples */
+.surge{ opacity:0; }
+.surge.visivel{ animation: subir .5s ease-out both; }
 
 .card{
   position: relative;
@@ -430,7 +404,7 @@ footer{ text-align: center; padding: 2rem; font-size: 0.78rem; opacity: 0.5; }
   overflow: hidden;
   background: var(--painel);
   cursor: pointer;
-  transition: transform 0.45s cubic-bezier(.2,.8,.2,1), box-shadow 0.45s ease;
+  transition: transform 0.3s ease-out, box-shadow 0.3s ease;
 }
 .videos-grid.verticais .video-card{ aspect-ratio: 9 / 16; }
 .videos-grid.horizontais .video-card{ aspect-ratio: 16 / 9; }
@@ -443,7 +417,7 @@ footer{ text-align: center; padding: 2rem; font-size: 0.78rem; opacity: 0.5; }
 
 .video-card video, .video-card img{
   width: 100%; height: 100%; object-fit: cover; display: none;
-  transition: transform 0.6s ease, filter 0.4s ease;
+  transition: transform 0.3s ease-out, filter 0.3s ease;
   filter: saturate(0.92);
 }
 .video-card.cheio video, .video-card.cheio img{ display: block; }
@@ -473,7 +447,7 @@ footer{ text-align: center; padding: 2rem; font-size: 0.78rem; opacity: 0.5; }
   position: absolute; inset: 0;
   background: linear-gradient(190deg, rgba(10,0,22,0) 45%, rgba(10,0,22,0.85) 100%);
   opacity: 0.85;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.3s ease;
 }
 
 .video-card .play-btn{
@@ -597,7 +571,7 @@ footer{ text-align: center; padding: 2rem; font-size: 0.78rem; opacity: 0.5; }
 .reel-video{
   position:relative; aspect-ratio:9/16; overflow:hidden; border-radius:14px;
   background:var(--painel); border:1px solid var(--acento-fraca);
-  transition:transform 0.4s cubic-bezier(.16,1,.3,1), border-color 0.3s ease;
+  transition:transform 0.3s ease-out, border-color 0.3s ease;
 }
 .reel-link:hover .reel-video{ transform:translateY(-4px) scale(1.01); border-color:var(--acento); }
 .reel-video video{ width:100%; height:100%; object-fit:cover; display:none; }
@@ -617,7 +591,7 @@ footer{ text-align: center; padding: 2rem; font-size: 0.78rem; opacity: 0.5; }
 .carrossel{ position:relative; width:100%; height:100%; display:flex; flex-direction:column; }
 .slides{ position:relative; flex:1; overflow:hidden; border-radius:14px; background:#000; }
 .slide{ position:absolute; inset:0; display:none; align-items:center; justify-content:center; }
-.slide.ativo{ display:flex; animation:entraSlide 0.45s cubic-bezier(.16,1,.3,1); }
+.slide.ativo{ display:flex; animation:entraSlide 0.45s ease-out; }
 @keyframes entraSlide{ from{opacity:0; transform:translateX(24px);} to{opacity:1; transform:none;} }
 .slide a{ display:flex; width:100%; height:100%; align-items:center; justify-content:center; }
 .slide img{ max-width:100%; max-height:100%; object-fit:contain; border-radius:10px; }
