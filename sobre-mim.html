@@ -6,7 +6,7 @@
 <title>Sobre mim | Marina Ceconello</title>
 <link rel="stylesheet" href="assets/fonts.css?v=4">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/novo.css?v=18">
+<link rel="stylesheet" href="assets/novo.css?v=20">
 </head>
 <body class="pg-novo pg-interna pg-sobre" data-acento="azul">
 
@@ -107,7 +107,8 @@
     if(window.innerWidth<1280&&window.innerWidth>=768) return;
     document.body.classList.add('sem-rolagem');
     var livre=window.innerHeight-barra.offsetHeight;
-    var f=Math.min(1,livre/(cartao.offsetHeight+80));
+    var cs=getComputedStyle(tela), pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
+    var f=Math.min(1,livre/(cartao.offsetHeight+pad));
     tela.style.zoom=f;
     tela.style.height=(livre/f)+'px';
   }

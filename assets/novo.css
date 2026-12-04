@@ -320,10 +320,15 @@
   .behance-modal-conteudo{ width:min(100%, calc((100dvh - 88px) * 16 / 9)); }
   .behance-modal .ver-mais{ margin-top:16px; }
   /* ícones de redes maiores, espaçados e alinhados à margem do cartão */
-  .sobre-redes{ --t-icone:48px; width:100%; justify-content:space-between; gap:0; }
+  .sobre-redes{ --t-icone:48px; width:auto; justify-content:center; gap:32px; }
   /* títulos mais perto dos textos */
   .pg-sobre .cartao .sobre-col-texto h1{ margin-bottom:-2px; }
   .pg-sobre .cartao .sobre-intro{ margin-top:0; }
   .pg-sobre .cartao .sobre-col-texto h2{ margin-bottom:-2px; }
   .formacoes{ margin-top:0; }
+}
+
+@media (max-width:767px){
+  .sobre-tela{ padding:8px var(--fora) 16px; align-items:flex-start; }
+  .sobre-foto-wrap{ aspect-ratio:1 / 1; }
 }
