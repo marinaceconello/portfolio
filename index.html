@@ -7,7 +7,6 @@
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/novo.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
 </head>
 <body class="pg-novo" data-acento="azul">
 <section class="home">
@@ -36,14 +35,18 @@
 (function(){
   var h=document.getElementById('portfolio');
   function fit(){
-    h.style.fontSize='100px';
-    var alvo=window.innerWidth*0.99, w=h.scrollWidth||h.getBoundingClientRect().width;
-    var tam=Math.floor(100*alvo/w/8)*8;
-    h.style.fontSize=Math.max(tam,48)+'px';
+    h.style.letterSpacing='0'; h.style.fontSize='100px';
+    var alvo=window.innerWidth*0.995, w=h.scrollWidth||h.getBoundingClientRect().width;
+    var cabe=100*alvo/w, desenho=1e9;
+    var tam=Math.max(Math.floor(Math.min(cabe,desenho)/8)*8,48);
+    h.style.fontSize=tam+'px';
     h.style.webkitTextStrokeWidth=(tam>=240?4:2)+'px';
+    var w2=h.scrollWidth||h.getBoundingClientRect().width;
+    var extra=(alvo-w2)/(h.textContent.length-1);
+    h.style.letterSpacing=(extra>0?extra:0)+'px';
   }
   fit(); window.addEventListener('resize',fit);
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+  if(document.fonts){ document.fonts.load('100px WasBusstickNP','Portfolio').then(fit,fit); document.fonts.ready.then(fit); }
 })();
 </script>
 </body>
