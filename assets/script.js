@@ -16,11 +16,23 @@ const observador = new IntersectionObserver((entradas) => {
 }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 document.querySelectorAll('.surge').forEach((el) => observador.observe(el));
 
+/* nomes dos arquivos: prefixo + número (com zeros à esquerda se precisar) + extensão */
+const EXTS = ['jpg', 'jpeg', 'png', 'webp'];
+function caminho(prefixo, n, pad, ext){ return encodeURI(prefixo + String(n).padStart(pad, '0') + '.' + ext); }
+
+/* capas: usam o slide 1 de cada manual */
+document.querySelectorAll('img[data-capa-prefixo]').forEach((img) => {
+  const pre = img.dataset.capaPrefixo, pad = parseInt(img.dataset.capaPad || '1', 10);
+  let t = 0;
+  img.onerror = () => { t++; if (t < EXTS.length) img.src = caminho(pre, 1, pad, EXTS[t]); };
+  img.src = caminho(pre, 1, pad, EXTS[0]);
+});
+
 /* Carrossel dos manuais (Behance): lê slides de media/behance/, clique na imagem abre o Behance */
 document.querySelectorAll('.behance-modal').forEach((modal) => {
   const slidesEl = modal.querySelector('.slides');
   const contador = modal.querySelector('.contador');
-  const prefixo = modal.dataset.prefixo, max = parseInt(modal.dataset.max, 10), link = modal.dataset.link;
+  const prefixo = modal.dataset.prefixo, pad = parseInt(modal.dataset.pad || '1', 10), max = parseInt(modal.dataset.max, 10), link = modal.dataset.link;
   let slides = [], atual = 0, carregado = false;
 
   function mostrar(i){
@@ -41,8 +53,9 @@ document.querySelectorAll('.behance-modal').forEach((modal) => {
         a.appendChild(img); d.appendChild(a); slides.push(d);
         fim();
       };
-      img.onerror = fim;
-      img.src = prefixo + n + '.jpg';
+      let t = 0;
+      img.onerror = () => { t++; if (t < EXTS.length) img.src = caminho(prefixo, n, pad, EXTS[t]); else fim(); };
+      img.src = caminho(prefixo, n, pad, EXTS[0]);
     }
     function fim(){
       if (--pendentes) return;

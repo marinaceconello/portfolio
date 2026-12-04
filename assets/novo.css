@@ -196,3 +196,6 @@
 @media (max-width:1759px){ .sobre-redes{ --t-icone:48px; } }
 @media (max-width:1279px){ .sobre-redes{ --t-icone:40px; } }
 .metricas svg{ color:var(--texto-novo) !important; }
+
+.behance-modal .ver-mais{ display:block; margin-top:16px; text-align:center; font-size:var(--t-corpo); color:var(--texto-novo); text-decoration:none; transition:color .25s ease-out; }
+.behance-modal .ver-mais:hover{ color:var(--acento); }
