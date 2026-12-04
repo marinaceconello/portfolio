@@ -6,7 +6,7 @@
 <title>Sobre mim | Marina Ceconello</title>
 <link rel="stylesheet" href="assets/fonts.css?v=4">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/novo.css?v=23">
+<link rel="stylesheet" href="assets/novo.css?v=24">
 </head>
 <body class="pg-novo pg-interna pg-sobre" data-acento="azul">
 
@@ -172,6 +172,28 @@
     }
     function ligar(){ if(ativo) return; ativo=true; window.addEventListener('deviceorientation',mexer); }
     ligar();
+    /* toque no cartão (em espaço vazio, na foto etc.): ele inclina para o lado tocado e volta ao soltar */
+    function tocar(e){
+      var r=cartao.getBoundingClientRect(), px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+      cartao.style.setProperty('--rx',(py*MAX_X*1.6).toFixed(2)+'deg');
+      cartao.style.setProperty('--ry',(-px*MAX_Y*1.6).toFixed(2)+'deg');
+    }
+    function soltar(){ cartao.style.setProperty('--rx','0deg'); cartao.style.setProperty('--ry','0deg'); }
+    cartao.addEventListener('pointerdown',tocar);
+    cartao.addEventListener('pointermove',function(e){ if(e.pressure>0||e.buttons) tocar(e); });
+    cartao.addEventListener('pointerup',function(){ setTimeout(soltar,250); });
+    cartao.addEventListener('pointercancel',soltar);
+    /* texto: toque simples não seleciona; segurar seleciona o parágrafo */
+    var intro=cartao.querySelector('.sobre-intro'), seg;
+    intro.addEventListener('touchstart',function(){
+      seg=setTimeout(function(){
+        intro.classList.add('sel');
+        var rg=document.createRange(); rg.selectNodeContents(intro);
+        var sl=getSelection(); sl.removeAllRanges(); sl.addRange(rg);
+      },500);
+    },{passive:true});
+    ['touchend','touchmove','touchcancel'].forEach(function(ev){ intro.addEventListener(ev,function(){ clearTimeout(seg); },{passive:true}); });
+    document.addEventListener('touchstart',function(e){ if(!intro.contains(e.target)){ intro.classList.remove('sel'); } },{passive:true});
     if(typeof DeviceOrientationEvent.requestPermission==='function'){
       /* iPhone pede permissão, e só aceita depois de um toque */
       document.addEventListener('click',function pedir(){
