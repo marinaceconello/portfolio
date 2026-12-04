@@ -70,7 +70,7 @@
 .sobre-redes{ display:flex; gap:48px; align-items:center; }
 .sobre-foto-wrap{ position:relative; width:100%; height:0; flex:1 1 0; min-height:240px; cursor:pointer; }
 .sobre-foto-wrap .sobre-foto{ position:absolute; inset:0; width:100%; height:100%; min-height:0; flex:none; }
-.sobre-foto-wrap .sobre-foto.piscando{ opacity:0; transition:opacity .08s linear; }
+.sobre-foto-wrap .sobre-foto.piscando{ opacity:0; transition:none; }
 .sobre-foto-wrap .sobre-foto.piscando.ativa{ opacity:1; }
 .pg-sobre .icone-rede{ color:var(--roxo-cartao); }
 .pg-sobre .icone-rede:hover{ color:#fff; }
