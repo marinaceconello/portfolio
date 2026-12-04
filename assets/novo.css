@@ -250,3 +250,27 @@
 .spec b{ font-size:32px; line-height:1; font-weight:700; color:var(--azul-novo); }
 @media (max-width:1279px){ .captacao{ grid-template-columns:1fr 1fr; } .cap-fone{ grid-column:1 / -1; order:-1; } }
 @media (max-width:767px){ .captacao{ grid-template-columns:1fr; gap:32px; } .spec{ width:26%; } }
+
+.home-topo a.nome{ color:var(--texto-novo); text-decoration:none; transition:color .3s ease-out, transform .2s ease-out; }
+.home-topo a.nome:hover{ color:var(--acento); transform:scale(1.08); }
+/* celular: home preenche a tela sem rolar, sem o nome, topo mais para baixo e links mais para cima */
+@media (max-width:767px){
+  html, body.pg-novo:not(.pg-interna){ overflow:hidden; height:100%; }
+  .home{ height:100dvh; min-height:0; padding:112px 24px 112px; }
+  .home-topo .nome{ display:none; }
+}
+
+/* celular: Sobre mim compacto para caber na tela sem rolar */
+@media (max-width:767px){
+  .pg-sobre{ --fora:16px; --dentro:20px; }
+  .cartao-conteudo{ row-gap:16px; }
+  .sobre-foto{ aspect-ratio:16 / 9; max-width:none; }
+  .sobre-foto-wrap{ min-height:0; height:auto; flex:none; aspect-ratio:16 / 9; }
+  .sobre-redes{ gap:24px; }
+}
+@media (max-width:767px){
+  .pg-sobre .cartao .sobre-intro{ margin-top:16px; }
+  .pg-sobre .cartao .sobre-col-texto h2{ margin-top:24px; }
+  .formacoes{ margin-top:16px; gap:16px; }
+  .sobre-col-foto{ gap:16px; }
+}
