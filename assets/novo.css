@@ -138,7 +138,7 @@
 .play-overlay{ all:unset; position:absolute; left:50%; top:50%; width:96px; height:96px; margin:-48px 0 0 -48px; border-radius:50%; background:rgba(10,0,34,.55); backdrop-filter:blur(6px); color:var(--texto-novo); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:opacity .25s ease-out, transform .2s ease-out, background .25s ease-out; }
 .play-overlay svg{ width:40px; height:40px; margin-left:4px; }
 .reel-video:hover .play-overlay{ transform:scale(1.12); background:rgba(10,0,34,.75); }
-.reel-video.tocando .play-overlay{ opacity:0; pointer-events:none; }
+.reel-video.com-som .play-overlay{ opacity:0; pointer-events:none; }
 .abrir-insta{ position:absolute; top:16px; right:16px; z-index:2; width:48px; height:48px; border-radius:50%; background:rgba(10,0,34,.6); backdrop-filter:blur(6px); color:var(--texto-novo); display:flex; align-items:center; justify-content:center; transition:color .3s ease-out, background .25s ease-out, transform .2s ease-out; }
 .abrir-insta svg{ width:24px; height:24px; }
 .abrir-insta:hover{ color:var(--acento); background:rgba(10,0,34,.85); transform:scale(1.12); }
@@ -176,8 +176,8 @@
 
 /* social media: botão Instagram, views grandes no topo do vídeo */
 .abrir-insta{ width:40px; height:40px; }
-.views-topo{ position:absolute; top:16px; left:16px; z-index:2; display:flex; align-items:center; gap:8px; font-family:'GlacialIndifference',sans-serif !important; font-size:40px; line-height:1; font-weight:400 !important; letter-spacing:0; color:var(--texto-novo); text-shadow:0 2px 12px rgba(0,0,0,.55); pointer-events:none; }
-.views-topo svg{ width:32px; height:32px; flex:none; }
+.views-topo{ position:absolute; top:16px; left:16px; z-index:2; display:flex; align-items:center; gap:8px; font-family:'GlacialIndifference',sans-serif !important; font-size:var(--t-corpo); line-height:1; font-weight:400 !important; letter-spacing:0; color:var(--texto-novo); text-shadow:0 1px 3px rgba(0,0,0,.7), 0 0 14px rgba(0,0,0,.6); pointer-events:none; }
+.views-topo svg{ width:1.3em; height:1em; flex:none; filter:drop-shadow(0 1px 3px rgba(0,0,0,.7)) drop-shadow(0 0 8px rgba(0,0,0,.5)); }
 .metricas svg{ width:1.1em; height:1.1em; }
 /* youtube: título e canal */
 .video-yt{ display:flex; flex-direction:column; gap:0; }
@@ -185,10 +185,6 @@
 .yt-canal{ margin:2px 0 0; font-size:16px; line-height:1.1; color:var(--texto-novo); opacity:.7; }
 
 .metricas{ color:var(--texto-novo); flex-wrap:wrap; }
-.reels-grid, .videos-grid.verticais{ grid-template-columns:repeat(3,minmax(0,296px)); justify-content:space-between; }
-@media (max-width:760px){ .reels-grid, .videos-grid.verticais{ grid-template-columns:repeat(2,minmax(0,296px)); } }
-@media (max-width:480px){ .reels-grid, .videos-grid.verticais{ grid-template-columns:minmax(0,296px); justify-content:center; } }
-.views-topo svg{ width:40px; height:32px; flex:none; }
 
 .sobre-foto-wrap{ transition:transform .35s cubic-bezier(.34,2.2,.4,1); }
 .sobre-foto-wrap.apertada{ transform:scale(var(--enc,.98)); transition:transform .06s ease-out; }
@@ -199,4 +195,4 @@
 .nav-linha{ position:absolute; left:0; top:0; height:2px; width:0; background:var(--acento); transition:transform .22s ease-out, width .22s ease-out, background-color .22s ease-out; pointer-events:none; }
 @media (max-width:1759px){ .sobre-redes{ --t-icone:48px; } }
 @media (max-width:1279px){ .sobre-redes{ --t-icone:40px; } }
-.metricas{ display:grid; grid-template-columns:1fr 1fr; gap:8px 16px; }
+.metricas svg{ color:var(--texto-novo) !important; }
