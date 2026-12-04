@@ -176,10 +176,14 @@
 
 /* social media: botão Instagram, views grandes no topo do vídeo */
 .abrir-insta{ width:40px; height:40px; }
-.views-topo{ position:absolute; top:16px; left:16px; z-index:2; display:flex; align-items:center; gap:8px; font-size:40px; line-height:1; font-weight:700; color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.55); pointer-events:none; }
+.views-topo{ position:absolute; top:16px; left:16px; z-index:2; display:flex; align-items:center; gap:8px; font-family:'GlacialIndifference',sans-serif; font-size:40px; line-height:1; font-weight:700; color:var(--texto-novo); text-shadow:0 2px 12px rgba(0,0,0,.55); pointer-events:none; }
 .views-topo svg{ width:32px; height:32px; flex:none; }
 .metricas svg{ width:1.1em; height:1.1em; }
 /* youtube: título e canal */
-.video-yt{ display:flex; flex-direction:column; gap:8px; }
-.yt-titulo{ margin:8px 0 0; font-size:var(--t-corpo); line-height:1.25; font-weight:700; color:var(--texto-novo); }
-.yt-canal{ margin:0; font-size:16px; line-height:1.25; color:var(--texto-novo); opacity:.7; }
+.video-yt{ display:flex; flex-direction:column; gap:0; }
+.yt-titulo{ margin:16px 0 0; font-size:var(--t-corpo); line-height:1.1; font-weight:700; color:var(--texto-novo); }
+.yt-canal{ margin:2px 0 0; font-size:16px; line-height:1.1; color:var(--texto-novo); opacity:.7; }
+
+.metricas{ color:var(--texto-novo); flex-wrap:wrap; }
+.reels-grid, .videos-grid.verticais{ max-width:960px; }
+.views-topo svg{ width:40px; height:40px; }
