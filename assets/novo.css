@@ -188,5 +188,5 @@
 .reels-grid, .videos-grid.verticais{ max-width:960px; }
 .views-topo svg{ width:40px; height:40px; }
 
-.sobre-foto-wrap{ transition:transform .08s ease-out; }
-.sobre-foto-wrap.apertada{ transform:scale(.96); }
+.sobre-foto-wrap{ transition:transform .6s cubic-bezier(.34,2.2,.4,1); }
+.sobre-foto-wrap.apertada{ transform:scale(.98); transition:transform .08s ease-out; }
