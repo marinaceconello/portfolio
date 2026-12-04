@@ -281,10 +281,9 @@
 .camadas{ position:relative; width:100%; }
 .camadas .cam-base{ display:block; width:100%; max-height:none; transform:translate(calc(var(--mx,0) * -3px), calc(var(--my,0) * -3px)); transition:transform 1.1s cubic-bezier(.2,.7,.2,1); }
 .camadas .cam{ position:absolute; max-height:none; height:auto; transition:transform 1.1s cubic-bezier(.2,.7,.2,1); }
-.cap-item:hover .cam{ --k:1.04; }
-.cam-disco{ transform:translate(calc(var(--mx,0) * 8px), calc(var(--my,0) * -6px)) scale(var(--k,1)); }
-.cam-mic{ transform:translate(calc(var(--mx,0) * -6px), calc(var(--my,0) * 8px)) scale(var(--k,1)); }
-.cam-rec{ transform:translate(calc(var(--mx,0) * 8px), calc(var(--my,0) * 6px)) scale(var(--k,1)); }
+.cam-disco{ transform:translate(calc(var(--mx,0) * 16px), calc(var(--my,0) * -12px)); }
+.cam-mic{ transform:translate(calc(var(--mx,0) * -12px), calc(var(--my,0) * 14px)); }
+.cam-rec{ transform:translate(calc(var(--mx,0) * 16px), calc(var(--my,0) * 10px)); }
 
 /* cabeçalho: ícone de casa no lugar do nome (só no celular) */
 .logo-casa{ display:none; }
