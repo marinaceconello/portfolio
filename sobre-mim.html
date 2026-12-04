@@ -67,15 +67,34 @@
   var ov=document.getElementById('cert');
   var X='<button class="cert-fechar" type="button" aria-label="Fechar certificado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>';
   function fechar(){ ov.classList.remove('aberto'); }
+
+  /* descobre sozinho se o canto superior direito da imagem é claro ou escuro e escolhe a cor do X */
+  function corDoX(img,btn){
+    var claro=null;
+    try{
+      var w=img.naturalWidth,h=img.naturalHeight,c=document.createElement('canvas'); c.width=c.height=24;
+      var g=c.getContext('2d',{willReadFrequently:true});
+      g.drawImage(img,w*.82,0,w*.18,Math.min(h,w*.18),0,0,24,24);
+      var d=g.getImageData(0,0,24,24).data,soma=0,n=0;
+      for(var i=0;i<d.length;i+=4){ if(d[i+3]<8) continue; soma+=0.2126*d[i]+0.7152*d[i+1]+0.0722*d[i+2]; n++; }
+      claro = n? soma/n>140 : true;
+    }catch(e){ claro=null; }
+    if(claro===null){ btn.style.setProperty('--x-cor','#fff'); btn.style.setProperty('--x-fundo','rgba(10,0,34,.7)'); return; }
+    btn.style.setProperty('--x-cor', claro?'#1A0041':'#fff');
+    btn.style.setProperty('--x-fundo', claro?'rgba(255,255,255,.6)':'rgba(0,0,0,.45)');
+  }
+
   document.querySelectorAll('.formacao').forEach(function(b){
     b.addEventListener('click',function(){
-      ov.innerHTML=X;
+      ov.innerHTML='<div class="cert-caixa">'+X+'</div>';
+      var caixa=ov.querySelector('.cert-caixa'), btn=ov.querySelector('.cert-fechar');
       var img=new Image(); img.alt='Certificado';
-      img.onerror=function(){ img.remove(); ov.insertAdjacentHTML('beforeend','<div class="cert-vazio">Certificado em breve</div>'); };
-      img.src=b.dataset.cert; ov.appendChild(img);
+      img.onload=function(){ corDoX(img,btn); };
+      img.onerror=function(){ img.remove(); caixa.insertAdjacentHTML('afterbegin','<div class="cert-vazio">Certificado em breve</div>'); btn.style.setProperty('--x-cor','#fff'); };
+      img.src=b.dataset.cert; caixa.insertBefore(img,btn);
       ov.classList.add('aberto');
-      ov.querySelector('.cert-fechar').addEventListener('click',fechar);
-      ov.querySelector('.cert-fechar').focus();
+      btn.addEventListener('click',fechar);
+      btn.focus();
     });
   });
   ov.addEventListener('click',function(e){ if(e.target===ov) fechar(); });
