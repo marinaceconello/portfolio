@@ -6,7 +6,7 @@
 <title>Vídeos | Marina Ceconello</title>
 <link rel="stylesheet" href="assets/fonts.css?v=4">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/novo.css?v=6">
+<link rel="stylesheet" href="assets/novo.css?v=8">
 </head>
 <body class="pg-interna" data-acento="azul">
 
@@ -27,6 +27,45 @@
   <h2>Vídeos</h2>
   <p class="kicker">da gravação à edição!</p>
   <p class="video-intro">180+ vídeos editados: roteirização, direção, captação e edição.</p>
+
+  <p class="section-title">Captação</p>
+  <div class="captacao">
+    <figure class="cap-item cap-mic surge">
+      <img src="media/captacao-hollyland.png" alt="Microfones de lapela sem fio Hollyland Lark M2 com estojo de carregamento">
+      <figcaption>Hollyland Lark M2</figcaption>
+    </figure>
+    <figure class="cap-item cap-fone">
+      <div class="fone-palco" id="fone-palco">
+        <svg class="fone-svg" viewBox="0 0 700 520" aria-hidden="true">
+          <g class="fone-corpo">
+            <rect x="170" y="64" width="150" height="312" rx="26" fill="#1F3F7A" stroke="#9CC0FD" stroke-width="3"/>
+            <circle cx="205" cy="100" r="17" fill="#05080F" stroke="#9CC0FD" stroke-width="3"/><circle cx="205" cy="100" r="6" fill="#1F3F7A"/>
+            <circle cx="205" cy="148" r="17" fill="#05080F" stroke="#9CC0FD" stroke-width="3"/><circle cx="205" cy="148" r="6" fill="#1F3F7A"/>
+            <circle cx="205" cy="196" r="17" fill="#05080F" stroke="#9CC0FD" stroke-width="3"/><circle cx="205" cy="196" r="6" fill="#1F3F7A"/>
+            <circle cx="244" cy="100" r="5" fill="#E8E6FB"/>
+            <rect x="380" y="64" width="150" height="312" rx="26" fill="#0B1020" stroke="#9CC0FD" stroke-width="3"/>
+            <rect x="388" y="72" width="134" height="296" rx="19" fill="#27508F"/>
+            <circle cx="455" cy="92" r="6" fill="#0B1020"/>
+          </g>
+          <g class="fone-linhas" fill="none" stroke="#E8E6FB" stroke-width="2" stroke-linecap="round">
+            <path class="linha" d="M188 100 L152 47"/><circle class="ponto" cx="188" cy="100" r="3.5" fill="#E8E6FB"/>
+            <path class="linha" d="M188 148 L152 193"/><circle class="ponto" cx="188" cy="148" r="3.5" fill="#E8E6FB"/>
+            <path class="linha" d="M188 196 L152 338"/><circle class="ponto" cx="188" cy="196" r="3.5" fill="#E8E6FB"/>
+            <path class="linha" d="M461 92 L556 47"/><circle class="ponto" cx="461" cy="92" r="3.5" fill="#E8E6FB"/>
+          </g>
+        </svg>
+        <div class="spec" style="left:0;top:6%"><b><span data-n="12">0</span> MP</b><span>Ultragrande-angular</span></div>
+        <div class="spec" style="left:0;top:34%"><b><span data-n="50">0</span> MP</b><span>Grande-angular<br>Zoom de qualidade óptica de 2x</span></div>
+        <div class="spec" style="left:0;top:62%"><b><span data-n="10">0</span> MP</b><span>Teleobjetiva<br>Zoom óptico de 3x</span></div>
+        <div class="spec spec-dir" style="left:80%;top:6%"><b><span data-n="12">0</span> MP</b><span>Câmera de selfie</span></div>
+      </div>
+      <figcaption>Samsung Galaxy S25</figcaption>
+    </figure>
+    <figure class="cap-item cap-gimbal surge">
+      <img src="media/captacao-osmo.png" alt="Gimbal DJI Osmo Mobile">
+      <figcaption>Gimbal DJI Osmo 8 Pro</figcaption>
+    </figure>
+  </div>
 
   <p class="section-title">Verticais · Reels e Shorts</p>
   <p class="aviso">Marina, arrasta seus vídeos verticais pra pasta "media" com estes nomes: reel-1.mp4, reel-2.mp4, reel-3.mp4.</p>
@@ -91,5 +130,26 @@
 
 <script src="assets/script.js"></script>
 <script src="assets/nav.js" defer></script>
+<script>
+/* captação: o celular aparece inteiro, as linhas se desenham até as câmeras e os megapixels contam de 0 até o valor */
+(function(){
+  var palco=document.getElementById('fone-palco'); if(!palco) return;
+  var linhas=palco.querySelectorAll('.linha'), pontos=palco.querySelectorAll('.ponto'), specs=palco.querySelectorAll('.spec');
+  linhas.forEach(function(l){ var t=l.getTotalLength(); l.style.strokeDasharray=t; l.style.strokeDashoffset=t; });
+  function contar(el,alvo){
+    var ini=performance.now(),dur=900;
+    (function passo(t){ var k=Math.min((t-ini)/dur,1); el.textContent=Math.round(alvo*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(passo); })(ini);
+  }
+  var rodou=false;
+  new IntersectionObserver(function(es,ob){
+    if(rodou||!es[0].isIntersecting) return; rodou=true; ob.disconnect();
+    palco.classList.add('entrou');
+    linhas.forEach(function(l,i){
+      setTimeout(function(){ l.style.transition='stroke-dashoffset .6s ease-out'; l.style.strokeDashoffset=0; pontos[i].classList.add('ligado'); },700+i*350);
+      setTimeout(function(){ specs[i].classList.add('ligado'); contar(specs[i].querySelector('[data-n]'),+specs[i].querySelector('[data-n]').dataset.n); },1200+i*350);
+    });
+  },{threshold:.4}).observe(palco);
+})();
+</script>
 </body>
 </html>
