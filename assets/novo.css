@@ -257,18 +257,20 @@
 /* celular: home preenche a tela sem rolar, sem o nome, topo mais para baixo e links mais para cima */
 @media (max-width:767px){
   html.pg-home, html.pg-home body{ overflow:hidden; height:100%; }
-  .home{ height:100dvh; min-height:0; padding:56px 32px 48px; }
+  .home{ height:100dvh; min-height:0; padding:32px 32px; justify-content:center; gap:32px; }
   .home-topo{ grid-template-columns:1fr auto; row-gap:0; }
   .home-topo .rotulo{ display:none; }
   .home-topo .nome{ display:block; grid-column:1; grid-row:1; justify-self:start; font-size:16px; }
-  .home-meio{ position:relative !important; top:auto; bottom:auto; left:auto; right:auto; flex:1 1 0; min-height:0; display:flex; align-items:flex-start; justify-content:center; margin-top:24px; }
-  .home-meio h1{ white-space:normal; text-align:center; line-height:.74; -webkit-text-stroke-width:2px; }
-  .home-links{ flex-direction:row; flex-wrap:wrap; justify-content:center; gap:12px 8px; }
+  .home-meio{ position:relative !important; top:auto; bottom:auto; left:auto; right:auto; flex:none; display:flex; align-items:flex-start; justify-content:center; margin:0; }
+  .home-meio h1{ white-space:normal; text-align:center; line-height:.7; -webkit-text-stroke-width:2px; }
+  .home-topo .redes{ gap:16px; }
+  .home-topo .redes .icone-rede, .home-topo .redes svg{ height:24px; } .home-topo .redes svg{ width:24px; } .home-topo .redes .ic-img{ height:calc(24px * var(--k,1)); }
+  .home-links{ flex-direction:row; flex-wrap:wrap; justify-content:center; gap:12px 8px; width:100%; max-width:340px; margin-left:auto; margin-right:auto; }
   .home-links a{ display:flex; align-items:center; justify-content:center; flex:1 1 auto; box-sizing:border-box; text-decoration:none; font-size:16px; padding:16px 8px; border:1px solid var(--azul-novo); border-radius:999px; transform:none !important; }
   .home-links a:hover{ transform:none !important; }
 }
 @media (max-width:767px) and (max-height:720px){
-  .home{ padding-top:40px; padding-bottom:32px; }
+  .home{ gap:24px; }
   .home-links{ gap:8px; }
   .home-links a{ padding:8px 16px; }
 }
