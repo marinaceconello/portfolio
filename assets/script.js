@@ -20,6 +20,20 @@ document.querySelectorAll('.surge').forEach((el) => observador.observe(el));
 const EXTS = ['jpg', 'jpeg', 'png', 'webp'];
 function caminho(prefixo, n, pad, ext){ return encodeURI(prefixo + String(n).padStart(pad, '0') + '.' + ext); }
 
+/* cor do X: olha o canto superior direito da imagem e escolhe escuro ou claro (igual aos certificados) */
+function corDoX(img, btn){
+  let claro = null;
+  try{
+    const w = img.naturalWidth, h = img.naturalHeight, c = document.createElement('canvas'); c.width = c.height = 24;
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(img, w * .82, 0, w * .18, Math.min(h, w * .18), 0, 0, 24, 24);
+    const d = g.getImageData(0, 0, 24, 24).data; let soma = 0, n = 0;
+    for (let i = 0; i < d.length; i += 4){ if (d[i + 3] < 8) continue; soma += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]; n++; }
+    claro = n ? soma / n > 140 : true;
+  }catch(e){ claro = null; }
+  btn.style.setProperty('--x-cor', claro === null ? '#fff' : (claro ? '#1A0041' : '#fff'));
+}
+
 /* capas: usam o slide 1 de cada manual */
 document.querySelectorAll('img[data-capa-prefixo]').forEach((img) => {
   const pre = img.dataset.capaPrefixo, pad = parseInt(img.dataset.capaPad || '1', 10);
@@ -39,7 +53,11 @@ document.querySelectorAll('.behance-modal').forEach((modal) => {
     if (!slides.length) return;
     atual = (i + slides.length) % slides.length;
     slides.forEach((s, k) => s.classList.toggle('ativo', k === atual));
-    contador.textContent = (atual + 1) + ' / ' + slides.length;
+    const fim = slides[atual].classList.contains('fim');
+    contador.textContent = fim ? '' : (atual + 1) + ' / ' + (slides.length - 1);
+    const btnX = modal.querySelector('.cert-fechar'), im = slides[atual].querySelector('img');
+    if (fim || !im) btnX.style.setProperty('--x-cor', '#fff');
+    else if (im.complete) corDoX(im, btnX); else im.addEventListener('load', () => corDoX(im, btnX), { once: true });
   }
   function carregar(){
     if (carregado) return; carregado = true;
@@ -65,6 +83,9 @@ document.querySelectorAll('.behance-modal').forEach((modal) => {
         modal.querySelectorAll('.seta').forEach(b => b.style.display = 'none');
         return;
       }
+      const f = document.createElement('div'); f.className = 'slide fim';
+      f.innerHTML = '<div class="fim-texto"><p>Gostou do que viu?</p><a href="' + link + '" target="_blank" rel="noopener">Ver projeto no Behance →</a></div>';
+      slides.push(f);
       slides.forEach(s => slidesEl.appendChild(s));
       mostrar(0);
     }
