@@ -123,7 +123,7 @@
   foto.addEventListener('click',function(){
     if(!tem) return;
     clearTimeout(t1); clearTimeout(t2); clearTimeout(t3);
-    n=Math.min(n+1,5);
+    n=Math.min(n+1,2);
     foto.style.setProperty('--enc',(1-.02*n).toFixed(2));
     foto.classList.remove('apertada'); void foto.offsetWidth;
     piscada.classList.add('ativa'); foto.classList.add('apertada');
