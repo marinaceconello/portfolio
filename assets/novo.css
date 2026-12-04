@@ -29,9 +29,9 @@
 .home > *:not(.home-video){ position:relative; z-index:1; }
 .home-topo{ display:grid; grid-template-columns:1fr auto 1fr; align-items:center; }
 .home-topo .rotulo{ justify-self:start; }
-.home-topo .nome{ font-weight:700; text-transform:uppercase; letter-spacing:-0.01em; }
+.home-topo .nome{ font-family:'LoveloBlack',sans-serif; font-style:normal; font-weight:400; font-size:var(--t-corpo); line-height:1; text-transform:uppercase; letter-spacing:-0.01em; }
 .home-topo .redes{ justify-self:end; display:flex; gap:24px; align-items:center; }
-.home-topo .redes .icone-rede,.home-topo .redes svg{ height:24px; } .home-topo .redes svg{ width:24px; } .home-topo .redes .txt{ font-size:24px; }
+.home-topo .redes .icone-rede,.home-topo .redes svg{ height:32px; } .home-topo .redes svg{ width:32px; } .home-topo .redes .txt{ font-size:32px; }
 .home-meio{ position:absolute !important; left:0; right:0; top:10px; bottom:0; display:flex; align-items:center; justify-content:center; padding:0; z-index:1; pointer-events:none; }
 .home-meio h1{ visibility:hidden; margin:0; white-space:nowrap; font-family:'WasBusstickNP',serif; font-weight:400; line-height:1; color:transparent; -webkit-text-stroke:4px var(--azul-novo); letter-spacing:0; }
 .home-links{ display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
@@ -156,7 +156,7 @@
 /* logos de Behance e LinkedIn pintados com a cor do texto (acompanham o hover) */
 .ic-img{ display:block; height:100%; aspect-ratio:var(--r); background:currentColor; -webkit-mask:var(--ic) center/contain no-repeat; mask:var(--ic) center/contain no-repeat; }
 .pg-novo .icone-rede .ic-img{ height:calc(var(--t-icone) * var(--k,1)); }
-.home-topo .redes .ic-img{ height:calc(24px * var(--k,1)); }
+.home-topo .redes .ic-img{ height:calc(32px * var(--k,1)); }
 
 /* ===== Cabeçalho padrão de todas as abas ===== */
 .pg-interna .barra-nav{ border-bottom:none; }
