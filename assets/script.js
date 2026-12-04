@@ -1,31 +1,20 @@
-// entrada de imagens e vídeos: fade in up simples, sem delay longo
+// entrada de imagens e vídeos: fade in up simples; os que aparecem juntos sobem um de cada vez
 const observador = new IntersectionObserver((entradas) => {
-  entradas.forEach(entrada => {
-    if (entrada.isIntersecting){
-      const el = entrada.target;
-      el.classList.add('visivel');
-      observador.unobserve(el);
-      const atraso = parseFloat(el.style.animationDelay || '0') * 1000;
-      setTimeout(() => {
-        el.classList.remove('surge','visivel');
-        el.style.animationDelay = '';
-      }, atraso + 700);
-    }
+  const visiveis = entradas.filter(e => e.isIntersecting).map(e => e.target);
+  visiveis.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) ? -1 : 1);
+  visiveis.forEach((el, i) => {
+    const passo = el.matches('.reel-card, .video-card') ? 0.2 : 0.06;
+    const atraso = i * passo;
+    el.style.animationDelay = atraso + 's';
+    el.classList.add('visivel');
+    observador.unobserve(el);
+    setTimeout(() => {
+      el.classList.remove('surge', 'visivel');
+      el.style.animationDelay = '';
+    }, atraso * 1000 + 700);
   });
 }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-const grupos = new Map();
-document.querySelectorAll('.surge').forEach((el) => {
-  const pai = el.parentElement;
-  if (!grupos.has(pai)) grupos.set(pai, []);
-  grupos.get(pai).push(el);
-});
-grupos.forEach((elementos) => {
-  elementos.forEach((el, i) => {
-    el.style.animationDelay = (i * 0.06) + 's';
-    observador.observe(el);
-  });
-});
+document.querySelectorAll('.surge').forEach((el) => observador.observe(el));
 
 /* Carrossel dos manuais (Behance): lê slides de media/behance/, clique na imagem abre o Behance */
 document.querySelectorAll('.behance-modal').forEach((modal) => {
