@@ -5,7 +5,7 @@
       url('WasBusstickNP.woff2') format('woff2'),
       url('WasBusstickNP.otf') format('opentype'),
       url('WasBusstickNP.ttf') format('truetype');
-  font-display:swap;
+  font-display:block;
 }
 :root{
   --bg-novo:#1A0041; --azul-novo:#6B9AED; --texto-novo:#E8E6FB;
@@ -32,7 +32,7 @@
 .home-topo .redes{ justify-self:end; display:flex; gap:24px; align-items:center; }
 .home-topo .redes .icone-rede,.home-topo .redes svg{ height:24px; } .home-topo .redes svg{ width:24px; } .home-topo .redes .txt{ font-size:24px; }
 .home-meio{ position:absolute !important; left:0; right:0; top:10px; bottom:0; display:flex; align-items:center; justify-content:center; padding:0; z-index:1; pointer-events:none; }
-.home-meio h1{ margin:0; white-space:nowrap; font-family:'WasBusstickNP',serif; font-weight:400; line-height:1; color:transparent; -webkit-text-stroke:4px var(--azul-novo); letter-spacing:0; }
+.home-meio h1{ visibility:hidden; margin:0; white-space:nowrap; font-family:'WasBusstickNP',serif; font-weight:400; line-height:1; color:transparent; -webkit-text-stroke:4px var(--azul-novo); letter-spacing:0; }
 .home-links{ display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap; }
 .home-links a{ display:inline-block; text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:1px; transition:color .9s ease-in-out, transform .7s cubic-bezier(.4,0,.2,1); }
 .home-links a:hover{ color:var(--azul-novo); transform:scale(1.1); }
@@ -133,3 +133,5 @@
 .metricas span{ gap:8px; opacity:1; }
 .metricas svg{ width:1.1em; height:1.1em; }
 .views-insta{ padding:0 4px; }
+
+.home-meio h1.pronto{ visibility:visible; }

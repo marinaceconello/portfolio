@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Marina Ceconello | Portfólio</title>
+<link rel="preload" href="assets/Was%20BusstickNP.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/novo.css">
@@ -45,8 +46,12 @@
     var extra=(alvo-w2)/(h.textContent.length-1);
     h.style.letterSpacing=(extra>0?extra:0)+'px';
   }
-  fit(); window.addEventListener('resize',fit);
-  if(document.fonts){ document.fonts.load('100px WasBusstickNP','Portfolio').then(fit,fit); document.fonts.ready.then(fit); }
+  function mostrar(){ fit(); h.classList.add('pronto'); }
+  window.addEventListener('resize',fit);
+  if(document.fonts){
+    document.fonts.load('100px WasBusstickNP','Portfolio').then(mostrar,mostrar);
+    setTimeout(mostrar,4000); /* garantia caso a fonte falhe */
+  } else mostrar();
 })();
 </script>
 </body>
