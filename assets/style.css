@@ -158,7 +158,6 @@ a{ color: var(--branco); }
   padding: 0.9rem 1.5rem;
   background: rgba(10,0,22,0.92);
   backdrop-filter: blur(6px);
-  border-bottom: 1px solid rgba(237,234,248,0.1);
 }
 .barra-nav .logo-voltar{
   font-family: var(--font-editorial);
