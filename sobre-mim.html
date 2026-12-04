@@ -6,7 +6,7 @@
 <title>Sobre mim | Marina Ceconello</title>
 <link rel="stylesheet" href="assets/fonts.css?v=4">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/novo.css?v=20">
+<link rel="stylesheet" href="assets/novo.css?v=22">
 </head>
 <body class="pg-novo pg-interna pg-sobre" data-acento="azul">
 
@@ -104,13 +104,23 @@
   function ajustar(){
     tela.style.zoom=''; tela.style.height='';
     document.body.classList.remove('sem-rolagem');
-    if(window.innerWidth<1280&&window.innerWidth>=768) return;
+    var larg=window.innerWidth;
+    if(larg<1280&&larg>=768) return;
     document.body.classList.add('sem-rolagem');
     var livre=window.innerHeight-barra.offsetHeight;
+    if(larg<768){
+      /* celular: a foto ocupa o espaço que sobra; se o resto não couber, reduz tudo um pouco */
+      var conteudo=cartao.querySelector('.cartao-conteudo');
+      for(var f=1;f>=.6;f-=.04){
+        tela.style.zoom=f; tela.style.height=(livre/f)+'px';
+        if(conteudo.scrollHeight<=conteudo.clientHeight+1) break;
+      }
+      return;
+    }
     var cs=getComputedStyle(tela), pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
-    var f=Math.min(1,livre/(cartao.offsetHeight+pad));
-    tela.style.zoom=f;
-    tela.style.height=(livre/f)+'px';
+    var f2=Math.min(1,livre/(cartao.offsetHeight+pad));
+    tela.style.zoom=f2;
+    tela.style.height=(livre/f2)+'px';
   }
   window.addEventListener('resize',ajustar);
   window.addEventListener('load',ajustar);
