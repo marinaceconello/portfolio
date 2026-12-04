@@ -41,7 +41,9 @@
 @media (max-width:767px){ .home{ padding:40px 24px; } .home-topo .redes{ gap:24px; } }
 
 /* ---------- SOBRE MIM ---------- */
-.sobre-tela{ min-height:100vh; display:grid; grid-template-columns:667px 575px; justify-content:space-between; align-content:center; padding:132px 230px 120px; box-sizing:border-box; }
+.sobre-tela{ min-height:100vh; display:grid; grid-template-columns:667px 575px; justify-content:space-between; align-content:center; align-items:start; padding:64px 230px; box-sizing:border-box; }
+.pg-sobre.sem-rolagem{ overflow:hidden; }
+.pg-sobre .sobre-col-texto, .pg-sobre .sobre-intro{ text-rendering:geometricPrecision; -webkit-font-smoothing:antialiased; }
 .sobre-col-texto{ min-width:0; }
 .sobre-nome{ display:inline-block; font-weight:700; text-transform:uppercase; letter-spacing:-0.01em; transform-origin:left center; transition:color .4s ease-out, transform .25s ease-out; }
 .sobre-nome:hover{ color:var(--azul-novo); transform:scale(1.08); }
@@ -59,7 +61,7 @@
 .sobre-redes{ display:flex; gap:48px; align-items:center; }
 
 @media (max-width:1759px){
-  .sobre-tela{ grid-template-columns:minmax(0,1fr) 480px; gap:96px; padding:96px 128px; }
+  .sobre-tela{ grid-template-columns:minmax(0,1fr) 480px; gap:96px; padding:64px 128px; }
   .sobre-foto{ width:480px; } .formacao img{ width:80px; height:80px; border-radius:16px; }
   .sobre-redes{ gap:32px; }
 }
@@ -70,7 +72,7 @@
 @media (max-width:767px){ .sobre-tela{ padding:40px 24px; } .sobre-foto{ border-radius:32px; } .formacao{ gap:16px; } .formacao img{ width:64px; height:64px; } .sobre-redes{ gap:24px; } }
 
 /* certificado em tela cheia com fundo desfocado */
-.cert-overlay{ position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:48px; background:rgba(10,0,34,.45); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); opacity:0; pointer-events:none; transition:opacity .35s ease; cursor:pointer; }
+.cert-overlay{ position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:48px; background:rgba(10,0,34,.45); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); opacity:0; pointer-events:none; transition:opacity .35s ease; cursor:default; }
 .cert-overlay.aberto{ opacity:1; pointer-events:auto; }
 .cert-overlay img{ max-width:min(1200px,100%); max-height:100%; border-radius:16px; box-shadow:0 32px 96px rgba(0,0,0,.5); transform:scale(.96); transition:transform .35s ease-out; }
 .cert-overlay.aberto img{ transform:scale(1); }
@@ -136,3 +138,7 @@
 .views-insta{ padding:0 4px; }
 
 .home-meio h1.pronto{ visibility:visible; }
+
+.cert-fechar{ all:unset; position:absolute; top:32px; right:32px; width:48px; height:48px; border-radius:50%; box-sizing:border-box; background:rgba(10,0,34,.7); color:var(--texto-novo); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:color .3s ease-out, background .3s ease-out, transform .25s ease-out; }
+.cert-fechar svg{ width:24px; height:24px; }
+.cert-fechar:hover,.cert-fechar:focus-visible{ color:var(--azul-novo); background:rgba(10,0,34,.95); transform:scale(1.1); }

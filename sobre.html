@@ -43,18 +43,41 @@
 <script>
 (function(){
   var ov=document.getElementById('cert');
+  var X='<button class="cert-fechar" type="button" aria-label="Fechar certificado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>';
   function fechar(){ ov.classList.remove('aberto'); }
   document.querySelectorAll('.formacao').forEach(function(b){
     b.addEventListener('click',function(){
-      ov.innerHTML='';
+      ov.innerHTML=X;
       var img=new Image(); img.alt='Certificado';
-      img.onerror=function(){ ov.innerHTML='<div class="cert-vazio">Certificado em breve</div>'; };
+      img.onerror=function(){ img.remove(); ov.insertAdjacentHTML('beforeend','<div class="cert-vazio">Certificado em breve</div>'); };
       img.src=b.dataset.cert; ov.appendChild(img);
       ov.classList.add('aberto');
+      ov.querySelector('.cert-fechar').addEventListener('click',fechar);
+      ov.querySelector('.cert-fechar').focus();
     });
   });
-  ov.addEventListener('click',fechar);
+  ov.addEventListener('click',function(e){ if(e.target===ov) fechar(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') fechar(); });
+
+  /* em telas de computador, a página inteira cabe na janela, sem barra de rolagem */
+  var tela=document.querySelector('.sobre-tela');
+  function ajustar(){
+    tela.style.zoom=''; tela.style.height='';
+    document.body.classList.remove('sem-rolagem');
+    if(window.innerWidth<1280) return;
+    document.body.classList.add('sem-rolagem');
+    var cs=getComputedStyle(tela);
+    var col=tela.children, alto=0;
+    for(var k=0;k<col.length;k++) alto=Math.max(alto,col[k].offsetHeight);
+    var precisa=alto+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
+    var f=Math.min(1,window.innerHeight/precisa);
+    tela.style.zoom=f;
+    tela.style.height=(window.innerHeight/f)+'px';
+  }
+  window.addEventListener('resize',ajustar);
+  window.addEventListener('load',ajustar);
+  if(document.fonts) document.fonts.ready.then(ajustar);
+  ajustar();
 })();
 </script>
 </body>
