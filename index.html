@@ -7,7 +7,7 @@
 <link rel="preload" href="assets/Was%20BusstickNP.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=4">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/novo.css?v=30">
+<link rel="stylesheet" href="assets/novo.css?v=32">
 </head>
 <body class="pg-novo" data-acento="azul">
 <section class="home">
@@ -41,8 +41,8 @@
       /* celular: "Port" e "folio" em duas linhas, alinhado à esquerda */
       h.innerHTML='Port<br>folio'; h.style.letterSpacing='0'; h.style.fontSize='100px';
       var alvo=window.innerWidth-64, w=h.scrollWidth||h.getBoundingClientRect().width;
-      var t=Math.min(Math.floor(100*alvo/w/8)*8,160);
-      var livre=h.parentElement.clientHeight; if(livre>0) t=Math.min(t,Math.floor(livre/1.8/8)*8);
+      var t=Math.min(Math.floor(100*alvo/w/8)*8,200);
+      var livre=h.parentElement.clientHeight; if(livre>0) t=Math.min(t,Math.floor(livre/1.5/8)*8);
       t=Math.max(t,48);
       h.style.fontSize=t+'px'; h.style.webkitTextStrokeWidth='2px'; return;
     }
