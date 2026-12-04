@@ -128,6 +128,16 @@
     t1=setTimeout(function(){ piscada.classList.remove('ativa'); },80);
     t2=setTimeout(function(){ foto.classList.remove('apertada'); },100);
   });
+  /* clique duplo: pisca duas vezes seguidas, só para teste */
+  foto.addEventListener('dblclick',function(){
+    if(!tem) return;
+    clearTimeout(t1); clearTimeout(t2);
+    piscada.classList.add('ativa'); foto.classList.add('apertada');
+    t1=setTimeout(function(){ piscada.classList.remove('ativa'); },80);
+    setTimeout(function(){ piscada.classList.add('ativa'); },200);
+    setTimeout(function(){ piscada.classList.remove('ativa'); },280);
+    t2=setTimeout(function(){ foto.classList.remove('apertada'); },300);
+  });
 
   /* cartão de visita: inclina de leve e o brilho segue o mouse */
   if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
