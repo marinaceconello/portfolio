@@ -8,7 +8,7 @@
 }
 :root{
   --bg-novo:#1A0041; --azul-novo:#6B9AED; --texto-novo:#E8E6FB;
-  --t-corpo:32px; --t-titulo:96px; --t-sub:48px; --t-icone:56px;
+  --t-corpo:32px; --t-titulo:104px; --t-sub:48px; --t-icone:56px;
 }
 @media (max-width:1759px){ :root{ --t-corpo:24px; --t-titulo:80px; --t-sub:40px; --t-icone:48px; } }
 @media (max-width:1279px){ :root{ --t-corpo:24px; --t-titulo:64px; --t-sub:40px; --t-icone:40px; } }
@@ -78,3 +78,23 @@
 .sobre-resto{ max-width:980px; margin:0 auto; padding:64px 24px 96px; }
 .nav-rodape{ display:flex; flex-wrap:wrap; justify-content:center; gap:16px 40px; padding:0 24px 64px; font-size:var(--t-corpo); }
 .nav-rodape a{ text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:1px; } .nav-rodape a:hover{ color:var(--azul-novo); }
+
+/* ===== Padrão de títulos, subtítulos e margens (todas as páginas) ===== */
+:root{ --margem:230px; }
+@media (max-width:1759px){ :root{ --margem:128px; } }
+@media (max-width:1279px){ :root{ --margem:48px; } }
+@media (max-width:767px){ :root{ --margem:24px; } }
+
+.titulo-lov, .pg-interna main h2, .pg-novo .section-title, .pg-interna .section-title,
+.sobre-col-texto h1, .sobre-col-texto h2{
+  font-family:'LovelaceText',serif !important; font-style:normal !important; font-weight:700 !important;
+  letter-spacing:-0.04em !important; line-height:1 !important; text-transform:none !important; color:var(--azul-novo);
+}
+.pg-interna{ --azul-novo:var(--acento); }
+.pg-interna main h2{ font-size:var(--t-titulo); margin:0 0 24px; }
+.pg-interna .section-title, .pg-novo .section-title{ font-size:var(--t-sub); margin:72px 0 24px; }
+.pg-interna main .kicker{ font-family:'GlacialIndifference',sans-serif; font-style:normal; font-weight:400; color:var(--texto-novo); font-size:var(--t-corpo); line-height:1; letter-spacing:-0.02em; margin:0 0 24px; }
+.pg-interna main{ max-width:none; padding:72px var(--margem) 128px; }
+.pg-interna .barra-nav{ padding-left:var(--margem); padding-right:var(--margem); }
+.pg-interna .arco-marca{ right:var(--margem); }
+.sobre-resto{ max-width:none; padding:0 var(--margem) 128px; }
