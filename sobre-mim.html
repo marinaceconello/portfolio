@@ -123,7 +123,7 @@
   foto.addEventListener('click',function(){
     if(!tem||ocupado) return; ocupado=true;
     piscada.classList.add('ativa');
-    setTimeout(function(){ piscada.classList.remove('ativa'); ocupado=false; },225);
+    setTimeout(function(){ piscada.classList.remove('ativa'); ocupado=false; },100);
   });
 
   /* cartão de visita: inclina de leve e o brilho segue o mouse */
@@ -134,7 +134,7 @@
       var px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
       cartao.style.setProperty('--rx',(py*MAX_X).toFixed(2)+'deg');
       cartao.style.setProperty('--ry',(-px*MAX_Y).toFixed(2)+'deg');
-      cartao.style.setProperty('--brilho',((.5-(px+py)/2)*100).toFixed(1)+'%');
+      cartao.style.setProperty('--brilho',((.5+(px-py)/2)*100).toFixed(1)+'%');
     });
     cartao.addEventListener('pointerenter',function(){ cartao.classList.add('inclinando'); });
     cartao.addEventListener('pointerleave',function(){
