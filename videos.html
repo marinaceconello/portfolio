@@ -163,6 +163,25 @@
     });
     it.addEventListener('mouseleave',function(){ it.style.setProperty('--mx',0); it.style.setProperty('--my',0); });
   });
+  /* celular: o balanço vem do movimento do aparelho */
+  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches && window.DeviceOrientationEvent && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var base=null, ativo=false, itens=document.querySelectorAll('.cap-item');
+    function mexer(e){
+      if(e.gamma==null||e.beta==null) return;
+      if(!base) base={g:e.gamma,b:e.beta};
+      base.g+=(e.gamma-base.g)*.02; base.b+=(e.beta-base.b)*.02;
+      var x=Math.max(-1,Math.min(1,(e.gamma-base.g)/14)), y=Math.max(-1,Math.min(1,(e.beta-base.b)/14));
+      itens.forEach(function(it){ it.style.setProperty('--mx',x.toFixed(3)); it.style.setProperty('--my',y.toFixed(3)); });
+    }
+    function ligar(){ if(ativo) return; ativo=true; window.addEventListener('deviceorientation',mexer); }
+    ligar();
+    if(typeof DeviceOrientationEvent.requestPermission==='function'){
+      document.addEventListener('click',function pedir(){
+        document.removeEventListener('click',pedir);
+        DeviceOrientationEvent.requestPermission().then(function(r){ if(r==='granted') ligar(); }).catch(function(){});
+      });
+    }
+  }
 })();
 </script>
 </body>

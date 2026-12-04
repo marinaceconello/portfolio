@@ -131,8 +131,9 @@
   var foto=document.getElementById('foto'), piscada=foto.querySelector('.piscando'), tem=false, ocupado=false;
   var teste=new Image(); teste.onload=function(){ tem=true; }; teste.src=piscada.getAttribute('src');
   var t1,t2,t3,n=0;
+  var soMouse=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
   foto.addEventListener('click',function(){
-    if(!tem) return;
+    if(!tem||!soMouse) return;
     clearTimeout(t1); clearTimeout(t2); clearTimeout(t3);
     n=Math.min(n+1,2);
     foto.style.setProperty('--enc',(1-.02*n).toFixed(2));
