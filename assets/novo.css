@@ -187,3 +187,6 @@
 .metricas{ color:var(--texto-novo); flex-wrap:wrap; }
 .reels-grid, .videos-grid.verticais{ max-width:960px; }
 .views-topo svg{ width:40px; height:40px; }
+
+.sobre-foto-wrap{ transition:transform .08s ease-out; }
+.sobre-foto-wrap.apertada{ transform:scale(.96); }
