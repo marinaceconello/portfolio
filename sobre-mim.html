@@ -159,17 +159,15 @@
       cartao.style.setProperty('--rx','0deg'); cartao.style.setProperty('--ry','0deg'); cartao.style.setProperty('--brilho','50%');
     });
   } else if(window.DeviceOrientationEvent && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    /* celular: o cartão e o brilho acompanham o balanço do aparelho */
-    var MAX_X=3, MAX_Y=4, base=null, ativo=false;
+    /* celular: só o cartão acompanha o balanço do aparelho */
+    var MAX_X=9, MAX_Y=12, base=null, ativo=false;
     function mexer(e){
       if(e.gamma==null||e.beta==null) return;
       if(!base) base={g:e.gamma,b:e.beta};
       base.g+=(e.gamma-base.g)*.02; base.b+=(e.beta-base.b)*.02;   /* o ponto de repouso se ajusta devagar */
-      var px=Math.max(-1,Math.min(1,(e.gamma-base.g)/25))*.5, py=Math.max(-1,Math.min(1,(e.beta-base.b)/25))*.5;
-      cartao.classList.add('inclinando');
+      var px=Math.max(-1,Math.min(1,(e.gamma-base.g)/14))*.5, py=Math.max(-1,Math.min(1,(e.beta-base.b)/14))*.5;
       cartao.style.setProperty('--rx',(py*MAX_X).toFixed(2)+'deg');
       cartao.style.setProperty('--ry',(-px*MAX_Y).toFixed(2)+'deg');
-      cartao.style.setProperty('--brilho',((.5+(px-py)/2)*100).toFixed(1)+'%');
     }
     function ligar(){ if(ativo) return; ativo=true; window.addEventListener('deviceorientation',mexer); }
     ligar();
