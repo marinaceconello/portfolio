@@ -43,20 +43,28 @@
     }, { rootMargin: '1000px' });
     pre.observe(canvas);
 
-    if (canvas.dataset.gimbal === 'auto') {
-      const ver = new IntersectionObserver(e => {
-        if (!e.some(x => x.isIntersecting)) return;
-        ver.disconnect();
-        let ini = null;
-        const tick = t => {
-          if (!imgs.length || !imgs.every((_, i) => pronto(i)) || !pronto(0)) return requestAnimationFrame(tick);
-          ini ??= t;
-          atual = Math.min(TOTAL - 1, (t - ini) / 1000 * FPS);
-          desenhar(Math.floor(atual));
-          if (atual < TOTAL - 1) requestAnimationFrame(tick);
-        };
-        setTimeout(() => requestAnimationFrame(tick), +canvas.dataset.atraso || 0);
-      }, { threshold: .4 });
+    if (canvas.dataset.gimbal === 'auto') {       // toca sempre que a seção entra na tela, e volta ao início ao sair
+      let id = 0, tocando = false, tm = 0;
+      const ver = new IntersectionObserver(e => e.forEach(x => {
+        if (x.intersectionRatio >= .5 && !tocando) {
+          tocando = true;
+          clearTimeout(tm);
+          tm = setTimeout(() => {
+            const meu = ++id; let ini = null;
+            const tick = t => {
+              if (meu !== id) return;
+              if (!imgs.length || !imgs.every((_, i) => pronto(i))) return requestAnimationFrame(tick);
+              ini ??= t;
+              atual = Math.min(TOTAL - 1, (t - ini) / 1000 * FPS);
+              desenhar(Math.floor(atual));
+              if (atual < TOTAL - 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          }, 600 + (+canvas.dataset.atraso || 0));
+        } else if (!x.isIntersecting && tocando) {
+          tocando = false; id++; clearTimeout(tm); atual = 0; desenhar(0);
+        }
+      }), { threshold: [0, .5] });
       ver.observe(canvas);
       return;
     }

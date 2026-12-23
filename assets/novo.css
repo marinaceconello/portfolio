@@ -250,8 +250,7 @@
 .spec{ position:absolute; right:101.4%; width:44%; transform:translateY(-50%); text-align:right; align-items:flex-end; display:flex; flex-direction:column; gap:4px; font-size:16px; line-height:1.2; color:var(--texto-novo); opacity:0; transition:opacity .4s ease-out; }
 .spec.ligado{ opacity:1; }
 .spec b{ font-size:24px; line-height:1; font-weight:700; color:var(--texto-novo); }
-@media (max-width:767px){
-  .captacao{ grid-template-columns:1fr; gap:48px; }
+@media (max-width:1799px){
   .celular-caixa{ margin-left:0; width:100%; margin-bottom:calc(28% + 56px); }
   .fone-svg{ display:none; }
   .celular-caixa .spec{ right:auto !important; width:46%; transform:none; text-align:left; align-items:flex-start; }
@@ -260,7 +259,8 @@
   .celular-caixa .spec:nth-of-type(3){ left:0; top:142% !important; }
   .celular-caixa .spec:nth-of-type(4){ left:52%; top:142% !important; }
 }
-}
+@media (max-width:767px){
+  .captacao{ grid-template-columns:1fr; gap:48px; }
 }
 
 .home-topo a.nome{ color:var(--texto-novo); text-decoration:none; transition:color .3s ease-out, transform .2s ease-out; }
