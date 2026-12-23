@@ -135,14 +135,17 @@
   }); },{threshold:[0,.6],rootMargin:'200px 0px'});
   NOMES.forEach(function(nome){
     var c=document.createElement('div'); c.className='video-card surge';
-    c.dataset.src='media/'+encodeURIComponent(nome)+'.mp4';
+    c.dataset.src='media/'+encodeURIComponent(nome.normalize('NFC'))+'.mp4';
     c.innerHTML='<video muted loop playsinline preload="metadata"></video>'+
       '<div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>'+
       '<div class="legenda"><span class="titulo"></span></div>';
     c.querySelector('.titulo').textContent=nome;
     var v=c.querySelector('video');
     v.addEventListener('loadeddata',function(){ c.classList.add('cheio'); });
-    v.addEventListener('error',function(){ c.remove(); });     // arquivo ainda não enviado: não mostra cartão vazio
+    v.addEventListener('error',function(){                      // o Windows/GitHub às vezes grava acento "decomposto": tenta essa forma antes de desistir
+      if(!c.dataset.tentou){ c.dataset.tentou=1; v.src='media/'+encodeURIComponent(nome.normalize('NFD'))+'.mp4'; }
+      else c.remove();                                           // arquivo ainda não enviado: não mostra cartão vazio
+    });
     if(!toque){ c.addEventListener('mouseenter',function(){ v.play().catch(function(){}); }); c.addEventListener('mouseleave',function(){ v.pause(); }); }
     grade.appendChild(c); vistos.observe(c);
   });
