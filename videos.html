@@ -6,7 +6,7 @@
 <title>Vídeos | Marina Ceconello</title>
 <link rel="stylesheet" href="assets/fonts.css?v=4">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/novo.css?v=59">
+<link rel="stylesheet" href="assets/novo.css?v=60">
 </head>
 <body class="pg-interna" data-acento="azul">
 
@@ -66,30 +66,7 @@
   </div>
 
   <p class="section-title">Verticais · Reels e Shorts</p>
-  <p class="aviso">Marina, arrasta seus vídeos verticais pra pasta "media" com estes nomes: reel-1.mp4, reel-2.mp4, reel-3.mp4.</p>
-  <div class="videos-grid verticais">
-    <div class="video-card surge" id="reel-1" onmouseenter="this.querySelector('video').play()" onmouseleave="this.querySelector('video').pause()">
-      <video src="media/reel-1.mp4" muted loop playsinline preload="metadata"
-        onloadeddata="document.getElementById('reel-1').classList.add('cheio')"></video>
-      <div class="midia-vazia"><div class="icone">▷</div><span>Reel ou short</span><small>media/reel-1.mp4</small></div>
-      <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-      <div class="legenda"><span class="titulo">Reel ou short</span></div>
-    </div>
-    <div class="video-card surge" id="reel-2" onmouseenter="this.querySelector('video').play()" onmouseleave="this.querySelector('video').pause()">
-      <video src="media/reel-2.mp4" muted loop playsinline preload="metadata"
-        onloadeddata="document.getElementById('reel-2').classList.add('cheio')"></video>
-      <div class="midia-vazia"><div class="icone">▷</div><span>Reel ou short</span><small>media/reel-2.mp4</small></div>
-      <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-      <div class="legenda"><span class="titulo">Reel ou short</span></div>
-    </div>
-    <div class="video-card surge" id="reel-3" onmouseenter="this.querySelector('video').play()" onmouseleave="this.querySelector('video').pause()">
-      <video src="media/reel-3.mp4" muted loop playsinline preload="metadata"
-        onloadeddata="document.getElementById('reel-3').classList.add('cheio')"></video>
-      <div class="midia-vazia"><div class="icone">▷</div><span>Reel ou short</span><small>media/reel-3.mp4</small></div>
-      <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-      <div class="legenda"><span class="titulo">Reel ou short</span></div>
-    </div>
-  </div>
+  <div class="videos-grid verticais" id="reels"></div>
 
   <p class="section-title">Vídeos do YouTube</p>
   <div class="videos-grid horizontais">
@@ -139,6 +116,38 @@
 <script src="assets/celular.js" defer></script>
 <script src="assets/gimbal.js" defer></script>
 <script src="assets/nav.js" defer></script>
+<script>
+/* reels editados: para adicionar um, coloque o arquivo na pasta "media" e escreva o nome (sem .mp4) na lista abaixo.
+   Se o arquivo não existir ainda, o cartão simplesmente não aparece. */
+(function(){
+  var NOMES=[
+    'Reformar sua casa','Ano Novo','Porsche Azul','Porsche Laranja','Macan Miami Blue','Doutor',
+    'Cupula lançamento','Balneário Convite','Todo mundo odeia o último dia de meta','Censurar os clientes',
+    'Mini Carregadeira Rayane','Décimo Terceiro','Angelo Bonés','Criativo Final do Ano','Meu nome é Carlo Perino'
+  ];
+  var grade=document.getElementById('reels'), toque=!matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var vistos=new IntersectionObserver(function(es){ es.forEach(function(e){
+    var c=e.target, v=c.querySelector('video');
+    if(e.isIntersecting && !c.dataset.src_ok){ c.dataset.src_ok=1; c.classList.add('visivel'); v.src=c.dataset.src; }
+    if(toque && c.classList.contains('cheio')){                 // celular: toca sozinho enquanto está bem à vista
+      if(e.intersectionRatio>=.6) v.play().catch(function(){}); else v.pause();
+    }
+  }); },{threshold:[0,.6],rootMargin:'200px 0px'});
+  NOMES.forEach(function(nome){
+    var c=document.createElement('div'); c.className='video-card surge';
+    c.dataset.src='media/'+encodeURIComponent(nome)+'.mp4';
+    c.innerHTML='<video muted loop playsinline preload="metadata"></video>'+
+      '<div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>'+
+      '<div class="legenda"><span class="titulo"></span></div>';
+    c.querySelector('.titulo').textContent=nome;
+    var v=c.querySelector('video');
+    v.addEventListener('loadeddata',function(){ c.classList.add('cheio'); });
+    v.addEventListener('error',function(){ c.remove(); });     // arquivo ainda não enviado: não mostra cartão vazio
+    if(!toque){ c.addEventListener('mouseenter',function(){ v.play().catch(function(){}); }); c.addEventListener('mouseleave',function(){ v.pause(); }); }
+    grade.appendChild(c); vistos.observe(c);
+  });
+})();
+</script>
 <script>
 /* captação: o microfone entra; no celular (scroll) as linhas e os megapixels aparecem quando a animação termina */
 (function(){
