@@ -6,6 +6,12 @@
   const TOTAL = 134, FPS = 25, W = 820, H = 1224;
   const semMovimento = false;   // o site anima sempre
 
+  function quandoEntrar(canvas, fn) {              // espera a seção ganhar a classe "entrou" (início do fade in)
+    const sec = canvas.closest('.captacao');
+    if (!sec || sec.classList.contains('entrou')) return fn();
+    const mo = new MutationObserver(() => { if (sec.classList.contains('entrou')) { mo.disconnect(); fn(); } });
+    mo.observe(sec, { attributes: true, attributeFilter: ['class'] });
+  }
   function iniciar(canvas) {
     const pasta = canvas.dataset.frames || 'frames/';
     const url = i => window.GIMBAL_FRAMES ? window.GIMBAL_FRAMES[i] : pasta + String(i + 1).padStart(3, '0') + '.webp';
@@ -43,27 +49,17 @@
     }, { rootMargin: '1000px' });
     pre.observe(canvas);
 
-    if (canvas.dataset.gimbal === 'auto') {       // toca sempre que a seção entra na tela, e volta ao início ao sair
-      let id = 0, tocando = false, tm = 0;
-      const ver = new IntersectionObserver(e => e.forEach(x => {
-        if (x.intersectionRatio >= .2 && !tocando) {
-          tocando = true; ver.disconnect();   // toca uma vez só
-          clearTimeout(tm);
-          tm = setTimeout(() => {
-            const meu = ++id; let ini = null;
-            const tick = t => {
-              if (meu !== id) return;
-              if (!imgs.length || !imgs.every((_, i) => pronto(i))) return requestAnimationFrame(tick);
-              ini ??= t;
-              atual = Math.min(TOTAL - 1, (t - ini) / 1000 * FPS);
-              desenhar(Math.floor(atual));
-              if (atual < TOTAL - 1) requestAnimationFrame(tick);
-            };
-            requestAnimationFrame(tick);
-          }, 600 + (+canvas.dataset.atraso || 0));
-        }
-      }), { threshold: [0, .2] });
-      ver.observe(canvas);
+    if (canvas.dataset.gimbal === 'auto') {       // toca uma vez, junto com o fade in da seção
+      quandoEntrar(canvas, () => setTimeout(() => {
+        let ini = null;
+        const tick = t => {
+          ini ??= t;
+          atual = Math.min(TOTAL - 1, (t - ini) / 1000 * FPS);
+          desenhar(Math.floor(atual));
+          if (atual < TOTAL - 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }, +canvas.dataset.atraso || 0));
       return;
     }
 

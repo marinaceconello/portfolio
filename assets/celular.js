@@ -7,6 +7,12 @@
   const NOMES = ['frente', 'sombra', 'costas', 'final'];
   const suave = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
+  function quandoEntrar(canvas, fn) {              // espera a seção ganhar a classe "entrou" (início do fade in)
+    const sec = canvas.closest('.captacao');
+    if (!sec || sec.classList.contains('entrou')) return fn();
+    const mo = new MutationObserver(() => { if (sec.classList.contains('entrou')) { mo.disconnect(); fn(); } });
+    mo.observe(sec, { attributes: true, attributeFilter: ['class'] });
+  }
   function iniciar(canvas) {
     const pasta = canvas.dataset.imagens || 'celular/';
     const ctx = canvas.getContext('2d');
@@ -45,26 +51,16 @@
     carregar.catch(e => console.error(e));
 
 
-    if (canvas.dataset.celular === 'auto') {      // toca sempre que a seção entra na tela, e volta ao início ao sair
-      let id = 0, tocando = false, tm = 0;
-      const ver = new IntersectionObserver(e => e.forEach(x => {
-        if (x.intersectionRatio >= .2 && !tocando) {
-          tocando = true; ver.disconnect();   // toca uma vez só
-          carregar.then(() => {
-            clearTimeout(tm);
-            tm = setTimeout(() => {
-              const meu = ++id, t0 = performance.now();
-              const tick = t => {
-                if (meu !== id) return;
-                desenhar(atual = Math.min(1, (t - t0) / DURACAO));
-                if (atual < 1) requestAnimationFrame(tick);
-              };
-              requestAnimationFrame(tick);
-            }, 600 + (+canvas.dataset.atraso || 0));
-          }, () => {});
-        }
-      }), { threshold: [0, .2] });
-      ver.observe(canvas.parentElement);
+    if (canvas.dataset.celular === 'auto') {      // toca uma vez, junto com o fade in da seção
+      const comecar = () => carregar.then(() => setTimeout(() => {
+        const t0 = performance.now();
+        const tick = t => {
+          desenhar(atual = Math.min(1, (t - t0) / DURACAO));
+          if (atual < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }, +canvas.dataset.atraso || 0), () => {});
+      quandoEntrar(canvas, comecar);
       return;
     }
 
