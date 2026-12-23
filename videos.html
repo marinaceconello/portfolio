@@ -6,7 +6,7 @@
 <title>Vídeos | Marina Ceconello</title>
 <link rel="stylesheet" href="assets/fonts.css?v=4">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/novo.css?v=40">
+<link rel="stylesheet" href="assets/novo.css?v=43">
 </head>
 <body class="pg-interna" data-acento="azul">
 
@@ -41,28 +41,22 @@
     </figure>
     <figure class="cap-item cap-fone" style="--i:1">
       <div class="fone-palco" id="fone-palco">
-        <svg class="fone-svg" viewBox="0 0 800 520" aria-hidden="true">
-          <g class="fone-corpo cap-tilt">
-            <rect x="250" y="64" width="150" height="312" rx="26" fill="#1F3F7A" stroke="#9CC0FD" stroke-width="3"/>
-            <circle cx="285" cy="110" r="17" fill="#05080F" stroke="#9CC0FD" stroke-width="3"/><circle cx="285" cy="110" r="6" fill="#1F3F7A"/>
-            <circle cx="285" cy="222" r="17" fill="#05080F" stroke="#9CC0FD" stroke-width="3"/><circle cx="285" cy="222" r="6" fill="#1F3F7A"/>
-            <circle cx="285" cy="334" r="17" fill="#05080F" stroke="#9CC0FD" stroke-width="3"/><circle cx="285" cy="334" r="6" fill="#1F3F7A"/>
-            <circle cx="326" cy="110" r="5" fill="#E8E6FB"/>
-            <rect x="460" y="64" width="150" height="312" rx="26" fill="#0B1020" stroke="#9CC0FD" stroke-width="3"/>
-            <rect x="468" y="72" width="134" height="296" rx="19" fill="#27508F"/>
-            <circle cx="535" cy="92" r="6" fill="#0B1020"/>
-          </g>
-          <g class="fone-linhas" fill="none" stroke="#E8E6FB" stroke-width="2" stroke-linecap="round">
-            <path class="linha" d="M268 110 H228"/><circle class="ponto" cx="268" cy="110" r="3.5" fill="#E8E6FB"/>
-            <path class="linha" d="M268 222 H228"/><circle class="ponto" cx="268" cy="222" r="3.5" fill="#E8E6FB"/>
-            <path class="linha" d="M268 334 H228"/><circle class="ponto" cx="268" cy="334" r="3.5" fill="#E8E6FB"/>
-            <path class="linha" d="M541 92 H640"/><circle class="ponto" cx="541" cy="92" r="3.5" fill="#E8E6FB"/>
+        <div class="fone-fotos cap-tilt">
+          <img class="fr" src="media/captacao-s25-frente.png" alt="Samsung Galaxy S25, tela">
+          <img class="tr" src="media/captacao-s25-tras.png" alt="Samsung Galaxy S25, traseira">
+        </div>
+        <svg class="fone-svg" viewBox="0 0 1660 909" aria-hidden="true">
+          <g fill="none" stroke="#E8E6FB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path class="linha" d="M548 143 H746"/><circle class="ponto" cx="746" cy="143" r="6" fill="#E8E6FB" stroke="none"/>
+            <path class="linha" d="M548 345 L787 236 H857"/><circle class="ponto" cx="857" cy="236" r="6" fill="#E8E6FB" stroke="none"/>
+            <path class="linha" d="M548 555 L841 297 H911"/><circle class="ponto" cx="911" cy="297" r="6" fill="#E8E6FB" stroke="none"/>
+            <path class="linha" d="M548 765 L896 361 H966"/><circle class="ponto" cx="966" cy="361" r="6" fill="#E8E6FB" stroke="none"/>
           </g>
         </svg>
-        <div class="spec" style="left:0;top:18.3%"><b><span data-n="12">0</span> MP</b><span>Ultragrande-angular</span></div>
-        <div class="spec" style="left:0;top:40.2%"><b><span data-n="50">0</span> MP</b><span>Grande-angular<br>Zoom de qualidade óptica de 2x</span></div>
-        <div class="spec" style="left:0;top:61.6%"><b><span data-n="10">0</span> MP</b><span>Teleobjetiva<br>Zoom óptico de 3x</span></div>
-        <div class="spec spec-dir" style="left:81%;top:12.3%"><b><span data-n="12">0</span> MP</b><span>Câmera de selfie</span></div>
+        <div class="spec" style="top:15.7%"><b><span data-n="12">0</span> MP</b><span>Câmera de selfie</span></div>
+        <div class="spec" style="top:38%"><b><span data-n="12">0</span> MP</b><span>Ultragrande-angular</span></div>
+        <div class="spec" style="top:61%"><b><span data-n="50">0</span> MP</b><span>Grande-angular<br>Zoom óptico 2x</span></div>
+        <div class="spec" style="top:84.2%"><b><span data-n="10">0</span> MP</b><span>Teleobjetiva<br>Zoom óptico 3x</span></div>
       </div>
       <figcaption>Samsung Galaxy S25</figcaption>
     </figure>
@@ -155,8 +149,8 @@
     cap.classList.add('entrou');
     setTimeout(function(){ palco.classList.add('entrou');
     linhas.forEach(function(l,i){
-      setTimeout(function(){ l.style.transition='stroke-dashoffset .6s ease-out'; l.style.strokeDashoffset=0; pontos[i].classList.add('ligado'); },700+i*350);
-      setTimeout(function(){ specs[i].classList.add('ligado'); contar(specs[i].querySelector('[data-n]'),+specs[i].querySelector('[data-n]').dataset.n); },1200+i*350);
+      setTimeout(function(){ l.style.transition='stroke-dashoffset .6s ease-out'; l.style.strokeDashoffset=0; pontos[i].classList.add('ligado'); },2000+i*350);
+      setTimeout(function(){ specs[i].classList.add('ligado'); contar(specs[i].querySelector('[data-n]'),+specs[i].querySelector('[data-n]').dataset.n); },2500+i*350);
     }); },500);
   },{threshold:.4}).observe(palco);
   /* gimbal: fechado, abrindo, aberto (3 etapas); clique repete */
