@@ -6,7 +6,7 @@
 <title>Vídeos | Marina Ceconello</title>
 <link rel="stylesheet" href="assets/fonts.css?v=4">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/novo.css?v=45">
+<link rel="stylesheet" href="assets/novo.css?v=48">
 </head>
 <body class="pg-interna" data-acento="azul">
 
@@ -39,27 +39,27 @@
       </div>
       <figcaption>Hollyland Lark M2</figcaption>
     </figure>
-    <figure class="cap-item cap-fone" style="--i:1">
-      <div class="fone-palco" id="fone-palco">
-        <div class="fone-fotos cap-tilt">
-          <img class="fr" src="media/captacao-s25-frente.png" alt="Samsung Galaxy S25, tela">
-          <img class="tr" src="media/captacao-s25-tras.png" alt="Samsung Galaxy S25, traseira">
-        </div>
-        <svg class="fone-svg" viewBox="0 0 1660 909" aria-hidden="true">
+  </div>
+
+  <div class="celular-trilho">
+    <div class="celular-fixo" id="celular-fixo">
+      <div class="celular-caixa">
+        <canvas data-celular="scroll" data-imagens="media/celular/" role="img" aria-label="Galaxy visto de costas deslizando sobre outro com a tela para a frente"></canvas>
+        <svg class="fone-svg" viewBox="0 0 1536 1024" aria-hidden="true">
           <g fill="none" stroke="#E8E6FB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <path class="linha" d="M548 143 H746"/><circle class="ponto" cx="746" cy="143" r="6" fill="#E8E6FB" stroke="none"/>
-            <path class="linha" d="M548 345 L787 236 H857"/><circle class="ponto" cx="857" cy="236" r="6" fill="#E8E6FB" stroke="none"/>
-            <path class="linha" d="M548 555 L841 297 H911"/><circle class="ponto" cx="911" cy="297" r="6" fill="#E8E6FB" stroke="none"/>
-            <path class="linha" d="M548 765 L896 361 H966"/><circle class="ponto" cx="966" cy="361" r="6" fill="#E8E6FB" stroke="none"/>
+            <path class="linha" d="M-20 104 H416"/><circle class="ponto" cx="416" cy="104" r="7" fill="#E8E6FB" stroke="none"/>
+            <path class="linha" d="M-20 330 L453 214 H543"/><circle class="ponto" cx="543" cy="214" r="7" fill="#E8E6FB" stroke="none"/>
+            <path class="linha" d="M-20 560 L518 287 H608"/><circle class="ponto" cx="608" cy="287" r="7" fill="#E8E6FB" stroke="none"/>
+            <path class="linha" d="M-20 790 L584 364 H674"/><circle class="ponto" cx="674" cy="364" r="7" fill="#E8E6FB" stroke="none"/>
           </g>
         </svg>
-        <div class="spec" style="top:15.7%"><b><span data-n="12">0</span> MP</b><span>Câmera de selfie</span></div>
-        <div class="spec" style="top:38%"><b><span data-n="12">0</span> MP</b><span>Ultragrande-angular</span></div>
-        <div class="spec" style="top:61%"><b><span data-n="50">0</span> MP</b><span>Grande-angular<br>Zoom óptico 2x</span></div>
-        <div class="spec" style="top:84.2%"><b><span data-n="10">0</span> MP</b><span>Teleobjetiva<br>Zoom óptico 3x</span></div>
+        <div class="spec" style="top:10.2%"><b><span data-n="12">0</span> MP</b><span>Câmera de selfie</span></div>
+        <div class="spec" style="top:32.2%"><b><span data-n="12">0</span> MP</b><span>Ultragrande-angular</span></div>
+        <div class="spec" style="top:54.7%"><b><span data-n="50">0</span> MP</b><span>Grande-angular<br>Zoom óptico 2x</span></div>
+        <div class="spec" style="top:77.1%"><b><span data-n="10">0</span> MP</b><span>Teleobjetiva<br>Zoom óptico 3x</span></div>
       </div>
-      <figcaption>Samsung Galaxy S25</figcaption>
-    </figure>
+      <p class="gimbal-legenda">Samsung Galaxy S25</p>
+    </div>
   </div>
 
   <div class="gimbal-trilho">
@@ -131,28 +131,40 @@
 </div>
 
 <script src="assets/script.js"></script>
+<script src="assets/celular.js" defer></script>
 <script src="assets/gimbal.js" defer></script>
 <script src="assets/nav.js" defer></script>
 <script>
-/* captação: o celular aparece inteiro, as linhas se desenham até as câmeras e os megapixels contam de 0 até o valor */
+/* captação: o microfone entra; no celular (scroll) as linhas e os megapixels aparecem quando a animação termina */
 (function(){
-  var palco=document.getElementById('fone-palco'); if(!palco) return;
-  var linhas=palco.querySelectorAll('.linha'), pontos=palco.querySelectorAll('.ponto'), specs=palco.querySelectorAll('.spec');
+  var cap=document.querySelector('.captacao');
+  new IntersectionObserver(function(es,ob){ if(!es[0].isIntersecting) return; ob.disconnect(); cap.classList.add('entrou'); },{threshold:.4}).observe(cap);
+  var fixo=document.getElementById('celular-fixo'), trilho=fixo.parentNode;
+  var linhas=fixo.querySelectorAll('.linha'), pontos=fixo.querySelectorAll('.ponto'), specs=fixo.querySelectorAll('.spec'), tm=[], ligado=false;
   linhas.forEach(function(l){ var t=l.getTotalLength(); l.style.strokeDasharray=t; l.style.strokeDashoffset=t; });
   function contar(el,alvo){
     var ini=performance.now(),dur=900;
     (function passo(t){ var k=Math.min((t-ini)/dur,1); el.textContent=Math.round(alvo*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(passo); })(ini);
   }
-  var rodou=false, cap=document.querySelector('.captacao');
-  new IntersectionObserver(function(es,ob){
-    if(rodou||!es[0].isIntersecting) return; rodou=true; ob.disconnect();
-    cap.classList.add('entrou');
-    setTimeout(function(){ palco.classList.add('entrou');
+  function mostrar(){
+    ligado=true;
     linhas.forEach(function(l,i){
-      setTimeout(function(){ l.style.transition='stroke-dashoffset .6s ease-out'; l.style.strokeDashoffset=0; pontos[i].classList.add('ligado'); },2000+i*350);
-      setTimeout(function(){ specs[i].classList.add('ligado'); contar(specs[i].querySelector('[data-n]'),+specs[i].querySelector('[data-n]').dataset.n); },2500+i*350);
-    }); },500);
-  },{threshold:.4}).observe(palco);
+      tm.push(setTimeout(function(){ l.style.transition='stroke-dashoffset .6s ease-out'; l.style.strokeDashoffset=0; pontos[i].classList.add('ligado'); },i*300));
+      tm.push(setTimeout(function(){ specs[i].classList.add('ligado'); var n=specs[i].querySelector('[data-n]'); contar(n,+n.dataset.n); },500+i*300));
+    });
+  }
+  function esconder(){
+    ligado=false; tm.forEach(clearTimeout); tm=[];
+    linhas.forEach(function(l){ l.style.transition='stroke-dashoffset .25s ease-in'; l.style.strokeDashoffset=l.getTotalLength(); });
+    pontos.forEach(function(p){ p.classList.remove('ligado'); });
+    specs.forEach(function(sp){ sp.classList.remove('ligado'); });
+  }
+  function checar(){
+    var r=trilho.getBoundingClientRect();
+    var p=-r.top/Math.max(1,(r.height-innerHeight)*.9);
+    if(p>=.995&&!ligado) mostrar(); else if(p<.97&&ligado) esconder();
+  }
+  addEventListener('scroll',checar,{passive:true}); addEventListener('resize',checar);
   /* balanço suave: o equipamento inclina devagar para o lado do mouse */
   document.querySelectorAll('.cap-item').forEach(function(it){
     it.addEventListener('mousemove',function(e){
