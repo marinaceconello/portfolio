@@ -4,7 +4,7 @@
    data-gimbal="auto":   toca uma vez quando aparece na tela */
 (() => {
   const TOTAL = 134, FPS = 25, W = 820, H = 1224;
-  const semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const semMovimento = false;   // o site anima sempre
 
   function iniciar(canvas) {
     const pasta = canvas.dataset.frames || 'frames/';
@@ -46,8 +46,8 @@
     if (canvas.dataset.gimbal === 'auto') {       // toca sempre que a seção entra na tela, e volta ao início ao sair
       let id = 0, tocando = false, tm = 0;
       const ver = new IntersectionObserver(e => e.forEach(x => {
-        if (x.intersectionRatio >= .5 && !tocando) {
-          tocando = true;
+        if (x.intersectionRatio >= .3 && !tocando) {
+          tocando = true; ver.disconnect();   // toca uma vez só
           clearTimeout(tm);
           tm = setTimeout(() => {
             const meu = ++id; let ini = null;
@@ -61,10 +61,8 @@
             };
             requestAnimationFrame(tick);
           }, 600 + (+canvas.dataset.atraso || 0));
-        } else if (!x.isIntersecting && tocando) {
-          tocando = false; id++; clearTimeout(tm); atual = 0; desenhar(0);
         }
-      }), { threshold: [0, .5] });
+      }), { threshold: [0, .3] });
       ver.observe(canvas);
       return;
     }

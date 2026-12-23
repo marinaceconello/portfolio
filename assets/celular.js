@@ -44,13 +44,12 @@
     }))).then(() => { ok = true; desenhar(atual); });
     carregar.catch(e => console.error(e));
 
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { atual = 1; carregar.then(() => desenhar(1)); return; }
 
     if (canvas.dataset.celular === 'auto') {      // toca sempre que a seção entra na tela, e volta ao início ao sair
       let id = 0, tocando = false, tm = 0;
       const ver = new IntersectionObserver(e => e.forEach(x => {
-        if (x.intersectionRatio >= .5 && !tocando) {
-          tocando = true;
+        if (x.intersectionRatio >= .3 && !tocando) {
+          tocando = true; ver.disconnect();   // toca uma vez só
           carregar.then(() => {
             clearTimeout(tm);
             tm = setTimeout(() => {
@@ -63,10 +62,8 @@
               requestAnimationFrame(tick);
             }, 600 + (+canvas.dataset.atraso || 0));
           }, () => {});
-        } else if (!x.isIntersecting && tocando) {
-          tocando = false; id++; clearTimeout(tm); atual = 0; desenhar(0);
         }
-      }), { threshold: [0, .5] });
+      }), { threshold: [0, .3] });
       ver.observe(canvas.parentElement);
       return;
     }
