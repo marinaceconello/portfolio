@@ -6,7 +6,7 @@
 <title>Vídeos | Marina Ceconello</title>
 <link rel="stylesheet" href="assets/fonts.css?v=4">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/novo.css?v=48">
+<link rel="stylesheet" href="assets/novo.css?v=50">
 </head>
 <body class="pg-interna" data-acento="azul">
 
@@ -131,6 +131,7 @@
 </div>
 
 <script src="assets/script.js"></script>
+<script>(function(){var pc=matchMedia("(hover:hover) and (pointer:fine)").matches;document.querySelectorAll("canvas[data-celular]").forEach(function(c){c.dataset.celular=pc?"auto":"scroll"});document.querySelectorAll("canvas[data-gimbal]").forEach(function(c){c.dataset.gimbal=pc?"auto":"scroll"});})();</script>
 <script src="assets/celular.js" defer></script>
 <script src="assets/gimbal.js" defer></script>
 <script src="assets/nav.js" defer></script>
@@ -159,12 +160,9 @@
     pontos.forEach(function(p){ p.classList.remove('ligado'); });
     specs.forEach(function(sp){ sp.classList.remove('ligado'); });
   }
-  function checar(){
-    var r=trilho.getBoundingClientRect();
-    var p=-r.top/Math.max(1,(r.height-innerHeight)*.9);
-    if(p>=.995&&!ligado) mostrar(); else if(p<.97&&ligado) esconder();
-  }
-  addEventListener('scroll',checar,{passive:true}); addEventListener('resize',checar);
+  var cv=trilho.querySelector('canvas');
+  cv.addEventListener('celular:fim',function(){ if(!ligado) mostrar(); });
+  cv.addEventListener('celular:volta',function(){ if(ligado) esconder(); });
   /* balanço suave: o equipamento inclina devagar para o lado do mouse */
   document.querySelectorAll('.cap-item').forEach(function(it){
     it.addEventListener('mousemove',function(e){

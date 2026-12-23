@@ -17,8 +17,10 @@
     const img = {};
     let alvo = 0, atual = 0, ok = false, rodando = false;
 
+    let fim = false;
     function desenhar(p) {
       if (!ok) return;
+      if ((p >= 1) !== fim) { fim = p >= 1; canvas.dispatchEvent(new CustomEvent(fim ? 'celular:fim' : 'celular:volta')); }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       if (p >= 1) return ctx.drawImage(img.final, 0, 0);
       const k = 1 - suave(Math.min(1, p / .95)), x = DX * k, y = DY * k;
@@ -42,7 +44,7 @@
     }))).then(() => { ok = true; desenhar(atual); });
     carregar.catch(e => console.error(e));
 
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { atual = 1; return; }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { atual = 1; carregar.then(() => desenhar(1)); return; }
 
     if (canvas.dataset.celular === 'auto') {
       const ver = new IntersectionObserver(e => {
@@ -62,7 +64,7 @@
       return;
     }
 
-    const trilho = canvas.closest('.celular-trilho');
+    const trilho = canvas.parentElement;
     function passo() {
       atual += (alvo - atual) * .18;
       if (Math.abs(alvo - atual) < .0008) atual = alvo;
@@ -70,9 +72,9 @@
       if (atual !== alvo) requestAnimationFrame(passo); else rodando = false;
     }
     function medir() {
-      const r = trilho.getBoundingClientRect();
-      // termina em 90% do trilho, para a imagem final ficar um instante parada
-      alvo = Math.min(1, Math.max(0, -r.top / Math.max(1, (r.height - innerHeight) * .9)));
+      const r = trilho.getBoundingClientRect();   // sem travar a tela: começa ao entrar, termina com a caixa quase centralizada
+      const ini = innerHeight * .95, fimTop = (innerHeight - r.height) / 2 + r.height * .1;
+      alvo = Math.min(1, Math.max(0, (ini - r.top) / Math.max(1, ini - fimTop)));
       if (!rodando) { rodando = true; requestAnimationFrame(passo); }
     }
     addEventListener('scroll', medir, { passive: true });

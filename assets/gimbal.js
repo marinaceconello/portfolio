@@ -61,7 +61,7 @@
       return;
     }
 
-    const trilho = canvas.closest('.gimbal-trilho');
+    const trilho = canvas;
     function passo() {                           // suaviza o movimento da roda do mouse
       atual += (alvo - atual) * .22;
       if (Math.abs(alvo - atual) < .05) atual = alvo;
@@ -70,7 +70,8 @@
     }
     function medir() {
       const r = trilho.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+      const ini = innerHeight * .95, fimTop = (innerHeight - r.height) / 2 + r.height * .1;   // sem travar a tela
+      const p = Math.min(1, Math.max(0, (ini - r.top) / Math.max(1, ini - fimTop)));
       alvo = p * (TOTAL - 1);
       if (!rodando) { rodando = true; requestAnimationFrame(passo); }
     }
