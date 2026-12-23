@@ -2,7 +2,8 @@
    data-celular="scroll": o scroll controla | data-celular="auto": toca uma vez ao aparecer */
 (() => {
   const W = 1536, H = 1024;               // imagem final
-  const DX = 570, DY = 675;               // de onde o celular vem, ao longo do próprio eixo
+  const DX = 285, DY = 340;               // de onde o celular vem, ao longo do próprio eixo
+  const S = .6;                           // resolução interna do canvas (mais leve, ainda nítido no tamanho da tela)
   const DURACAO = 1600;                   // ms, só no modo auto
   const NOMES = ['frente', 'sombra', 'costas', 'final'];
   const suave = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
@@ -16,30 +17,31 @@
   function iniciar(canvas) {
     const pasta = canvas.dataset.imagens || 'celular/';
     const ctx = canvas.getContext('2d');
-    canvas.width = W + DX; canvas.height = H + DY;   // espaço extra para o celular entrar
+    canvas.width = Math.round((W + DX) * S); canvas.height = Math.round((H + DY) * S);   // espaço extra para o celular entrar
     const tmp = document.createElement('canvas');
-    tmp.width = W; tmp.height = H;
+    tmp.width = Math.round(W * S); tmp.height = Math.round(H * S);
     const tx = tmp.getContext('2d');
     const img = {};
     let alvo = 0, atual = 0, ok = false, rodando = false;
 
     let fim = false;
+    const sc = {};                                    // cópias já reduzidas, para desenhar leve a cada quadro
     function desenhar(p) {
       if (!ok) return;
       if ((p >= 1) !== fim) { fim = p >= 1; canvas.dispatchEvent(new CustomEvent(fim ? 'celular:fim' : 'celular:volta')); }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (p >= 1) return ctx.drawImage(img.final, 0, 0);
-      const k = 1 - suave(Math.min(1, p / .95)), x = DX * k, y = DY * k;
+      if (p >= 1) return ctx.drawImage(sc.final, 0, 0);
+      const k = 1 - suave(Math.min(1, p / .95)), x = DX * k * S, y = DY * k * S;
       tx.globalCompositeOperation = 'source-over';
-      tx.clearRect(0, 0, W, H);
-      tx.drawImage(img.frente, 0, 0);
+      tx.clearRect(0, 0, tmp.width, tmp.height);
+      tx.drawImage(sc.frente, 0, 0);
       tx.globalCompositeOperation = 'source-atop';  // sombra só em cima do outro celular
-      tx.drawImage(img.sombra, x, y);
+      tx.drawImage(sc.sombra, x, y);
       ctx.drawImage(tmp, 0, 0);
-      ctx.drawImage(img.costas, x, y);
+      ctx.drawImage(sc.costas, x, y);
       if (p > .95) {                                // encaixa na imagem final exata
         ctx.globalAlpha = (p - .95) / .05;
-        ctx.drawImage(img.final, 0, 0);
+        ctx.drawImage(sc.final, 0, 0);
         ctx.globalAlpha = 1;
       }
     }
@@ -47,8 +49,17 @@
       const im = img[n] = new Image();
       im.onload = res; im.onerror = () => rej(new Error('Imagem não encontrada: ' + im.src));
       im.src = window.CELULAR_IMAGENS ? window.CELULAR_IMAGENS[n] : pasta + n + '.webp';
-    }))).then(() => { ok = true; desenhar(atual); });
+    }))).then(() => {
+      NOMES.forEach(n => {
+        const c = document.createElement('canvas');
+        c.width = Math.round(W * S); c.height = Math.round(H * S);
+        c.getContext('2d').drawImage(img[n], 0, 0, c.width, c.height);
+        sc[n] = c;
+      });
+      ok = true; desenhar(atual);
+    });
     carregar.catch(e => console.error(e));
+    canvas.pronto = carregar;
 
 
     if (canvas.dataset.celular === 'auto') {      // toca uma vez, junto com o fade in da seção

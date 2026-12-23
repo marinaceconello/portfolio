@@ -28,10 +28,13 @@
       ctx.drawImage(imgs[i], 0, 0, W, H);
       desenhado = i;
     }
+    let todos;
+    canvas.pronto = new Promise(r => todos = r);
     function carregar() {
+      let n = 0;
       for (let i = 0; i < TOTAL; i++) {
         const im = imgs[i] = new Image();
-        im.onload = () => desenhar(Math.round(atual));
+        im.onload = im.onerror = () => { desenhar(Math.round(atual)); if (++n === TOTAL) todos(); };
         im.src = url(i);
       }
     }
@@ -47,7 +50,7 @@
     const pre = new IntersectionObserver(e => {
       if (e.some(x => x.isIntersecting)) { pre.disconnect(); carregar(); }
     }, { rootMargin: '1000px' });
-    pre.observe(canvas);
+    if (canvas.dataset.gimbal === 'auto') { pre.disconnect(); carregar(); } else pre.observe(canvas);   // no computador baixa já na abertura da página
 
     if (canvas.dataset.gimbal === 'auto') {       // toca uma vez, junto com o fade in da seção
       quandoEntrar(canvas, () => setTimeout(() => {
