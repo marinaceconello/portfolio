@@ -234,17 +234,16 @@
 .slide.fim .fim-texto p{ font-family:'GlacialIndifference',sans-serif; font-weight:700; font-size:var(--t-sub); line-height:1.1; color:var(--azul-novo); }
 
 /* ===== captação ===== */
-.captacao{ display:grid; grid-template-columns:1fr 2.6fr .6fr; gap:32px; align-items:end; }
+.captacao{ display:grid; grid-template-columns:1fr 2.6fr; gap:32px; align-items:end; }
 .cap-item{ opacity:0; transform:translateY(24px); perspective:900px; }
 .captacao.entrou .cap-item{ opacity:1; transform:none; transition:opacity .5s ease-out, transform .5s ease-out; transition-delay:calc(var(--i,0) * .35s); }
 .cap-item{ margin:0; display:flex; flex-direction:column; gap:16px; align-items:center; justify-content:flex-end; }
 .cap-item img{ display:block; height:auto; } .cap-gimbal img{ max-width:100%; }
 .cap-mic .camadas{ width:min(100%,330px); }
-.cap-gimbal .gimbal-palco{ position:relative; max-height:360px; height:360px; width:auto; max-width:100%; cursor:pointer; }
-.gimbal-palco .gb{ position:absolute; height:auto; max-height:none; opacity:0; transition:opacity .45s ease-in-out; }
-.gimbal-palco .g1{ opacity:1; }
-.gimbal-palco.e2 .g1{ opacity:0; } .gimbal-palco.e2 .g2{ opacity:1; }
-.gimbal-palco.e3 .g1, .gimbal-palco.e3 .g2{ opacity:0; } .gimbal-palco.e3 .g3{ opacity:1; }
+.gimbal-trilho{ height:350vh; margin-top:64px; }
+.gimbal-fixo{ position:sticky; top:0; height:100vh; height:100svh; display:grid; place-items:center; }
+.gimbal-fixo canvas{ height:min(72vh,612px); max-width:100%; aspect-ratio:820/1224; object-fit:contain; }
+.gimbal-legenda{ position:absolute; bottom:32px; left:0; right:0; margin:0; text-align:center; font-size:var(--t-corpo); line-height:1; color:var(--texto-novo); }
 .cap-item figcaption{ font-size:var(--t-corpo); line-height:1; text-align:center; color:var(--texto-novo); }
 .fone-palco{ position:relative; width:100%; aspect-ratio:1660 / 909; }
 .fone-fotos{ position:absolute; left:33.73%; top:7.7%; width:66.27%; aspect-ratio:1100 / 799; }

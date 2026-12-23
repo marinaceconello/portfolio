@@ -6,7 +6,7 @@
 <title>Vídeos | Marina Ceconello</title>
 <link rel="stylesheet" href="assets/fonts.css?v=4">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/novo.css?v=43">
+<link rel="stylesheet" href="assets/novo.css?v=45">
 </head>
 <body class="pg-interna" data-acento="azul">
 
@@ -60,14 +60,13 @@
       </div>
       <figcaption>Samsung Galaxy S25</figcaption>
     </figure>
-    <figure class="cap-item cap-gimbal" style="--i:2">
-      <div class="cap-tilt"><div class="gimbal-palco" role="img" aria-label="Gimbal DJI Osmo abrindo em 3 etapas" style="aspect-ratio:861 / 1650">
-        <img class="gb g1" src="media/captacao-gimbal-1.png" alt="" style="left:9.58%;top:31.16%;width:74.03%">
-        <img class="gb g2" src="media/captacao-gimbal-2.png" alt="" style="left:0.00%;top:30.52%;width:85.04%">
-        <img class="gb g3" src="media/captacao-gimbal-3.png" alt="" style="left:14.85%;top:0.00%;width:85.15%">
-      </div></div>
-      <figcaption>Gimbal DJI Osmo 8 Pro</figcaption>
-    </figure>
+  </div>
+
+  <div class="gimbal-trilho">
+    <div class="gimbal-fixo">
+      <canvas data-gimbal="scroll" data-frames="media/gimbal/" role="img" aria-label="Gimbal DJI abrindo e recebendo o celular"></canvas>
+      <p class="gimbal-legenda">Gimbal DJI Osmo 8 Pro</p>
+    </div>
   </div>
 
   <p class="section-title">Verticais · Reels e Shorts</p>
@@ -132,6 +131,7 @@
 </div>
 
 <script src="assets/script.js"></script>
+<script src="assets/gimbal.js" defer></script>
 <script src="assets/nav.js" defer></script>
 <script>
 /* captação: o celular aparece inteiro, as linhas se desenham até as câmeras e os megapixels contam de 0 até o valor */
@@ -153,16 +153,6 @@
       setTimeout(function(){ specs[i].classList.add('ligado'); contar(specs[i].querySelector('[data-n]'),+specs[i].querySelector('[data-n]').dataset.n); },2500+i*350);
     }); },500);
   },{threshold:.4}).observe(palco);
-  /* gimbal: fechado, abrindo, aberto (3 etapas); clique repete */
-  var gp=document.querySelector('.gimbal-palco');
-  function abrirGimbal(){
-    gp.className='gimbal-palco';
-    void gp.offsetWidth;
-    setTimeout(function(){ gp.classList.add('e2'); },900);
-    setTimeout(function(){ gp.classList.remove('e2'); gp.classList.add('e3'); },1700);
-  }
-  new IntersectionObserver(function(es,ob){ if(!es[0].isIntersecting) return; ob.disconnect(); setTimeout(abrirGimbal,1000); },{threshold:.4}).observe(gp);
-  gp.parentNode.addEventListener('click',function(){ abrirGimbal(); });
   /* balanço suave: o equipamento inclina devagar para o lado do mouse */
   document.querySelectorAll('.cap-item').forEach(function(it){
     it.addEventListener('mousemove',function(e){
