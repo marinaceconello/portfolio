@@ -55,7 +55,7 @@
           desenhar(Math.floor(atual));
           if (atual < TOTAL - 1) requestAnimationFrame(tick);
         };
-        requestAnimationFrame(tick);
+        setTimeout(() => requestAnimationFrame(tick), +canvas.dataset.atraso || 0);
       }, { threshold: .4 });
       ver.observe(canvas);
       return;
