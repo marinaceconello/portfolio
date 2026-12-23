@@ -46,7 +46,7 @@
     if (canvas.dataset.gimbal === 'auto') {       // toca sempre que a seção entra na tela, e volta ao início ao sair
       let id = 0, tocando = false, tm = 0;
       const ver = new IntersectionObserver(e => e.forEach(x => {
-        if (x.intersectionRatio >= .3 && !tocando) {
+        if (x.intersectionRatio >= .2 && !tocando) {
           tocando = true; ver.disconnect();   // toca uma vez só
           clearTimeout(tm);
           tm = setTimeout(() => {
@@ -62,7 +62,7 @@
             requestAnimationFrame(tick);
           }, 600 + (+canvas.dataset.atraso || 0));
         }
-      }), { threshold: [0, .3] });
+      }), { threshold: [0, .2] });
       ver.observe(canvas);
       return;
     }
