@@ -62,10 +62,11 @@
       "nome": "Angelovo 2",
       "ativo": true,
       "views": 125000,
-      "curtidas": null,
-      "comentarios": null,
-      "compartilhamentos": null,
-      "salvamentos": null
+      "curtidas": 1905,
+      "comentarios": 37,
+      "compartilhamentos": 508,
+      "salvamentos": null,
+      "republicacoes": 16
     }
   ]
 }

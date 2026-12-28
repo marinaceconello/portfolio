@@ -402,7 +402,6 @@
 a.capa-card{ text-decoration:none; color:inherit; display:block; }
 
 /* métricas do carrossel: numa linha só, mais juntas */
-.carrossel .metricas{ flex-wrap:nowrap; gap:0; justify-content:space-between; width:100%; padding:0; font-size:24px; }
-@media (max-width:767px){ .carrossel .metricas{ font-size:16px; } }
+.carrossel .metricas{ flex-wrap:nowrap; gap:0; justify-content:space-between; width:100%; padding:0; font-size:16px; }
 .carrossel .metricas span{ gap:6px; white-space:nowrap; }
 
