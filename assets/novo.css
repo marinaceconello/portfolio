@@ -244,7 +244,7 @@
 .cap-item img{ display:block; height:auto; } .cap-gimbal img{ max-width:100%; }
 .cap-mic .camadas{ width:min(100%,330px); }
 .cap-gimbal{ --gh:480px; }
-.cap-gimbal canvas{ height:var(--gh); margin-bottom:calc(var(--gh) * -.144 + 8px); width:auto; max-width:100%; aspect-ratio:820/1224; object-fit:contain; display:block; }
+.cap-gimbal canvas{ --gw:min(100%, calc(var(--gh) * .67)); width:var(--gw); height:auto; margin-bottom:calc(var(--gw) * -.216 + 8px); aspect-ratio:820/1224; display:block; }
 .cap-item figcaption{ font-size:var(--t-corpo); line-height:1; text-align:center; color:var(--texto-novo); }
 .fone-palco{ width:100%; }
 .celular-caixa{ position:relative; margin-left:38%; width:62%; aspect-ratio:1536/1024; }
@@ -421,18 +421,21 @@ a.capa-card{ text-decoration:none; color:inherit; display:block; }
 /* faixa azul no fim das páginas: chamada do WhatsApp à esquerda; em Vídeos, o total à direita (mesmas margens do site) */
 .cta-zap{ background:var(--azul-novo); margin-top:96px; padding:80px var(--margem); display:flex; justify-content:space-between; align-items:center; gap:48px; }
 .pg-sobre .cta-zap{ margin-top:0; }
-.cta-zap-esq{ display:flex; flex-direction:column; align-items:flex-start; gap:32px; }
+.cta-zap-esq{ display:flex; flex-direction:column; align-items:flex-end; gap:32px; }
 .cta-zap h3{ margin:0; font-family:'LovelaceBold',serif; font-weight:700; font-size:var(--t-sub); line-height:1; letter-spacing:-0.04em; color:#0A0016; }
 .cta-zap-btn{ display:inline-flex; align-items:center; gap:16px; background:#0A0016; color:var(--texto-novo); text-decoration:none; font-size:var(--t-corpo); line-height:1; padding:24px 40px; border-radius:999px; transition:background-color .25s ease-out, color .25s ease-out; }
 .cta-zap-btn svg{ width:32px; height:32px; }
 .cta-zap-btn:hover{ background:#fff; color:#0A0016; }
-.cta-zap-dir{ text-align:right; }
+.cta-zap-dir{ text-align:left; }
 .total-num{ margin:0; }
 .total-num b{ font-family:'LovelaceBold',serif; font-weight:700; font-size:var(--t-titulo); line-height:1; letter-spacing:-0.04em; color:#0A0016; }
 .total-leg{ margin:16px 0 0; font-size:var(--t-sub); line-height:1; font-family:'LovelaceBold',serif; letter-spacing:-0.04em; color:#0A0016; }
-@media (max-width:767px){ .cta-zap{ flex-direction:column; align-items:flex-start; padding-top:64px; padding-bottom:64px; gap:48px; } .cta-zap-dir{ text-align:left; } .cta-zap-btn{ padding:16px 24px; } .cta-zap-btn svg{ width:24px; height:24px; } }
+@media (max-width:767px){ .cta-zap{ flex-direction:column; align-items:flex-start; padding-top:64px; padding-bottom:64px; gap:48px; } .cta-zap-esq{ align-items:flex-start; } .cta-zap-btn{ padding:16px 24px; } .cta-zap-btn svg{ width:24px; height:24px; } }
 
 /* Design: imagem abre o preview, texto leva ao Behance */
 .capa-card .capa-img{ cursor:pointer; }
 a.ver-behance{ color:var(--azul-novo); text-decoration:none; cursor:pointer; }
 a.ver-behance:hover{ text-decoration:underline; text-underline-offset:2px; }
+
+/* botão flutuante do WhatsApp maior no computador */
+@media (min-width:1280px){ .botoes-flutuantes{ right:32px; bottom:32px; } .botao-flutuante{ width:80px; height:80px; } .botao-flutuante svg{ width:40px; height:40px; } }
