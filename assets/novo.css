@@ -239,7 +239,7 @@
 /* ===== captação ===== */
 .captacao{ display:grid; grid-template-columns:1.1fr 2.9fr 1.1fr; gap:32px; align-items:start; }
 .cap-item{ opacity:0; transform:translateY(24px); perspective:900px; }
-.captacao.entrou .cap-item{ opacity:1; transform:none; transition:opacity .5s ease-out, transform .5s ease-out; transition-delay:calc(var(--i,0) * .6s); }
+.captacao.entrou .cap-item{ opacity:1; transform:none; transition:opacity .4s ease-out, transform .4s ease-out; transition-delay:calc(var(--i,0) * .2s); }
 .cap-item{ margin:0; display:flex; flex-direction:column; gap:16px; align-items:center; justify-content:flex-end; }
 .cap-item img{ display:block; height:auto; } .cap-gimbal img{ max-width:100%; }
 .cap-mic .camadas{ width:min(100%,330px); }

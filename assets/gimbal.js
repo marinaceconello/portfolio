@@ -3,7 +3,7 @@
    data-gimbal="scroll": o scroll controla os frames (o trilho define a duração)
    data-gimbal="auto":   toca uma vez quando aparece na tela */
 (() => {
-  const TOTAL = 134, FPS = 25, W = 820, H = 1224;
+  const TOTAL = 134, FPS = 40, W = 820, H = 1224;
   const semMovimento = false;   // o site anima sempre
 
   function quandoEntrar(canvas, fn) {              // espera a seção ganhar a classe "entrou" (início do fade in)
