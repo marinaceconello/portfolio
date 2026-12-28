@@ -25,7 +25,7 @@
 
 <main>
   <h2>Social Media</h2>
-  <p class="kicker">vídeos e conteúdo que eu crio, com dado real por trás</p>
+  <p class="kicker" id="descricao">conteúdos que eu criei somam +1.8M visualizações, +129.4K curtidas, +1.1K comentários, +48.8K compartilhamentos e +5.1K salvamentos.</p>
 
   <p class="section-title">Meus números</p>
   <div class="stats" id="stats">
@@ -170,6 +170,7 @@
   }
   function montar(d){
     var s=somar(d), cartoes=raiz.querySelectorAll('.stat');
+    document.getElementById('descricao').textContent='conteúdos que eu criei somam +'+fmt(s.t.views)+' visualizações, +'+fmt(s.t.curtidas)+' curtidas, +'+fmt(s.t.comentarios)+' comentários, +'+fmt(s.t.compartilhamentos)+' compartilhamentos e +'+fmt(s.t.salvamentos)+' salvamentos.';
     cartoes.forEach(function(card,i){
       var b=card.querySelector('b'), c=b.dataset.campo;
       b.dataset.alvo=s.t[c];
