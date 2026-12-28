@@ -402,8 +402,10 @@
 a.capa-card{ text-decoration:none; color:inherit; display:block; }
 
 /* métricas do carrossel: numa linha só, mais juntas */
-.carrossel .metricas{ flex-wrap:nowrap; gap:0; justify-content:space-between; width:100%; padding:0; font-size:16px; }
-.carrossel .metricas span{ gap:6px; white-space:nowrap; }
+.carrossel .metricas{ flex-wrap:nowrap; gap:24px; justify-content:center; width:100%; padding:0; font-size:16px; }
+.carrossel .metricas span{ flex-direction:column; align-items:center; gap:8px; white-space:nowrap; line-height:1; }
+.carrossel .metricas svg{ width:32px; height:32px; }
+@media (max-width:767px){ .carrossel .metricas{ gap:16px; } .carrossel .metricas svg{ width:24px; height:24px; } }
 
 
 /* botão "O que eu fiz" (Vídeos) */
