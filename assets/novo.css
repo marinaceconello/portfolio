@@ -393,10 +393,14 @@
 
 /* carrossel infinito dos vídeos (Social Media) */
 .carrossel{ overflow:hidden; width:100vw; margin-left:calc(50% - 50vw); padding:16px 0 24px; }
-.carrossel-trilho{ display:flex; align-items:flex-start; width:max-content; animation:passar 48s linear infinite; }
-.carrossel-trilho:hover, .carrossel-trilho.parado{ animation-play-state:paused; }
+.carrossel-trilho{ display:flex; align-items:flex-start; width:max-content; animation:passar 150s linear infinite; }
 .carrossel .reel-card{ flex:none; width:320px; margin-right:24px; }
 @keyframes passar{ to{ transform:translateX(-50%); } }
-@media (max-width:767px){ .carrossel .reel-card{ width:240px; margin-right:16px; } .carrossel-trilho{ animation-duration:40s; } }
+@media (max-width:767px){ .carrossel .reel-card{ width:256px; margin-right:16px; } .carrossel-trilho{ animation-duration:120s; } }
 
 a.capa-card{ text-decoration:none; color:inherit; display:block; }
+
+/* métricas do carrossel: numa linha só, mais juntas */
+.carrossel .metricas{ flex-wrap:nowrap; gap:12px; justify-content:flex-start; padding:0; font-size:16px; }
+.carrossel .metricas span{ gap:6px; white-space:nowrap; }
+@media (max-width:767px){ .carrossel .metricas{ gap:8px; } }

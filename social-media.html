@@ -6,7 +6,7 @@
 <title>Social Media | Marina Ceconello</title>
 <link rel="stylesheet" href="assets/fonts.css?v=4">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/novo.css?v=68">
+<link rel="stylesheet" href="assets/novo.css?v=69">
 </head>
 <body class="pg-interna" data-acento="azul">
 
@@ -171,14 +171,13 @@
     box.addEventListener('click',function(e){
       if(e.target.closest('.abrir-insta')) return;
       if(box.classList.contains('com-som')){
-        v.pause(); box.classList.remove('com-som'); document.getElementById('trilho-reels').classList.remove('parado'); return;
+        v.pause(); box.classList.remove('com-som'); return;
       }
       cards.forEach(function(o){
         if(o===box) return;
         var ov=o.querySelector('video'); o.classList.remove('com-som'); ov.muted=true;
       });
       v.currentTime=0; v.muted=false; v.play(); box.classList.add('com-som');
-      document.getElementById('trilho-reels').classList.add('parado');
     });
   });
 })();
