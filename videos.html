@@ -6,7 +6,7 @@
 <title>Vídeos | Marina Ceconello</title>
 <link rel="stylesheet" href="assets/fonts.css?v=4">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/novo.css?v=73">
+<link rel="stylesheet" href="assets/novo.css?v=74">
 </head>
 <body class="pg-interna" data-acento="azul">
 
@@ -25,10 +25,10 @@
 
 <main>
   <h2>Vídeos</h2>
-  <p class="kicker">da gravação à edição!</p>
-  <p class="video-intro">180+ vídeos editados: roteirização, direção, captação e edição.</p>
+  <p class="kicker">roteirização, gravação, direção e edição</p>
+  <p class="video-intro">180+ vídeos editados</p>
 
-  <p class="section-title">Captação</p>
+  <p class="section-title">Meus equipamentos de captação</p>
   <div class="captacao">
     <figure class="cap-item cap-mic" style="--i:0">
       <div class="cap-tilt camadas" role="img" aria-label="Microfones de lapela sem fio Hollyland Lark M2 com estojo de carregamento">
@@ -65,10 +65,10 @@
     </figure>
   </div>
 
-  <p class="section-title">Verticais · Reels e Shorts</p>
+  <p class="section-title">Vídeos para redes sociais</p>
   <div class="reels-grid" id="reels"></div>
 
-  <p class="section-title">Vídeos do YouTube</p>
+  <p class="section-title">Vídeos para YouTube</p>
   <div class="videos-grid horizontais">
     <div class="video-yt surge">
     <div class="video-card youtube">
@@ -153,6 +153,25 @@
     });
     todos.push(box); grade.appendChild(c); vistos.observe(c);
   });
+})();
+</script>
+<script>
+/* "O que eu fiz": botão sob cada vídeo. Preencha a lista com o nome do vídeo e o que foi feito nele.
+   Vídeo sem entrada na lista não mostra botão. Exemplo:  'Porsche Azul':['Roteirização','Gravação','Direção','Edição'] */
+(function(){
+  var FEZ={
+  };
+  function botao(card, chave){
+    var itens=FEZ[chave]; if(!itens||!itens.length) return;
+    var b=document.createElement('button'); b.type='button'; b.className='fez-btn'; b.textContent='O que eu fiz';
+    b.setAttribute('aria-expanded','false');
+    var l=document.createElement('div'); l.className='fez-lista'; l.hidden=true;
+    itens.forEach(function(t){ var s=document.createElement('span'); s.textContent=t; l.appendChild(s); });
+    b.addEventListener('click',function(){ var a=l.hidden; l.hidden=!a; b.setAttribute('aria-expanded',String(a)); b.classList.toggle('aberto',a); });
+    card.appendChild(b); card.appendChild(l);
+  }
+  document.querySelectorAll('#reels .reel-card').forEach(function(c){ botao(c, c.querySelector('.reel-titulo').textContent); });
+  document.querySelectorAll('.video-yt').forEach(function(c){ botao(c, c.querySelector('.yt-titulo').textContent); });
 })();
 </script>
 <script>
