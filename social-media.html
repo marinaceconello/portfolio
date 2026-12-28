@@ -6,7 +6,7 @@
 <title>Social Media | Marina Ceconello</title>
 <link rel="stylesheet" href="assets/fonts.css?v=4">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/novo.css?v=62">
+<link rel="stylesheet" href="assets/novo.css?v=65">
 </head>
 <body class="pg-interna" data-acento="azul">
 
@@ -29,13 +29,12 @@
 
   <p class="section-title">Meus números</p>
   <div class="stats" id="stats">
-    <div class="stat stat-grande surge"><b data-campo="views">0</b><span>visualizações</span></div>
-    <div class="stat surge"><b data-campo="curtidas">0</b><span>curtidas</span></div>
-    <div class="stat surge"><b data-campo="comentarios">0</b><span>comentários</span></div>
-    <div class="stat surge"><b data-campo="compartilhamentos">0</b><span>compartilhamentos</span></div>
-    <div class="stat surge"><b data-campo="salvamentos">0</b><span>salvamentos</span></div>
+    <div class="stat surge"><small>mais de</small><b data-campo="views">0</b><span>visualizações</span></div>
+    <div class="stat surge"><small>mais de</small><b data-campo="curtidas">0</b><span>curtidas</span></div>
+    <div class="stat surge"><small>mais de</small><b data-campo="comentarios">0</b><span>comentários</span></div>
+    <div class="stat surge"><small>mais de</small><b data-campo="compartilhamentos">0</b><span>compartilhamentos</span></div>
+    <div class="stat surge"><small>mais de</small><b data-campo="salvamentos">0</b><span>salvamentos</span></div>
   </div>
-  <p class="stats-nota" id="stats-nota"></p>
 
   <p class="section-title">Alguns dos meus vídeos</p>
   <div class="reels-grid">
@@ -126,9 +125,11 @@
 /* números do topo: somam os vídeos de data/social-stats.json (vídeo excluído continua contando com o último dado) */
 (function(){
   var CAMPOS=['views','curtidas','comentarios','compartilhamentos','salvamentos'];
-  var NOMES={views:'visualizações',curtidas:'curtidas',comentarios:'comentários',compartilhamentos:'compartilhamentos',salvamentos:'salvamentos'};
-  var fmt=new Intl.NumberFormat('pt-BR');
-  var raiz=document.getElementById('stats'), nota=document.getElementById('stats-nota');
+  function fmt(n){
+    function c(x,s){ var t=(Math.floor(x*10)/10).toFixed(1); return t.replace(/\.0$/,'')+s; }   // sempre arredonda para baixo: "mais de"
+    return n>=1e6?c(n/1e6,'M'):n>=1e3?c(n/1e3,'K'):String(n);
+  }
+  var raiz=document.getElementById('stats');
   function somar(d){
     var t={}, n={};
     CAMPOS.forEach(function(c){ t[c]=0; n[c]=0; });
@@ -140,7 +141,7 @@
     function passo(ts){
       if(ini===null) ini=ts;
       var p=Math.min(1,(ts-ini)/dur), e=1-Math.pow(1-p,3);
-      el.textContent=fmt.format(Math.round(alvo*e));
+      el.textContent=fmt(Math.round(alvo*e));
       if(p<1) requestAnimationFrame(passo);
     }
     requestAnimationFrame(passo);
@@ -152,19 +153,8 @@
       b.dataset.alvo=s.t[c];
       new IntersectionObserver(function(es,ob){ if(!es[0].isIntersecting) return; ob.disconnect(); setTimeout(function(){ contar(b,s.t[c]); },i*200); },{threshold:.5}).observe(card);
     });
-    var texto=[], ex=d.extras&&d.extras.videos_produzidos;
-    var incompletos=CAMPOS.filter(function(c){ return s.n[c]<s.total; });
-    if(incompletos.length){
-      texto.push('Visualizações somam os '+s.total+' vídeos; os demais números somam só os '+s.n.curtidas+' vídeos com dado completo.');
-    }
-    if(ex&&ex>s.total){
-      var media=s.t.views/s.n.views;
-      texto.push('E isso é só uma parte: já produzi mais de '+fmt.format(ex)+' vídeos. Pela média dos meus vídeos de destaque, isso passa de '+fmt.format(Math.round(media*ex/1e6*10)/10).replace(',0','')+' milhões de visualizações.');
-    }
-    nota.textContent=texto.join(' ');
-    nota.style.display=texto.length?'block':'none';
   }
-  fetch('data/social-stats.json?d='+new Date().toISOString().slice(0,10)).then(function(r){ return r.json(); }).then(montar).catch(function(){ nota.style.display='none'; });
+  fetch('data/social-stats.json?d='+new Date().toISOString().slice(0,10)).then(function(r){ return r.json(); }).then(montar).catch(function(){});
 })();
 </script>
 <script>
