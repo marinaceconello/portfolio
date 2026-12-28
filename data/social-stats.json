@@ -1,13 +1,71 @@
 {
   "atualizado_em": "2026-12-28",
   "fonte": "Instagram (valores copiados do portfólio; atualização diária pendente de conectar o Reportei)",
-  "extras": { "videos_produzidos": null },
+  "extras": {
+    "videos_produzidos": null
+  },
   "videos": [
-    { "id": "DVripG-EfSi", "nome": "Piercing",          "ativo": true, "views": 200300,  "curtidas": 23400, "comentarios": 262, "compartilhamentos": 1200, "salvamentos": 3200 },
-    { "id": "Dd7XkGdIV8E", "nome": "Miss Colorful",     "ativo": true, "views": 42000,   "curtidas": 3200,  "comentarios": 141, "compartilhamentos": 239,  "salvamentos": 281 },
-    { "id": "DWjn0HkkVCo", "nome": "Monster vs Redbull","ativo": true, "views": 35300,   "curtidas": 4000,  "comentarios": 272, "compartilhamentos": 148,  "salvamentos": 299 },
-    { "id": "DV1GaO1jrJf", "nome": "Afeminada",         "ativo": true, "views": 1300000, "curtidas": null,  "comentarios": null,"compartilhamentos": null, "salvamentos": null },
-    { "id": "DWUixTPkrnU", "nome": "Angelovo 1",        "ativo": true, "views": 160000,  "curtidas": null,  "comentarios": null,"compartilhamentos": null, "salvamentos": null },
-    { "id": "DWmpvzSkkje", "nome": "Angelovo 2",        "ativo": true, "views": 125000,  "curtidas": null,  "comentarios": null,"compartilhamentos": null, "salvamentos": null }
+    {
+      "id": "DVripG-EfSi",
+      "nome": "Piercing",
+      "ativo": true,
+      "views": 200300,
+      "curtidas": 23400,
+      "comentarios": 262,
+      "compartilhamentos": 1200,
+      "salvamentos": 3200
+    },
+    {
+      "id": "Dd7XkGdIV8E",
+      "nome": "Miss Colorful",
+      "ativo": true,
+      "views": 42000,
+      "curtidas": 3200,
+      "comentarios": 141,
+      "compartilhamentos": 239,
+      "salvamentos": 281
+    },
+    {
+      "id": "DWjn0HkkVCo",
+      "nome": "Monster vs Redbull",
+      "ativo": true,
+      "views": 35300,
+      "curtidas": 4000,
+      "comentarios": 272,
+      "compartilhamentos": 148,
+      "salvamentos": 299
+    },
+    {
+      "id": "DV1GaO1jrJf",
+      "nome": "Afeminada",
+      "ativo": true,
+      "views": 1300000,
+      "curtidas": 89400,
+      "comentarios": 358,
+      "compartilhamentos": 44200,
+      "salvamentos": null,
+      "republicacoes": 1297
+    },
+    {
+      "id": "DWUixTPkrnU",
+      "nome": "Angelovo 1",
+      "ativo": true,
+      "views": 160000,
+      "curtidas": 7549,
+      "comentarios": 68,
+      "compartilhamentos": 2518,
+      "salvamentos": null,
+      "republicacoes": 42
+    },
+    {
+      "id": "DWmpvzSkkje",
+      "nome": "Angelovo 2",
+      "ativo": true,
+      "views": 125000,
+      "curtidas": null,
+      "comentarios": null,
+      "compartilhamentos": null,
+      "salvamentos": null
+    }
   ]
 }
