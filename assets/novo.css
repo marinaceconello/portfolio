@@ -395,20 +395,20 @@
 @media (max-width:767px){ .stats{ grid-template-columns:1fr 1fr; gap:40px 24px; } .stat b{ font-size:40px; } }
 
 /* carrossel infinito dos vídeos (Social Media) */
-.carrossel{ overflow:hidden; width:100vw; margin-left:calc(50% - 50vw); padding:16px 0 24px; }
+.carrossel-faixa{ overflow:hidden; width:100vw; margin-left:calc(50% - 50vw); padding:16px 0 24px; }
 .carrossel-trilho{ display:flex; align-items:flex-start; width:max-content; animation:passar 150s linear infinite; }
 .carrossel-trilho.parado{ animation-play-state:paused; }
-.carrossel .reel-card{ flex:none; width:320px; margin-right:24px; }
+.carrossel-faixa .reel-card{ flex:none; width:320px; margin-right:24px; }
 @keyframes passar{ to{ transform:translateX(-50%); } }
-@media (max-width:767px){ .carrossel .reel-card{ width:256px; margin-right:16px; } .carrossel-trilho{ animation-duration:120s; } }
+@media (max-width:767px){ .carrossel-faixa .reel-card{ width:256px; margin-right:16px; } .carrossel-trilho{ animation-duration:120s; } }
 
 a.capa-card{ text-decoration:none; color:inherit; display:block; }
 
 /* métricas do carrossel: numa linha só, mais juntas */
-.carrossel .metricas{ flex-wrap:nowrap; gap:24px; justify-content:center; width:100%; padding:0; font-size:24px; }
-.carrossel .metricas span{ flex-direction:column; align-items:center; gap:8px; white-space:nowrap; line-height:1; }
-.carrossel .metricas svg{ width:32px; height:32px; }
-@media (max-width:767px){ .carrossel .metricas{ gap:16px; font-size:16px; } .carrossel .metricas svg{ width:24px; height:24px; } }
+.carrossel-faixa .metricas{ flex-wrap:nowrap; gap:24px; justify-content:center; width:100%; padding:0; font-size:24px; }
+.carrossel-faixa .metricas span{ flex-direction:column; align-items:center; gap:8px; white-space:nowrap; line-height:1; }
+.carrossel-faixa .metricas svg{ width:32px; height:32px; }
+@media (max-width:767px){ .carrossel-faixa .metricas{ gap:16px; font-size:16px; } .carrossel-faixa .metricas svg{ width:24px; height:24px; } }
 
 
 /* botão "O que eu fiz" (Vídeos) */
@@ -418,22 +418,21 @@ a.capa-card{ text-decoration:none; color:inherit; display:block; }
 .fez-lista[hidden]{ display:none; }
 .fez-lista span{ font-size:16px; line-height:1; color:var(--texto-novo); border:1px solid rgba(232,230,251,.35); border-radius:999px; padding:8px 16px; }
 
-/* total de vídeos (Vídeos) */
-.total-videos{ margin-top:96px; text-align:center; }
-.total-num{ margin:0; }
-.total-num b{ font-family:'LovelaceBold',serif; font-weight:700; font-size:var(--t-titulo); line-height:1; letter-spacing:-0.04em; color:#fff; }
-.total-leg{ margin:16px 0 0; font-size:var(--t-sub); line-height:1; font-family:'LovelaceBold',serif; letter-spacing:-0.04em; color:var(--azul-novo); }
-
-/* chamada para o WhatsApp, no fim de todas as páginas */
-.cta-zap{ background:var(--azul-novo); margin-top:96px; padding:80px 24px; display:flex; flex-direction:column; align-items:center; gap:32px; text-align:center; }
+/* faixa azul no fim das páginas: chamada do WhatsApp à esquerda; em Vídeos, o total à direita (mesmas margens do site) */
+.cta-zap{ background:var(--azul-novo); margin-top:96px; padding:80px var(--margem); display:flex; justify-content:space-between; align-items:center; gap:48px; }
 .pg-sobre .cta-zap{ margin-top:0; }
+.cta-zap-esq{ display:flex; flex-direction:column; align-items:flex-start; gap:32px; }
 .cta-zap h3{ margin:0; font-family:'LovelaceBold',serif; font-weight:700; font-size:var(--t-sub); line-height:1; letter-spacing:-0.04em; color:#0A0016; }
 .cta-zap-btn{ display:inline-flex; align-items:center; gap:16px; background:#0A0016; color:var(--texto-novo); text-decoration:none; font-size:var(--t-corpo); line-height:1; padding:24px 40px; border-radius:999px; transition:background-color .25s ease-out, color .25s ease-out; }
 .cta-zap-btn svg{ width:32px; height:32px; }
 .cta-zap-btn:hover{ background:#fff; color:#0A0016; }
-@media (max-width:767px){ .cta-zap{ padding:64px 16px; } .cta-zap-btn{ padding:16px 24px; } .cta-zap-btn svg{ width:24px; height:24px; } .total-videos{ margin-top:72px; } }
+.cta-zap-dir{ text-align:right; }
+.total-num{ margin:0; }
+.total-num b{ font-family:'LovelaceBold',serif; font-weight:700; font-size:var(--t-titulo); line-height:1; letter-spacing:-0.04em; color:#0A0016; }
+.total-leg{ margin:16px 0 0; font-size:var(--t-sub); line-height:1; font-family:'LovelaceBold',serif; letter-spacing:-0.04em; color:#0A0016; }
+@media (max-width:767px){ .cta-zap{ flex-direction:column; align-items:flex-start; padding-top:64px; padding-bottom:64px; gap:48px; } .cta-zap-dir{ text-align:left; } .cta-zap-btn{ padding:16px 24px; } .cta-zap-btn svg{ width:24px; height:24px; } }
 
 /* Design: imagem abre o preview, texto leva ao Behance */
 .capa-card .capa-img{ cursor:pointer; }
-a.ver-behance{ color:var(--texto-novo); text-decoration:none; cursor:pointer; }
-a.ver-behance:hover{ text-decoration:underline; text-underline-offset:6px; }
+a.ver-behance{ color:var(--azul-novo); text-decoration:none; cursor:pointer; }
+a.ver-behance:hover{ text-decoration:underline; text-underline-offset:2px; }
