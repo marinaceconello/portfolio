@@ -6,7 +6,7 @@
 <title>Design | Marina Ceconello</title>
 <link rel="stylesheet" href="assets/fonts.css?v=4">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/novo.css?v=75">
+<link rel="stylesheet" href="assets/novo.css?v=77">
 </head>
 <body class="pg-interna" data-acento="azul">
 
@@ -29,26 +29,56 @@
 
   <p class="section-title">Manuais de identidade visual completos</p>
   <div class="grid capas">
-    <a class="capa-card surge" href="https://www.behance.net/gallery/218520233/TAIKEN-Identidade-Visual" target="_blank" rel="noopener">
-      <div class="capa-img">
+    <div class="capa-card surge">
+      <div class="capa-img" onclick="document.getElementById('modal-taiken').classList.add('aberto')" role="button" tabindex="0" onkeydown="if(event.key==='Enter') this.click()">
         <img data-capa-prefixo="media/Taiken Portfólio-" data-capa-pad="1" alt="Capa do manual de identidade visual da Taiken Consultoria" onload="this.closest('.capa-card').classList.add('cheio')">
       </div>
       <div class="capa-legenda">
         <h3>Taiken Consultoria - 2023</h3>
-        <span class="ver-behance">Ver manual completo →</span>
+        <a class="ver-behance" href="https://www.behance.net/gallery/218520233/TAIKEN-Identidade-Visual" target="_blank" rel="noopener">Ver manual completo →</a>
       </div>
-    </a>
-    <a class="capa-card surge" href="https://www.behance.net/gallery/240668843/Manual-de-Identidade-Visual-Grupo-Atlas" target="_blank" rel="noopener">
-      <div class="capa-img">
+    </div>
+    <div class="capa-card surge">
+      <div class="capa-img" onclick="document.getElementById('modal-atlas').classList.add('aberto')" role="button" tabindex="0" onkeydown="if(event.key==='Enter') this.click()">
         <img data-capa-prefixo="media/MIV Atlas (Digital)-" data-capa-pad="2" alt="Capa do manual de identidade visual do Grupo Atlas" onload="this.closest('.capa-card').classList.add('cheio')">
       </div>
       <div class="capa-legenda">
         <h3>Grupo Atlas - 2024</h3>
-        <span class="ver-behance">Ver manual completo →</span>
+        <a class="ver-behance" href="https://www.behance.net/gallery/240668843/Manual-de-Identidade-Visual-Grupo-Atlas" target="_blank" rel="noopener">Ver manual completo →</a>
       </div>
-    </a>
+    </div>
   </div>
 </main>
+
+<section class="cta-zap">
+  <h3>Gostou do que viu?</h3>
+  <a class="cta-zap-btn" href="https://wa.me/551151980171?text=Opa%2C%20vi%20o%20seu%20site%20e%20curti%20seu%20portf%C3%B3lio.%20Podemos%20conversar%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.85.5 3.57 1.43 5.05L2 22l5.25-1.5a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.03c-.25.7-1.45 1.33-2 1.42-.51.08-1.15.11-1.86-.12-.43-.13-.98-.31-1.69-.6-2.98-1.29-4.92-4.28-5.07-4.48-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.19 1.04-2.49.27-.3.6-.37.8-.37h.58c.19 0 .43-.02.63.48.25.62.84 2.1.91 2.25.07.15.12.33.02.52-.1.2-.15.33-.3.5-.15.17-.32.38-.46.51-.15.15-.3.31-.13.6.17.3.78 1.26 1.67 2.04 1.15 1.02 2.12 1.35 2.42 1.5.3.15.48.13.65-.05.21-.23.76-.86.96-1.16.2-.3.4-.25.66-.15.26.1 1.65.78 1.93.92.28.15.47.22.54.34.07.13.07.74-.18 1.43z"/></svg>Chamar no WhatsApp</a>
+</section>
+
+<div class="behance-modal" id="modal-taiken" data-link="https://www.behance.net/gallery/218520233/TAIKEN-Identidade-Visual" data-prefixo="media/Taiken Portfólio-" data-pad="1" data-max="5" onclick="if(event.target===this) this.classList.remove('aberto')">
+  <div class="behance-modal-conteudo">
+    <button class="cert-fechar" onclick="document.getElementById('modal-taiken').classList.remove('aberto')" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <div class="carrossel">
+      <div class="slides"></div>
+      <button class="seta ant" aria-label="Anterior">‹</button>
+      <button class="seta prox" aria-label="Próximo">›</button>
+      <div class="contador"></div>
+    </div>
+    <a class="ver-mais" href="https://www.behance.net/gallery/218520233/TAIKEN-Identidade-Visual" target="_blank" rel="noopener">Ver o projeto completo no Behance →</a>
+  </div>
+</div>
+<div class="behance-modal" id="modal-atlas" data-link="https://www.behance.net/gallery/240668843/Manual-de-Identidade-Visual-Grupo-Atlas" data-prefixo="media/MIV Atlas (Digital)-" data-pad="2" data-max="5" onclick="if(event.target===this) this.classList.remove('aberto')">
+  <div class="behance-modal-conteudo">
+    <button class="cert-fechar" onclick="document.getElementById('modal-atlas').classList.remove('aberto')" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <div class="carrossel">
+      <div class="slides"></div>
+      <button class="seta ant" aria-label="Anterior">‹</button>
+      <button class="seta prox" aria-label="Próximo">›</button>
+      <div class="contador"></div>
+    </div>
+    <a class="ver-mais" href="https://www.behance.net/gallery/240668843/Manual-de-Identidade-Visual-Grupo-Atlas" target="_blank" rel="noopener">Ver o projeto completo no Behance →</a>
+  </div>
+</div>
 
 <div class="botoes-flutuantes">
   <a class="botao-flutuante" href="https://wa.me/551151980171?text=Opa%2C%20vi%20o%20seu%20site%20e%20curti%20seu%20portf%C3%B3lio.%20Podemos%20conversar%3F" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" title="WhatsApp">

@@ -6,7 +6,7 @@
 <title>Vídeos | Marina Ceconello</title>
 <link rel="stylesheet" href="assets/fonts.css?v=4">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/novo.css?v=75">
+<link rel="stylesheet" href="assets/novo.css?v=77">
 </head>
 <body class="pg-interna" data-acento="azul">
 
@@ -26,7 +26,6 @@
 <main>
   <h2>Vídeos</h2>
   <p class="kicker">roteirização, gravação, direção e edição</p>
-  <p class="video-intro">180+ vídeos editados</p>
 
   <p class="section-title">Meus equipamentos de captação</p>
   <div class="captacao">
@@ -103,7 +102,16 @@
     <p class="yt-canal">TracFtech.</p>
     </div>
   </div>
+  <section class="total-videos">
+    <p class="total-num"><b id="total-videos" data-alvo="180">+0</b></p>
+    <p class="total-leg">vídeos editados</p>
+  </section>
 </main>
+
+<section class="cta-zap">
+  <h3>Gostou do que viu?</h3>
+  <a class="cta-zap-btn" href="https://wa.me/551151980171?text=Opa%2C%20vi%20o%20seu%20site%20e%20curti%20seu%20portf%C3%B3lio.%20Podemos%20conversar%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.85.5 3.57 1.43 5.05L2 22l5.25-1.5a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.03c-.25.7-1.45 1.33-2 1.42-.51.08-1.15.11-1.86-.12-.43-.13-.98-.31-1.69-.6-2.98-1.29-4.92-4.28-5.07-4.48-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.19 1.04-2.49.27-.3.6-.37.8-.37h.58c.19 0 .43-.02.63.48.25.62.84 2.1.91 2.25.07.15.12.33.02.52-.1.2-.15.33-.3.5-.15.17-.32.38-.46.51-.15.15-.3.31-.13.6.17.3.78 1.26 1.67 2.04 1.15 1.02 2.12 1.35 2.42 1.5.3.15.48.13.65-.05.21-.23.76-.86.96-1.16.2-.3.4-.25.66-.15.26.1 1.65.78 1.93.92.28.15.47.22.54.34.07.13.07.74-.18 1.43z"/></svg>Chamar no WhatsApp</a>
+</section>
 
 <div class="botoes-flutuantes">
   <a class="botao-flutuante" href="https://wa.me/551151980171?text=Opa%2C%20vi%20o%20seu%20site%20e%20curti%20seu%20portf%C3%B3lio.%20Podemos%20conversar%3F" target="_blank" rel="noopener" aria-label="Falar no WhatsApp" title="WhatsApp">
@@ -136,7 +144,7 @@
   NOMES.forEach(function(nome){
     var c=document.createElement('div'); c.className='reel-card surge';
     c.dataset.src='media/'+encodeURIComponent(nome.normalize('NFC'))+'.mp4';
-    c.innerHTML='<div class="reel-video"><video muted loop playsinline preload="metadata"></video>'+
+    c.innerHTML='<div class="reel-video"><video muted loop playsinline preload="metadata" poster="media/posters/'+nome.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.jpg"></video>'+
       '<button class="play-overlay" type="button" aria-label="Reproduzir vídeo"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button></div>'+
       '<p class="reel-titulo"></p>';
     c.querySelector('.reel-titulo').textContent=nome;
@@ -153,6 +161,17 @@
     });
     todos.push(box); grade.appendChild(c); vistos.observe(c);
   });
+})();
+</script>
+<script>
+/* total de vídeos editados: conta de 0 até o número quando a seção aparece */
+(function(){
+  var el=document.getElementById('total-videos'), alvo=+el.dataset.alvo, feito=false;
+  new IntersectionObserver(function(es,ob){ es.forEach(function(e){
+    if(!e.isIntersecting||feito) return; feito=true; ob.disconnect();
+    var t0=performance.now(), dur=1800;
+    (function passo(t){ var p=Math.min(1,(t-t0)/dur), v=1-Math.pow(1-p,3); el.textContent='+'+Math.round(alvo*v); if(p<1) requestAnimationFrame(passo); })(t0);
+  }); },{threshold:.6}).observe(el);
 })();
 </script>
 <script>
