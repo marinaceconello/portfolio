@@ -30,7 +30,6 @@
       if (!ok) return;
       if ((p >= 1) !== fim) { fim = p >= 1; canvas.dispatchEvent(new CustomEvent(fim ? 'celular:fim' : 'celular:volta')); }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (p >= 1) return ctx.drawImage(sc.final, 0, 0);
       const k = 1 - suave(Math.min(1, p / .95)), x = DX * k * S, y = DY * k * S;
       tx.globalCompositeOperation = 'source-over';
       tx.clearRect(0, 0, tmp.width, tmp.height);
@@ -39,11 +38,6 @@
       tx.drawImage(sc.sombra, x, y);
       ctx.drawImage(tmp, 0, 0);
       ctx.drawImage(sc.costas, x, y);
-      if (p > .95) {                                // encaixa na imagem final exata
-        ctx.globalAlpha = (p - .95) / .05;
-        ctx.drawImage(sc.final, 0, 0);
-        ctx.globalAlpha = 1;
-      }
     }
     const carregar = Promise.all(NOMES.map(n => new Promise((res, rej) => {
       const im = img[n] = new Image();

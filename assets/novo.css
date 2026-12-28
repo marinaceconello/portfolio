@@ -398,3 +398,5 @@
 .carrossel .reel-card{ flex:none; width:320px; margin-right:24px; }
 @keyframes passar{ to{ transform:translateX(-50%); } }
 @media (max-width:767px){ .carrossel .reel-card{ width:240px; margin-right:16px; } .carrossel-trilho{ animation-duration:40s; } }
+
+a.capa-card{ text-decoration:none; color:inherit; display:block; }
