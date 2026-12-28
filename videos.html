@@ -6,7 +6,7 @@
 <title>Vídeos | Marina Ceconello</title>
 <link rel="stylesheet" href="assets/fonts.css?v=4">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/novo.css?v=60">
+<link rel="stylesheet" href="assets/novo.css?v=62">
 </head>
 <body class="pg-interna" data-acento="azul">
 
@@ -66,7 +66,7 @@
   </div>
 
   <p class="section-title">Verticais · Reels e Shorts</p>
-  <div class="videos-grid verticais" id="reels"></div>
+  <div class="reels-grid" id="reels"></div>
 
   <p class="section-title">Vídeos do YouTube</p>
   <div class="videos-grid horizontais">
@@ -125,29 +125,33 @@
     'Cupula lançamento','Balneário Convite','Todo mundo odeia o último dia de meta','Censurar os clientes',
     'Mini Carregadeira Rayane','Décimo Terceiro','Angelo Bonés','Criativo Final do Ano','Meu nome é Carlo Perino'
   ];
-  var grade=document.getElementById('reels'), toque=!matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var grade=document.getElementById('reels'), todos=[];
+  /* mesmo comportamento da página Social Media: tocam sozinhos e sem som; clicar começa do início com som (só um com som por vez) */
   var vistos=new IntersectionObserver(function(es){ es.forEach(function(e){
-    var c=e.target, v=c.querySelector('video');
-    if(e.isIntersecting && !c.dataset.src_ok){ c.dataset.src_ok=1; c.classList.add('visivel'); v.src=c.dataset.src; }
-    if(toque && c.classList.contains('cheio')){                 // celular: toca sozinho enquanto está bem à vista
-      if(e.intersectionRatio>=.6) v.play().catch(function(){}); else v.pause();
-    }
-  }); },{threshold:[0,.6],rootMargin:'200px 0px'});
+    var c=e.target, v=c.querySelector('video'), box=c.querySelector('.reel-video');
+    if(e.isIntersecting && !c.dataset.srcOk){ c.dataset.srcOk=1; c.classList.add('visivel'); v.src=c.dataset.src; }
+    if(!c.dataset.srcOk || box.classList.contains('com-som')) return;
+    if(e.intersectionRatio>=.5) v.play().catch(function(){}); else v.pause();
+  }); },{threshold:[0,.5],rootMargin:'200px 0px'});
   NOMES.forEach(function(nome){
-    var c=document.createElement('div'); c.className='video-card surge';
+    var c=document.createElement('div'); c.className='reel-card surge';
     c.dataset.src='media/'+encodeURIComponent(nome.normalize('NFC'))+'.mp4';
-    c.innerHTML='<video muted loop playsinline preload="metadata"></video>'+
-      '<div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>'+
-      '<div class="legenda"><span class="titulo"></span></div>';
-    c.querySelector('.titulo').textContent=nome;
-    var v=c.querySelector('video');
-    v.addEventListener('loadeddata',function(){ c.classList.add('cheio'); });
+    c.innerHTML='<div class="reel-video"><video muted loop playsinline preload="metadata"></video>'+
+      '<button class="play-overlay" type="button" aria-label="Reproduzir vídeo"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button></div>'+
+      '<p class="reel-titulo"></p>';
+    c.querySelector('.reel-titulo').textContent=nome;
+    var box=c.querySelector('.reel-video'), v=c.querySelector('video');
+    v.muted=true;
     v.addEventListener('error',function(){                      // o Windows/GitHub às vezes grava acento "decomposto": tenta essa forma antes de desistir
       if(!c.dataset.tentou){ c.dataset.tentou=1; v.src='media/'+encodeURIComponent(nome.normalize('NFD'))+'.mp4'; }
       else c.remove();                                           // arquivo ainda não enviado: não mostra cartão vazio
     });
-    if(!toque){ c.addEventListener('mouseenter',function(){ v.play().catch(function(){}); }); c.addEventListener('mouseleave',function(){ v.pause(); }); }
-    grade.appendChild(c); vistos.observe(c);
+    box.addEventListener('click',function(){
+      if(box.classList.contains('com-som')){ v.pause(); box.classList.remove('com-som'); return; }
+      todos.forEach(function(o){ if(o!==box){ o.classList.remove('com-som'); o.querySelector('video').muted=true; } });
+      v.currentTime=0; v.muted=false; v.play(); box.classList.add('com-som');
+    });
+    todos.push(box); grade.appendChild(c); vistos.observe(c);
   });
 })();
 </script>

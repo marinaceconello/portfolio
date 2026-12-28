@@ -381,3 +381,16 @@
   .sobre-foto-wrap.apertada .sobre-foto{ transform:scale(var(--enc,.98)); transition:transform .06s ease-out; }
 }
 @media (max-width:380px){ .home-links{ gap:12px 4px; } .home-links a{ padding:16px 4px; font-size:16px; } }
+
+/* números do topo (Social Media) */
+.stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+.stat{ border:1px solid var(--azul-novo); border-radius:16px; padding:32px; display:flex; flex-direction:column; gap:16px; min-width:0; }
+.stat-grande{ grid-column:1 / -1; }
+.stat b{ font-size:48px; line-height:1; font-weight:700; color:var(--azul-novo); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.stat-grande b{ font-size:104px; }
+.stat span{ font-size:var(--t-corpo); line-height:1; }
+.stats-nota{ margin:16px 0 0; font-size:16px; line-height:1.3; opacity:.7; }
+@media (max-width:1279px){ .stat b{ font-size:40px; } .stat-grande b{ font-size:80px; } }
+@media (max-width:767px){ .stats{ grid-template-columns:1fr 1fr; gap:16px; } .stat{ padding:24px; } .stat b{ font-size:32px; } .stat-grande b{ font-size:56px; } }
+
+.reel-titulo{ margin:0; font-size:var(--t-corpo); line-height:1; }
