@@ -266,7 +266,7 @@
 .equip-specs div>span{ display:block; font-size:16px; line-height:1; }
 @media (max-width:1023px){   /* celular e tablet: um embaixo do outro, rolagem normal */
   .equip-palco{ padding-block:64px; }
-  .equip-grao{ --mascara:radial-gradient(ellipse 110% 26% at 0 24%,rgba(0,0,0,.8) 0,rgba(0,0,0,.3) 55%,transparent 100%),radial-gradient(ellipse 120% 34% at 0 100%,#000 0,rgba(0,0,0,.32) 58%,transparent 100%); }
+  .equip-grao{ --mascara:linear-gradient(to top,#000 0,rgba(0,0,0,.52) 5%,rgba(0,0,0,.4) 18%,rgba(0,0,0,.2) 45%,transparent 78%); }   /* de baixo para cima */
   .equip-linha{ aspect-ratio:auto; margin-top:40px; display:grid; gap:72px; }
   .equip.anima .equip-item{ display:flex; flex-direction:column; align-items:center; opacity:1; }
   .equip-item .equip-produto{ position:relative; inset:auto !important; transform:none; will-change:auto; }
