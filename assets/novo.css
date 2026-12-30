@@ -461,6 +461,11 @@ a.ver-behance:hover{ text-decoration:underline; text-underline-offset:2px; }
 .materiais-grid + .posts-perfil{ margin-top:56px; }
 @media (max-width:767px){ .materiais-grid{ flex-direction:column; gap:16px; } .materiais-grid + .materiais-grid{ margin-top:16px; } .material-item{ flex:none; width:100%; } }
 
+/* fotos do escritório: as 4 em uma linha só, com a mesma altura; no celular a linha desliza para o lado */
+.escritorio .material-item{ cursor:pointer; }
+.escritorio .material-item:focus-visible{ outline:2px solid var(--azul-novo); outline-offset:4px; }
+@media (max-width:767px){ .materiais-grid.escritorio{ flex-direction:row; gap:12px; margin-inline:-32px; padding-inline:32px; overflow-x:auto; scroll-snap-type:x proximity; scroll-padding-inline:32px; scrollbar-width:none; } .escritorio::-webkit-scrollbar{ display:none; } .escritorio .material-item{ flex:none; width:calc(240px * var(--r)); scroll-snap-align:start; } }
+
 /* setas da ampliação dos posts */
 .zoom-seta{ all:unset; box-sizing:border-box; position:absolute; top:50%; z-index:1; width:56px; height:56px; margin-top:-28px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:rgba(10,0,34,.7); color:var(--texto-novo); cursor:pointer; transition:transform .2s ease-out, color .3s ease-out; }
 .zoom-seta.ant{ left:32px; } .zoom-seta.prox{ right:32px; }
@@ -496,26 +501,35 @@ a.ver-behance:hover{ text-decoration:underline; text-underline-offset:2px; }
 .pg-interna main .em-ano{ margin:0 0 56px; font-family:'LovelaceBold',serif; font-weight:700; font-size:160px; line-height:.9; letter-spacing:-0.04em; color:#9080E0; }
 .pg-interna main .em-destaque + .em-ano{ margin-top:24px; }
 .em-destaque{ position:relative; padding:0 0 88px 264px; }
-.em-destaque::before{ content:""; position:absolute; left:200px; top:24px; bottom:-24px; width:2px; background:#9080E0; }
-.em-destaque.em-fim::before{ bottom:88px; }
-.em-destaque::after{ content:""; position:absolute; left:189px; top:16px; width:24px; height:24px; border-radius:50%; background:#9080E0; }
+.em-linha{ position:absolute; left:200px; top:28px; bottom:-28px; width:2px; background:#2C2148; }
+.em-fim .em-linha{ bottom:88px; }
+.em-linha::before{ content:""; position:absolute; inset:0; background:#9080E0; transform:scaleY(var(--p,1)); transform-origin:top; }
+.em-ponto{ position:absolute; z-index:1; left:189px; top:16px; width:24px; height:24px; box-sizing:border-box; border:2px solid #9080E0; border-radius:50%; background:var(--bg-novo); }
+.em-ponto::before{ content:""; position:absolute; inset:-1px; border-radius:50%; background:#9080E0; transition:transform .35s ease-out; }
+.viva .em-ponto:not(.cheia)::before{ transform:scale(0); }
 .em-mes{ position:absolute; left:0; top:16px; margin:0; font-size:var(--t-corpo); line-height:24px; color:var(--texto-novo); }
 .em-nome{ margin:0 0 24px; font-family:'LovelaceBold',serif; font-weight:700; font-size:56px; line-height:1; letter-spacing:-0.03em; color:var(--texto-novo); }
 .em-resumo{ margin:0; font-size:var(--t-corpo); line-height:1.3; letter-spacing:-0.01em; color:var(--texto-novo); text-align:justify; -webkit-hyphens:auto; hyphens:auto; hyphenate-limit-chars:8 4 4; }
-.em-midia{ display:flex; gap:16px; margin-top:32px; }
-.em-item{ all:unset; display:block; box-sizing:border-box; width:128px; aspect-ratio:2/3; border-radius:16px; overflow:hidden; cursor:pointer; font-size:0; }
+/* as 3 fotos ocupam a largura toda, como cartas: começam empilhadas no meio e se abrem */
+.em-midia{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:48px; }
+.em-item{ all:unset; position:relative; display:block; box-sizing:border-box; aspect-ratio:2/3; border-radius:16px; overflow:hidden; cursor:pointer; font-size:0; rotate:var(--g); transition:translate .8s cubic-bezier(.2,.7,.2,1), rotate .8s cubic-bezier(.2,.7,.2,1), scale .3s ease-out; }
+.em-item:nth-child(1){ --g:-3deg; --x:calc(100% + 24px); } .em-item:nth-child(2){ --g:2deg; --x:0px; z-index:1; } .em-item:nth-child(3){ --g:-2deg; --x:calc(-100% - 24px); }
+.viva .em-midia:not(.aberta) .em-item{ translate:var(--x) 0; }
+.viva .em-midia:not(.aberta) .em-item:nth-child(1){ rotate:-10deg; } .viva .em-midia:not(.aberta) .em-item:nth-child(3){ rotate:9deg; }
+.em-item:hover,.em-item:focus-visible{ rotate:0deg; scale:1.04; z-index:2; transition-duration:.8s,.3s,.3s; }
 .em-item:focus-visible{ outline:2px solid #9080E0; outline-offset:4px; }
-.em-item img{ display:block; width:100%; height:100%; object-fit:cover; transition:transform .4s ease-out; }
-.em-item:hover img{ transform:scale(1.04); }
-@media (max-width:1023px){ .pg-interna main .em-ano{ font-size:128px; } .em-destaque{ padding-left:208px; } .em-destaque::before{ left:152px; } .em-destaque::after{ left:141px; } .em-nome{ font-size:48px; } }
+.em-item img{ display:block; width:100%; height:100%; object-fit:cover; }
+@media (max-width:1023px){ .pg-interna main .em-ano{ font-size:128px; } .em-destaque{ padding-left:208px; } .em-linha{ left:152px; } .em-ponto{ left:141px; } .em-midia{ gap:16px; } .em-nome{ font-size:48px; } }
 @media (max-width:767px){
   .pg-interna main h2.em-h2{ font-size:40px; }
   .em-stats{ grid-template-columns:1fr 1fr; gap:32px 16px; } .em-stats .stat b{ font-size:32px; }
   .pg-interna main .em-ano{ font-size:96px; margin-bottom:32px; }
   .em-destaque{ padding:0 0 56px 32px; }
-  .em-destaque::before{ left:7px; top:12px; bottom:-12px; } .em-destaque.em-fim::before{ bottom:56px; }
-  .em-destaque::after{ left:0; top:4px; width:16px; height:16px; }
+  .em-linha{ left:7px; top:12px; bottom:-12px; } .em-fim .em-linha{ bottom:56px; }
+  .em-ponto{ left:0; top:4px; width:16px; height:16px; }
   .em-mes{ position:static; margin-bottom:8px; }
   .em-nome{ font-size:40px; margin-bottom:16px; }
-  .em-midia{ gap:8px; margin-top:24px; } .em-item{ width:88px; border-radius:12px; }
+  /* no celular as cartas são maiores e se sobrepõem */
+  .em-midia{ display:block; position:relative; height:0; padding-bottom:72%; margin-top:32px; }
+  .em-item{ position:absolute; top:0; width:44%; border-radius:12px; } .em-item:nth-child(1){ left:0; --g:-5deg; --x:64%; } .em-item:nth-child(2){ left:28%; top:12px; } .em-item:nth-child(3){ left:56%; --g:5deg; --x:-64%; }
 }
