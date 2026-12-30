@@ -521,3 +521,8 @@ a.ver-behance:hover{ text-decoration:underline; text-underline-offset:2px; }
 .em-m-imgs.muitas .em-m-img{ border-radius:8px; }
 .em-m-imgs.muitas .em-m-img img{ height:100%; object-fit:cover; aspect-ratio:4/5; }
 @media (max-width:767px){ .em-stats{ grid-template-columns:1fr 1fr; gap:32px 16px; } .em-m-imgs.muitas{ grid-template-columns:repeat(2,1fr); } }
+.em-m-imgs.muitas{ grid-template-columns:repeat(6,1fr); }
+.em-m-imgs.muitas .em-m-img{ grid-column:span 2; }
+.em-m-imgs.muitas .em-m-img:nth-child(-n+2){ grid-column:span 3; }
+.em-m-imgs.muitas .em-m-img:nth-child(-n+2) img{ aspect-ratio:auto; height:auto; }
+@media (max-width:767px){ .em-m-imgs.muitas .em-m-img{ grid-column:span 3; } }
