@@ -6,7 +6,7 @@
 <title>Vídeos | Marina Ceconello</title>
 <link rel="stylesheet" href="assets/fonts.css?v=6">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/novo.css?v=121">
+<link rel="stylesheet" href="assets/novo.css?v=123">
 <link rel="icon" href="favicon.ico?v=7" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png?v=7">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon/icon-192.png?v=7">
@@ -68,6 +68,8 @@
         </div>
         <div class="equip-produto"><canvas data-gimbal="manual" data-frames="media/videos/captacao/gimbal/" role="img" aria-label="Gimbal DJI abrindo e recebendo o celular"></canvas></div>
       </section>
+      <button type="button" class="zoom-seta ant" aria-label="Equipamento anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="zoom-seta prox" aria-label="Próximo equipamento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
       <div class="equip-abas">
         <button type="button">Galaxy S25</button><button type="button">Lark M2</button><button type="button">Osmo 8 Pro</button>
       </div>
@@ -218,7 +220,7 @@
 (function(){
   var eq=document.getElementById('equip'), palco=eq.querySelector('.equip-palco'), cenas=[].slice.call(eq.querySelectorAll('.equip-cena')), abas=[].slice.call(eq.querySelectorAll('.equip-abas button'));
   var fone=eq.querySelector('[data-celular]'), gimbal=eq.querySelector('[data-gimbal]'), mic=eq.querySelector('.equip-mic'), specs=eq.querySelector('.equip-specs');
-  var pequeno=matchMedia('(max-width:1023px)'), TEMPO=7000, TROCA=900, MONTA=[1600,1500,3600], atual=0, passado=0, antes=0, naTela=false, rodando=false, mudando=false, pedido=null, contou=false;
+  var pequeno=matchMedia('(max-width:1023px)'), TEMPO=5000, TROCA=900, MONTA=[1600,1500,2600], atual=0, passado=0, antes=0, naTela=false, rodando=false, mudando=false, pedido=null, contou=false;
   function lim(x){ return x<0?0:x>1?1:x; }
   function suave(x){ x=lim(x); return x*x*(3-2*x); }
   function contar(){ contou=true; specs.classList.add('ligado'); specs.querySelectorAll('[data-n]').forEach(function(el){ var n=+el.dataset.n, t0=performance.now(); (function f(t){ var k=lim((t-t0)/900); el.textContent=Math.round(n*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(f); })(t0); }); }
@@ -230,7 +232,7 @@
 
   /* computador */
   function ir(n,lado){
-    if(mudando){ pedido=n; return; }
+    if(mudando){ pedido=[n,lado]; return; }
     if(n===atual) return;
     var sai=cenas[atual], entra=cenas[n], velho=atual, curva='transform '+TROCA+'ms cubic-bezier(.65,0,.35,1)';
     mudando=true; atual=n; passado=0;
@@ -239,7 +241,7 @@
     setTimeout(function(){
       mudando=false; if(pequeno.matches) return;
       sai.style.visibility='hidden'; montar(velho,0);
-      if(pedido!==null){ var p=pedido; pedido=null; ir(p,p>atual?1:-1); }
+      if(pedido!==null){ var p=pedido; pedido=null; ir(p[0],p[1]); }
     },TROCA+40);
   }
   function quadro(t){
@@ -254,6 +256,8 @@
   function ligar(){ if(!rodando&&naTela&&!pequeno.matches){ rodando=true; antes=performance.now(); requestAnimationFrame(quadro); } }
   new IntersectionObserver(function(e){ naTela=e[e.length-1].isIntersecting; ligar(); },{threshold:.35}).observe(palco);
   abas.forEach(function(b,i){ b.addEventListener('click',function(){ ir(i,i>atual?1:-1); }); });
+
+  [['.ant',-1],['.prox',1]].forEach(function(s){ palco.querySelector('.zoom-seta'+s[0]).addEventListener('click',function(){ ir((atual+s[1]+cenas.length)%cenas.length,s[1]); }); });
 
   /* celular */
   function chega(el){ var c=el.getBoundingClientRect(); return lim((innerHeight*.95-c.top)/(innerHeight*.45+c.height*.5)); }
