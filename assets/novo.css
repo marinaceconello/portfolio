@@ -471,8 +471,8 @@ a.ver-behance:hover{ text-decoration:underline; text-underline-offset:2px; }
 .material-item.flutua .flutua-base img{ position:absolute; left:3%; top:3%; width:94%; height:94%; object-fit:contain; }
 .material-item.flutua:hover .flutua-base img{ transform:scale(1.08); }
 .flutua-nome{ display:block; margin-top:8px; font-family:'LovelaceBold',serif; font-weight:700; font-size:var(--t-corpo); line-height:1.1; letter-spacing:-0.02em; }
-@media (min-width:1024px){ .material-item.flutua:nth-child(n+5):nth-child(-n+9){ width:calc((100% - 129px) / 5); } }
-@media (max-width:767px){ .flutua-grid{ gap:32px 16px; } .material-item.flutua{ width:calc((100% - 16px) / 2); } }
+@media (min-width:768px){ .material-item.flutua:nth-child(-n+3){ width:calc((100% - 65px) / 3); } }
+@media (max-width:767px){ .flutua-grid{ gap:32px 16px; } .material-item.flutua{ width:calc((100% - 16px) / 2); } .material-item.flutua:first-child{ width:80%; } }
 
 /* ===== Endomarketing ===== */
 .em-stats{ margin:48px 0 0; grid-template-columns:repeat(2,minmax(0,360px)); gap:48px 64px; }
