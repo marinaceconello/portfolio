@@ -516,3 +516,8 @@ a.ver-behance:hover{ text-decoration:underline; text-underline-offset:2px; }
 .em-img,.em-m-img{ font-size:0; }
 @media (max-width:767px){ .em-stats{ gap:32px 16px; } .em-stats .stat b{ font-size:32px; } }
 @media (max-width:767px){ .pg-interna main h2.em-h2{ font-size:40px; } }
+.em-stats{ grid-template-columns:repeat(2,minmax(0,360px)); gap:48px 64px; }
+.em-m-imgs.muitas{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; align-content:start; }
+.em-m-imgs.muitas .em-m-img{ border-radius:8px; }
+.em-m-imgs.muitas .em-m-img img{ height:100%; object-fit:cover; aspect-ratio:4/5; }
+@media (max-width:767px){ .em-stats{ grid-template-columns:1fr 1fr; gap:32px 16px; } .em-m-imgs.muitas{ grid-template-columns:repeat(2,1fr); } }
