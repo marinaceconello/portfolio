@@ -451,3 +451,11 @@ a.ver-behance:hover{ text-decoration:underline; text-underline-offset:2px; }
 @media (max-width:1023px){ .posts-grid{ grid-template-columns:repeat(2,1fr); gap:16px; } }
 .posts-perfil{ margin:0 0 16px; font-family:'LovelaceBold',serif; font-weight:700; font-size:var(--t-corpo); line-height:1; letter-spacing:-0.02em; color:var(--texto-novo); }
 .posts-grid + .posts-perfil{ margin-top:56px; }
+
+/* Materiais: cada grupo é uma linha em que todas as imagens têm a mesma altura */
+.materiais-grid{ display:flex; gap:24px; align-items:flex-start; }
+.material-item{ flex:var(--r,1) 1 0; min-width:0; display:block; margin:0; padding:0; border:0; background:none; cursor:pointer; border-radius:16px; overflow:hidden; }
+.material-item img{ display:block; width:100%; height:auto; transition:transform .4s ease-out; }
+.material-item:hover img{ transform:scale(1.04); }
+.materiais-grid + .posts-perfil{ margin-top:56px; }
+@media (max-width:767px){ .materiais-grid{ flex-direction:column; gap:16px; } .material-item{ flex:none; width:100%; } }
