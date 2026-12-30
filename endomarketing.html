@@ -6,7 +6,7 @@
 <title>Endomarketing | Marina Ceconello</title>
 <link rel="stylesheet" href="assets/fonts.css?v=6">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/novo.css?v=109">
+<link rel="stylesheet" href="assets/novo.css?v=112">
 <link rel="icon" href="favicon.ico?v=7" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png?v=7">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon/icon-192.png?v=7">
@@ -143,14 +143,23 @@
         <button type="button" class="em-item em-foto surge" aria-label="Ampliar: Página do carrossel de Valentine’s Day com curiosidades pelo mundo"><img src="media/endomarketing/valentines-2025-3.jpg" alt="Página do carrossel de Valentine’s Day com curiosidades pelo mundo" loading="lazy" style="object-position:50% 50%"></button>
       </div>
     </article>
-    <div class="em-final"><span class="em-linha" aria-hidden="true"></span><span class="em-ponto" aria-hidden="true"></span>
-      <div class="stats em-stats" id="em-stats">
-        <div class="stat surge"><b data-alvo="50">+0</b><span>campanhas realizadas</span></div>
-        <div class="stat surge"><b data-alvo="1066">+0</b><span>posts criados</span></div>
-      </div>
+    <div class="em-final"><span class="em-ponto" aria-hidden="true"></span>
+      <h3 class="em-nome">Isso e muito mais.</h3>
+      <p class="em-resumo">Ao todo foram...</p>
     </div>
   </div>
 </main>
+
+<section class="cta-zap cta-roxo">
+  <div class="cta-zap-dir em-totais" id="em-stats">
+    <div class="em-total"><p class="total-num"><b data-alvo="50">+0</b></p><p class="total-leg">campanhas realizadas</p></div>
+    <div class="em-total"><p class="total-num"><b data-alvo="1000">+0</b></p><p class="total-leg">posts criados</p></div>
+  </div>
+  <div class="cta-zap-esq">
+    <h3>Gostou do que viu?</h3>
+    <a class="cta-zap-btn" href="https://wa.me/551151980171?text=Opa%2C%20vi%20o%20seu%20site%20e%20curti%20seu%20portf%C3%B3lio.%20Podemos%20conversar%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.85.5 3.57 1.43 5.05L2 22l5.25-1.5a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.03c-.25.7-1.45 1.33-2 1.42-.51.08-1.15.11-1.86-.12-.43-.13-.98-.31-1.69-.6-2.98-1.29-4.92-4.28-5.07-4.48-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.19 1.04-2.49.27-.3.6-.37.8-.37h.58c.19 0 .43-.02.63.48.25.62.84 2.1.91 2.25.07.15.12.33.02.52-.1.2-.15.33-.3.5-.15.17-.32.38-.46.51-.15.15-.3.31-.13.6.17.3.78 1.26 1.67 2.04 1.15 1.02 2.12 1.35 2.42 1.5.3.15.48.13.65-.05.21-.23.76-.86.96-1.16.2-.3.4-.25.66-.15.26.1 1.65.78 1.93.92.28.15.47.22.54.34.07.13.07.74-.18 1.43z"/></svg>Chamar no WhatsApp</a>
+  </div>
+</section>
 
 <div class="post-zoom" id="post-zoom" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
   <button type="button" class="zoom-seta ant" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -168,7 +177,7 @@
 (function(){
   /* números com contagem */
   var fmt=function(n){ return n.toLocaleString('pt-BR'); };
-  document.querySelectorAll('#em-stats .stat').forEach(function(card,i){
+  document.querySelectorAll('#em-stats .em-total').forEach(function(card,i){
     var b=card.querySelector('b'), alvo=+b.dataset.alvo;
     new IntersectionObserver(function(es,ob){ if(!es[0].isIntersecting) return; ob.disconnect();
       setTimeout(function(){ var ini=null; (function passo(ts){ if(ini===null) ini=ts; var p=Math.min(1,(ts-ini)/2000), k=1-Math.pow(1-p,3);
@@ -195,24 +204,26 @@
   z.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>48) mostra(i+(dx<0?1:-1)); });
   document.addEventListener('keydown',function(e){ if(z.hidden) return; if(e.key==='Escape') fecha(); else if(e.key==='ArrowRight') mostra(i+1); else if(e.key==='ArrowLeft') mostra(i-1); });
 })();
-/* linha do tempo: a linha desce com a rolagem, preenche a bolinha quando encosta nela */
+/* linha do tempo: a ponta da linha persegue a rolagem com suavidade (acelera e desacelera) e preenche cada bolinha quando encosta nela */
 (function(){
-  var cx=document.querySelector('.em-destaques');
-  var its=[].map.call(cx.querySelectorAll('.em-destaque, .em-final'),function(a){ return {l:a.querySelector('.em-linha'),p:a.querySelector('.em-ponto')}; }), pedido=false;
+  var cx=document.querySelector('.em-destaques'), linhas=[].slice.call(cx.querySelectorAll('.em-linha')), pontos=[].slice.call(cx.querySelectorAll('.em-ponto'));
+  var ponta=null, antes=0, rodando=false;
   cx.classList.add('viva');
-  function pinta(){
-    pedido=false;
-    var vh=window.innerHeight, resta=document.documentElement.scrollHeight-window.scrollY-vh;
-    var y=vh*(.62+.38*Math.max(0,1-resta/(vh*.38)));   /* perto do fim da página a linha alcança o fim */
-    var r=its.map(function(o){ return o.l.getBoundingClientRect(); });
-    its.forEach(function(o,i){
-      var q=r[i], h=o.l.offsetHeight;
-      o.l.style.setProperty('--p',Math.max(0,Math.min(1,(y-q.top)/h)).toFixed(4));
-      o.p.classList.toggle('cheia',y>=q.top-12);
-    });
+  function quadro(t){
+    var topo=cx.getBoundingClientRect().top, vh=window.innerHeight, resta=document.documentElement.scrollHeight-window.scrollY-vh;
+    var alvo=vh*(.62+.38*Math.max(0,1-resta/(vh*.38)))-topo;            /* posição dentro da linha do tempo */
+    alvo=Math.max(0,Math.min(cx.offsetHeight,alvo));
+    if(ponta===null) ponta=0;
+    var dt=Math.min(50,antes?t-antes:16); antes=t;
+    ponta+=(alvo-ponta)*(1-Math.exp(-dt/260));
+    if(Math.abs(alvo-ponta)<.3) ponta=alvo;
+    var L=linhas.map(function(l){ var r=l.getBoundingClientRect(); return [r.top-topo,r.height]; }), P=pontos.map(function(p){ var r=p.getBoundingClientRect(); return r.top-topo; });
+    linhas.forEach(function(l,i){ l.style.setProperty('--p',Math.max(0,Math.min(1,(ponta-L[i][0])/L[i][1])).toFixed(4)); });
+    pontos.forEach(function(p,i){ p.classList.toggle('cheia',ponta>=P[i]+2); });
+    if(ponta!==alvo) requestAnimationFrame(quadro); else { rodando=false; antes=0; }
   }
-  function pede(){ if(!pedido){ pedido=true; requestAnimationFrame(pinta); } }
-  window.addEventListener('scroll',pede,{passive:true}); window.addEventListener('resize',pede); window.addEventListener('load',pede); pinta();
+  function pede(){ if(!rodando){ rodando=true; requestAnimationFrame(quadro); } }
+  window.addEventListener('scroll',pede,{passive:true}); window.addEventListener('resize',pede); window.addEventListener('load',pede); pede();
 })();
 </script>
 <script src="assets/script.js"></script>

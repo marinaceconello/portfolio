@@ -6,7 +6,7 @@
 <title>Vídeos | Marina Ceconello</title>
 <link rel="stylesheet" href="assets/fonts.css?v=6">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/novo.css?v=109">
+<link rel="stylesheet" href="assets/novo.css?v=112">
 <link rel="icon" href="favicon.ico?v=7" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png?v=7">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon/icon-192.png?v=7">
@@ -135,9 +135,11 @@
    Se o arquivo não existir ainda, o cartão simplesmente não aparece. */
 (function(){
   var NOMES=[
-    'Reformar sua casa','Ano Novo','Porsche Azul','Porsche Laranja','Macan Miami Blue','Doutor',
-    'Cupula lançamento','Balneário Convite','Todo mundo odeia o último dia de meta','Censurar os clientes',
-    'Mini Carregadeira Rayane','Décimo Terceiro','Angelo Bonés','Criativo Final do Ano','Meu nome é Carlo Perino'
+    'Reformar sua casa','Censurar os clientes','Meu nome é Carlo Perino',
+    'Porsche Azul','Porsche Laranja','Macan Miami Blue',
+    'Ano Novo','Balneário Convite','Cupula lançamento',
+    'Mini Carregadeira Rayane','Doutor','Todo mundo odeia o último dia de meta',
+    'Criativo Final do Ano','Angelo Bonés','Décimo Terceiro'
   ];
   var grade=document.getElementById('reels'), todos=[];
   /* mesmo comportamento da página Social Media: tocam sozinhos e sem som; clicar começa do início com som (só um com som por vez) */
@@ -151,9 +153,8 @@
     var c=document.createElement('div'); c.className='reel-card surge';
     c.dataset.src='media/'+encodeURIComponent(nome.normalize('NFC'))+'.mp4';
     c.innerHTML='<div class="reel-video"><video muted loop playsinline preload="metadata" poster="media/posters/'+nome.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.jpg"></video>'+
-      '<button class="play-overlay" type="button" aria-label="Reproduzir vídeo"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button></div>'+
-      '<p class="reel-titulo"></p>';
-    c.querySelector('.reel-titulo').textContent=nome;
+      '<button class="play-overlay" type="button" aria-label="Reproduzir vídeo"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button></div>';
+    c.dataset.nome=nome; c.querySelector('.play-overlay').setAttribute('aria-label','Reproduzir vídeo: '+nome);
     var box=c.querySelector('.reel-video'), v=c.querySelector('video');
     v.muted=true;
     v.addEventListener('error',function(){                      // o Windows/GitHub às vezes grava acento "decomposto": tenta essa forma antes de desistir
@@ -203,7 +204,7 @@
     b.addEventListener('click',function(){ var a=l.hidden; l.hidden=!a; b.setAttribute('aria-expanded',String(a)); b.classList.toggle('aberto',a); });
     card.appendChild(b); card.appendChild(l);
   }
-  document.querySelectorAll('#reels .reel-card').forEach(function(c){ botao(c, c.querySelector('.reel-titulo').textContent); });
+  document.querySelectorAll('#reels .reel-card').forEach(function(c){ botao(c, c.dataset.nome); });
   document.querySelectorAll('.video-yt').forEach(function(c){ botao(c, c.querySelector('.yt-titulo').textContent); });
 })();
 </script>
