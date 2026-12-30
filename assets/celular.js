@@ -3,7 +3,7 @@
 (() => {
   const W = 1536, H = 1024;               // imagem final
   const DX = 285, DY = 340;               // de onde o celular vem, ao longo do próprio eixo
-  const S = .6;                           // resolução interna do canvas (mais leve, ainda nítido no tamanho da tela)
+  const S = 1;                           // resolução interna do canvas (mais leve, ainda nítido no tamanho da tela)
   const DURACAO = 1100;                   // ms, só no modo auto
   const NOMES = ['frente', 'sombra', 'costas', 'final'];
   const suave = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
@@ -70,6 +70,7 @@
     }
 
     const trilho = canvas.parentElement;
+    if (canvas.dataset.celular === 'manual') { canvas.progresso = v => { alvo = v; if (!rodando) { rodando = true; requestAnimationFrame(passo); } }; return; }
     function passo() {
       atual += (alvo - atual) * .18;
       if (Math.abs(alvo - atual) < .0008) atual = alvo;

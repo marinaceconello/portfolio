@@ -6,7 +6,7 @@
 <title>Vídeos | Marina Ceconello</title>
 <link rel="stylesheet" href="assets/fonts.css?v=6">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/novo.css?v=114">
+<link rel="stylesheet" href="assets/novo.css?v=118">
 <link rel="icon" href="favicon.ico?v=7" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png?v=7">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon/icon-192.png?v=7">
@@ -32,40 +32,46 @@
   <p class="kicker">roteirização, gravação, direção e edição</p>
 
   <p class="section-title">Meus equipamentos de captação</p>
-  <div class="captacao">
-    <figure class="cap-item cap-mic" style="--i:0">
-      <div class="cap-tilt camadas" role="img" aria-label="Microfones de lapela sem fio Hollyland Lark M2 com estojo de carregamento">
-        <img class="cam-base" src="media/videos/captacao/captacao-hollyland-caixa.png" alt="">
-        <img class="cam cam-disco" src="media/videos/captacao/captacao-hollyland-disco.png" alt="" style="left:5.89%;top:1.93%;width:31%">
-        <img class="cam cam-mic" src="media/videos/captacao/captacao-hollyland-mic.png" alt="" style="left:43.56%;top:12.7%;width:46.33%">
-        <img class="cam cam-rec" src="media/videos/captacao/captacao-hollyland-rec.png" alt="" style="left:36.33%;top:59.86%;width:47.67%">
+  <div class="equip" id="equip">
+    <div class="equip-palco">
+      <section class="equip-cena equip-fone" aria-label="Samsung Galaxy S25">
+        <div class="equip-texto">
+          <p class="equip-marca">Samsung</p>
+          <h3 class="equip-nome">Galaxy S25</h3>
+          <div class="equip-specs">
+            <div><b><span data-n="50">50</span> MP</b><span>Grande-angular<br>Zoom óptico 2x</span></div>
+            <div><b><span data-n="12">12</span> MP</b><span>Ultragrande-angular</span></div>
+            <div><b><span data-n="10">10</span> MP</b><span>Teleobjetiva<br>Zoom óptico 3x</span></div>
+            <div><b><span data-n="12">12</span> MP</b><span>Câmera de selfie</span></div>
+          </div>
+        </div>
+        <div class="equip-produto"><canvas data-celular="manual" data-imagens="media/videos/captacao/celular/" role="img" aria-label="Galaxy S25 visto de costas deslizando sobre outro com a tela para a frente"></canvas></div>
+      </section>
+      <section class="equip-cena equip-mic" aria-label="Hollyland Lark M2">
+        <div class="equip-texto">
+          <p class="equip-marca">Hollyland</p>
+          <h3 class="equip-nome">Lark M2</h3>
+          <p class="equip-desc">Microfones de lapela sem fio</p>
+        </div>
+        <div class="equip-produto" role="img" aria-label="Microfones de lapela sem fio Hollyland Lark M2 com estojo de carregamento">
+          <img class="mic-caixa" src="media/videos/captacao/captacao-hollyland-caixa.png" alt="">
+          <img class="mic-peca" src="media/videos/captacao/captacao-hollyland-disco.png" alt="" style="left:5.89%;top:1.93%;width:31%;--dx:-90%;--dy:-50%;--gr:-50deg">
+          <img class="mic-peca" src="media/videos/captacao/captacao-hollyland-mic.png" alt="" style="left:43.56%;top:12.7%;width:46.33%;--dx:80%;--dy:-60%;--gr:40deg">
+          <img class="mic-peca" src="media/videos/captacao/captacao-hollyland-rec.png" alt="" style="left:36.33%;top:59.86%;width:47.67%;--dx:80%;--dy:70%;--gr:-35deg">
+        </div>
+      </section>
+      <section class="equip-cena equip-gimbal" aria-label="DJI Osmo 8 Pro">
+        <div class="equip-texto">
+          <p class="equip-marca">DJI</p>
+          <h3 class="equip-nome">Osmo 8 Pro</h3>
+          <p class="equip-desc">Estabilizador para celular</p>
+        </div>
+        <div class="equip-produto"><canvas data-gimbal="manual" data-frames="media/videos/captacao/gimbal/" role="img" aria-label="Gimbal DJI abrindo e recebendo o celular"></canvas></div>
+      </section>
+      <div class="equip-abas">
+        <button type="button">Galaxy S25</button><button type="button">Lark M2</button><button type="button">Osmo 8 Pro</button>
       </div>
-      <figcaption>Hollyland Lark M2</figcaption>
-    </figure>
-    <figure class="cap-item cap-fone" style="--i:1">
-      <div class="fone-palco" id="celular-fixo">
-        <div class="celular-caixa">
-        <canvas data-celular="scroll" data-atraso="200" data-imagens="media/videos/captacao/celular/" role="img" aria-label="Galaxy visto de costas deslizando sobre outro com a tela para a frente"></canvas>
-        <svg class="fone-svg" viewBox="0 0 1536 1024" aria-hidden="true">
-          <g fill="none" stroke="#E8E6FB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <path class="linha" d="M-52 104 H416"/><circle class="ponto" cx="416" cy="104" r="7" fill="#E8E6FB" stroke="none"/>
-            <path class="linha" d="M-52 214 H543"/><circle class="ponto" cx="543" cy="214" r="7" fill="#E8E6FB" stroke="none"/>
-            <path class="linha" d="M-52 287 H608"/><circle class="ponto" cx="608" cy="287" r="7" fill="#E8E6FB" stroke="none"/>
-            <path class="linha" d="M-52 364 H674"/><circle class="ponto" cx="674" cy="364" r="7" fill="#E8E6FB" stroke="none"/>
-          </g>
-        </svg>
-        <div class="spec" style="top:10.2%"><b><span data-n="12">0</span> MP</b><span>Câmera de selfie</span></div>
-        <div class="spec" style="top:20.9%"><b><span data-n="12">0</span> MP</b><span>Ultragrande-angular</span></div>
-        <div class="spec" style="top:28%"><b><span data-n="50">0</span> MP</b><span>Grande-angular <br><i>Zoom óptico </i>2x</span></div>
-        <div class="spec" style="top:35.5%"><b><span data-n="10">0</span> MP</b><span>Teleobjetiva <br><i>Zoom óptico </i>3x</span></div>
-      </div>
-      </div>
-      <figcaption>Samsung Galaxy S25</figcaption>
-    </figure>
-    <figure class="cap-item cap-gimbal" style="--i:2">
-      <canvas data-gimbal="scroll" data-atraso="400" data-frames="media/videos/captacao/gimbal/" role="img" aria-label="Gimbal DJI abrindo e recebendo o celular"></canvas>
-      <figcaption>Gimbal DJI Osmo 8 Pro</figcaption>
-    </figure>
+    </div>
   </div>
 
   <p class="section-title">Vídeos para redes sociais</p>
@@ -126,9 +132,8 @@
 </div>
 
 <script src="assets/script.js"></script>
-<script>(function(){var pc=matchMedia("(hover:hover) and (pointer:fine)").matches;document.querySelectorAll("canvas[data-celular]").forEach(function(c){c.dataset.celular=pc?"auto":"scroll"});document.querySelectorAll("canvas[data-gimbal]").forEach(function(c){c.dataset.gimbal=pc?"auto":"scroll"});})();</script>
-<script src="assets/celular.js?v=6" defer></script>
-<script src="assets/gimbal.js?v=6" defer></script>
+<script src="assets/celular.js?v=7" defer></script>
+<script src="assets/gimbal.js?v=7" defer></script>
 <script src="assets/nav.js" defer></script>
 <script>
 /* reels editados: para adicionar um, coloque o arquivo na pasta "media" e escreva o nome (sem .mp4) na lista abaixo.
@@ -209,56 +214,34 @@
 })();
 </script>
 <script>
-/* captação: o microfone entra; no celular (scroll) as linhas e os megapixels aparecem quando a animação termina */
+/* equipamentos: a tela fica parada enquanto a rolagem monta um equipamento por vez */
 (function(){
-  var cap=document.querySelector('.captacao');
-  /* só começa o fade in quando as imagens e os frames estão prontos (evita aparecer picado), com limite de 3,5 s */
-  function pronto(){
-    var esp=[].map.call(cap.querySelectorAll('img'),function(i){ return i.decode?i.decode().catch(function(){}):Promise.resolve(); });
-    cap.querySelectorAll('canvas').forEach(function(c){ if((c.dataset.celular||c.dataset.gimbal)==='auto'&&c.pronto) esp.push(c.pronto.catch(function(){})); });
-    return Promise.race([Promise.all(esp),new Promise(function(r){setTimeout(r,3500)})]);
-  }
-  new IntersectionObserver(function(es,ob){ if(!es[0].isIntersecting) return; ob.disconnect(); pronto().then(function(){ cap.classList.add('entrou'); }); },{threshold:.4}).observe(cap);
-  var fixo=document.getElementById('celular-fixo'), trilho=fixo.parentNode;
-  var linhas=fixo.querySelectorAll('.linha'), pontos=fixo.querySelectorAll('.ponto'), specs=fixo.querySelectorAll('.spec'), tm=[], ligado=false;
-  linhas.forEach(function(l){ var t=l.getTotalLength(); l.style.strokeDasharray=t; l.style.strokeDashoffset=t; });
-  function contar(el,alvo){
-    var ini=performance.now(),dur=900;
-    (function passo(t){ var k=Math.min((t-ini)/dur,1); el.textContent=Math.round(alvo*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(passo); })(ini);
-  }
-  function mostrar(){
-    ligado=true;
-    linhas.forEach(function(l,i){
-      tm.push(setTimeout(function(){ l.style.transition='stroke-dashoffset .6s ease-out'; l.style.strokeDashoffset=0; pontos[i].classList.add('ligado'); },i*300));
-      tm.push(setTimeout(function(){ specs[i].classList.add('ligado'); var n=specs[i].querySelector('[data-n]'); contar(n,+n.dataset.n); },500+i*300));
+  var eq=document.getElementById('equip'), palco=eq.querySelector('.equip-palco'), cenas=[].slice.call(eq.querySelectorAll('.equip-cena')), abas=[].slice.call(eq.querySelectorAll('.equip-abas button'));
+  var fone=eq.querySelector('[data-celular]'), gimbal=eq.querySelector('[data-gimbal]'), mic=eq.querySelector('.equip-mic'), specs=eq.querySelector('.equip-specs'), q=null, rodando=false, contou=false, ANTES=.45;
+  function lim(x){ return x<0?0:x>1?1:x; }
+  function suave(x){ x=lim(x); return x*x*(3-2*x); }
+  function passo(){ return (eq.offsetHeight-palco.offsetHeight+innerHeight*ANTES)/3; }
+  function contar(){ contou=true; specs.classList.add('ligado'); specs.querySelectorAll('[data-n]').forEach(function(el){ var n=+el.dataset.n, t0=performance.now(); (function f(t){ var k=lim((t-t0)/900); el.textContent=Math.round(n*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(f); })(t0); }); }
+  function quadro(){
+    var alvo=Math.max(0,Math.min(3,(innerHeight*ANTES-eq.getBoundingClientRect().top)/passo()));
+    q=q===null?alvo:q+(alvo-q)*.14; if(Math.abs(alvo-q)<.0006) q=alvo;
+    cenas.forEach(function(c,i){
+      var entra=i?suave((q-i+.1)/.2):1, sai=i<2?suave((q-i-.9)/.2):0, o=entra*(1-sai);
+      c.style.opacity=o.toFixed(3); c.style.visibility=o<.004?'hidden':'visible'; c.style.setProperty('--z',((1-entra)*-1+sai).toFixed(3));
+      abas[i].style.setProperty('--p',lim(q-i).toFixed(3)); abas[i].classList.toggle('ativa',q>=i-.0&&(q<i+1||i===2));
     });
+    if(fone.progresso) fone.progresso(lim(q/.55));
+    if(gimbal.progresso) gimbal.progresso(lim((q-1.95)/.75));
+    mic.style.setProperty('--m',(1-suave((q-.95)/.6)).toFixed(3));
+    if(!contou&&q>.3) contar();
+    if(q!==alvo) requestAnimationFrame(quadro); else rodando=false;
   }
-  function esconder(){
-    ligado=false; tm.forEach(clearTimeout); tm=[];
-    linhas.forEach(function(l){ l.style.transition='stroke-dashoffset .25s ease-in'; l.style.strokeDashoffset=l.getTotalLength(); });
-    pontos.forEach(function(p){ p.classList.remove('ligado'); });
-    specs.forEach(function(sp){ sp.classList.remove('ligado'); });
-  }
-  var cv=trilho.querySelector('canvas');
-  cv.addEventListener('celular:fim',function(){ if(!ligado) mostrar(); });
-  cv.addEventListener('celular:volta',function(){ if(ligado) esconder(); });
-  /* balanço suave: o equipamento inclina devagar para o lado do mouse */
-  document.querySelectorAll('.cap-item').forEach(function(it){
-    it.addEventListener('mousemove',function(e){
-      var r=it.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*2-1, y=(e.clientY-r.top)/r.height*2-1;
-      it.style.setProperty('--mx',x.toFixed(3)); it.style.setProperty('--my',y.toFixed(3));
-    });
-    it.addEventListener('mouseleave',function(){ it.style.setProperty('--mx',0); it.style.setProperty('--my',0); });
-  });
-  /* celular: o equipamento inclina em 3D enquanto o dedo está sobre ele */
-  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches){
-    document.querySelectorAll('.cap-item').forEach(function(it){
-      function t(e){ var r=it.getBoundingClientRect(); it.style.setProperty('--mx',Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1)).toFixed(3)); it.style.setProperty('--my',Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1)).toFixed(3)); }
-      function z(){ setTimeout(function(){ it.style.setProperty('--mx',0); it.style.setProperty('--my',0); },250); }
-      it.addEventListener('pointerdown',t); it.addEventListener('pointermove',function(e){ if(e.pressure>0) t(e); });
-      it.addEventListener('pointerup',z); it.addEventListener('pointercancel',z);
-    });
-  }})();
+  function pede(){ if(!rodando){ rodando=true; requestAnimationFrame(quadro); } }
+  addEventListener('scroll',pede,{passive:true}); addEventListener('resize',pede); addEventListener('load',pede); pede();
+  abas.forEach(function(b,i){ b.addEventListener('click',function(){ scrollTo({top:eq.getBoundingClientRect().top+scrollY-innerHeight*ANTES+passo()*(i+.72),behavior:'smooth'}); }); });
+  /* o equipamento acompanha o mouse de leve */
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches) palco.addEventListener('mousemove',function(e){ palco.style.setProperty('--mx',(e.clientX/innerWidth*2-1).toFixed(3)); palco.style.setProperty('--my',(e.clientY/innerHeight*2-1).toFixed(3)); });
+})();
 </script>
 </body>
 </html>

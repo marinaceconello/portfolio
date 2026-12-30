@@ -67,6 +67,7 @@
     }
 
     const trilho = canvas;
+    if (canvas.dataset.gimbal === 'manual') { canvas.progresso = v => { alvo = v * (TOTAL - 1); if (!rodando) { rodando = true; requestAnimationFrame(passo); } }; return; }
     function passo() {                           // suaviza o movimento da roda do mouse
       atual += (alvo - atual) * .22;
       if (Math.abs(alvo - atual) < .05) atual = alvo;
