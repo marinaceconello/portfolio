@@ -107,7 +107,7 @@
 
 <section class="cta-zap">
   <div class="cta-zap-dir">
-    <p class="total-num"><b id="total-videos" data-alvo="180">+0</b></p>
+    <p class="total-num"><b id="total-videos" data-alvo="314">+0</b></p>
     <p class="total-leg">vídeos editados</p>
   </div>
   <div class="cta-zap-esq">
@@ -167,14 +167,22 @@
 })();
 </script>
 <script>
-/* total de vídeos editados: conta de 0 até o número quando a seção aparece */
+/* total de vídeos editados: soma da base (Grupo Atlas) com os vídeos postados da Howling (data/social-stats.json).
+   Guarda o último total no navegador e usa ele se o arquivo não carregar. */
 (function(){
-  var el=document.getElementById('total-videos'), alvo=+el.dataset.alvo, feito=false;
-  new IntersectionObserver(function(es,ob){ es.forEach(function(e){
-    if(!e.isIntersecting||feito) return; feito=true; ob.disconnect();
-    var t0=performance.now(), dur=1800;
-    (function passo(t){ var p=Math.min(1,(t-t0)/dur), v=1-Math.pow(1-p,3); el.textContent='+'+Math.round(alvo*v); if(p<1) requestAnimationFrame(passo); })(t0);
-  }); },{threshold:.6}).observe(el);
+  var el=document.getElementById('total-videos'), feito=false, alvo=+el.dataset.alvo;
+  try{ var salvo=+localStorage.getItem('totalVideos'); if(salvo>alvo) alvo=salvo; }catch(e){}
+  fetch('data/social-stats.json?d='+new Date().toISOString().slice(0,10)).then(function(r){ return r.json(); }).then(function(j){
+    var v=j.extras&&j.extras.videos_editados; if(!v) return;
+    var t=(+v.base_grupo_atlas||0)+(+v.howling_clickup||0);
+    if(t>0){ alvo=t; try{ localStorage.setItem('totalVideos',t); }catch(e){} }
+  }).catch(function(){}).then(function(){
+    new IntersectionObserver(function(es,ob){ es.forEach(function(e){
+      if(!e.isIntersecting||feito) return; feito=true; ob.disconnect();
+      var t0=performance.now(), dur=1800;
+      (function passo(t){ var p=Math.min(1,(t-t0)/dur), v=1-Math.pow(1-p,3); el.textContent='+'+Math.round(alvo*v); if(p<1) requestAnimationFrame(passo); })(t0);
+    }); },{threshold:.6}).observe(el);
+  });
 })();
 </script>
 <script>

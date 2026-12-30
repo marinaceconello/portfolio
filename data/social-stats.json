@@ -1,8 +1,14 @@
 {
-  "atualizado_em": "2026-12-28",
+  "atualizado_em": "2026-12-30",
   "fonte": "Instagram (valores copiados do portfólio; atualização diária pendente de conectar o Reportei)",
   "extras": {
-    "videos_produzidos": null
+    "videos_editados": {
+      "base_grupo_atlas": 180,
+      "howling_clickup": 134,
+      "total": 314,
+      "atualizado_em": "2026-12-30",
+      "regra": "tarefas do ClickUp (workspace Howling) com a Marina como responsável, status postado, tag de vídeo (curto, longo ou cortes), sem tag freela e sem [Nome de outro editor] no título; 134 sem contar repetidas (137 com repetidas)"
+    }
   },
   "videos": [
     {
