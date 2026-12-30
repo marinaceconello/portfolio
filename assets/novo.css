@@ -239,6 +239,8 @@
 /* ===== equipamentos de captação: faixa clara de ponta a ponta ===== */
 .equip{ position:relative; margin:40px calc(var(--margem) * -1) 0; }
 .equip-palco{ --h:clamp(560px,42vw,720px); position:relative; height:var(--h); overflow:hidden; background:var(--azul-novo); color:var(--texto-novo); }
+/* degradê granulado claro: nasce no canto direito de cima e some antes dos textos */
+.equip-grao{ --mascara:radial-gradient(ellipse 72% 125% at 100% 0,#000 0,rgba(0,0,0,.76) 28%,rgba(0,0,0,.3) 62%,transparent 100%); position:absolute; inset:0; pointer-events:none; -webkit-mask-image:var(--mascara); mask-image:var(--mascara); }
 .pg-interna main .equip-titulo{ position:absolute; z-index:3; left:var(--margem); top:48px; margin:0; color:inherit; }
 .equip-cena{ position:absolute; inset:0; visibility:hidden; } .equip-cena:first-of-type{ visibility:visible; }
 .equip-texto{ position:absolute; z-index:2; left:var(--margem); top:50%; translate:0 -50%; }
@@ -269,6 +271,7 @@
 @media (max-width:1279px){ .equip-nome{ font-size:64px; } .equip-palco .zoom-seta{ width:48px; height:48px; margin-top:-24px; } .equip-palco .zoom-seta.ant{ left:12px; } .equip-palco .zoom-seta.prox{ right:12px; } }
 @media (max-width:1023px){   /* celular e tablet: um embaixo do outro, rolagem normal */
   .equip-palco{ position:relative; height:auto; display:grid; gap:80px; padding:64px var(--margem); }
+  .equip-grao{ --mascara:radial-gradient(ellipse 110% 26% at 100% 24%,rgba(0,0,0,.8) 0,rgba(0,0,0,.3) 55%,transparent 100%),radial-gradient(ellipse 120% 34% at 100% 100%,#000 0,rgba(0,0,0,.32) 58%,transparent 100%); }
   .pg-interna main .equip-titulo{ position:static; margin:0 0 -16px; }
   .equip-cena,.equip-cena:first-of-type{ position:relative; inset:auto; visibility:visible; display:flex; flex-direction:column; }
   .equip-texto{ display:contents; }
