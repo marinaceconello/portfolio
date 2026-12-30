@@ -7,7 +7,8 @@
 <link rel="preload" href="assets/Was%20BusstickNP.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=6">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/novo.css?v=99">
+<link rel="stylesheet" href="assets/novo.css?v=101">
+<link rel="preload" as="image" href="media/onda-clique.webp">
 <link rel="icon" href="favicon.ico?v=7" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png?v=7">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon/icon-192.png?v=7">
@@ -68,6 +69,21 @@
     document.fonts.load('100px WasBusstickNP','Portfolio').then(mostrar,mostrar);
     setTimeout(mostrar,4000); /* garantia caso a fonte falhe */
   } else mostrar();
+})();
+</script>
+<script>
+/* clique em qualquer lugar: um brilho em ondas se abre atrás dos textos. Só escala e opacidade, no máximo 4 por vez */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var home=document.querySelector('.home'), video=home.querySelector('.home-video'), vivas=[];
+  home.addEventListener('pointerdown',function(e){
+    if(e.button) return;
+    if(vivas.length>3) vivas.shift().remove();
+    var r=home.getBoundingClientRect(), o=document.createElement('span'); o.className='onda-clique';
+    o.style.left=(e.clientX-r.left)+'px'; o.style.top=(e.clientY-r.top)+'px'; o.style.setProperty('--g',Math.round(Math.random()*360)+'deg');
+    o.addEventListener('animationend',function(){ o.remove(); var i=vivas.indexOf(o); if(i>-1) vivas.splice(i,1); });
+    video.after(o); vivas.push(o);
+  });
 })();
 </script>
 </body>
