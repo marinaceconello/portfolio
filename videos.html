@@ -6,7 +6,7 @@
 <title>Vídeos | Marina Ceconello</title>
 <link rel="stylesheet" href="assets/fonts.css?v=6">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/novo.css?v=118">
+<link rel="stylesheet" href="assets/novo.css?v=120">
 <link rel="icon" href="favicon.ico?v=7" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png?v=7">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon/icon-192.png?v=7">
@@ -31,9 +31,9 @@
   <h2>Vídeos</h2>
   <p class="kicker">roteirização, gravação, direção e edição</p>
 
-  <p class="section-title">Meus equipamentos de captação</p>
   <div class="equip" id="equip">
     <div class="equip-palco">
+      <p class="section-title equip-titulo">Meus equipamentos de captação</p>
       <section class="equip-cena equip-fone" aria-label="Samsung Galaxy S25">
         <div class="equip-texto">
           <p class="equip-marca">Samsung</p>
@@ -214,7 +214,7 @@
 })();
 </script>
 <script>
-/* equipamentos: a tela fica parada enquanto a rolagem monta um equipamento por vez */
+/* equipamentos: no computador a tela fica parada e a rolagem monta um por vez; no celular ficam empilhados e cada um se monta ao aparecer */
 (function(){
   var eq=document.getElementById('equip'), palco=eq.querySelector('.equip-palco'), cenas=[].slice.call(eq.querySelectorAll('.equip-cena')), abas=[].slice.call(eq.querySelectorAll('.equip-abas button'));
   var fone=eq.querySelector('[data-celular]'), gimbal=eq.querySelector('[data-gimbal]'), mic=eq.querySelector('.equip-mic'), specs=eq.querySelector('.equip-specs'), q=null, rodando=false, contou=false, ANTES=.45;
@@ -222,7 +222,18 @@
   function suave(x){ x=lim(x); return x*x*(3-2*x); }
   function passo(){ return (eq.offsetHeight-palco.offsetHeight+innerHeight*ANTES)/3; }
   function contar(){ contou=true; specs.classList.add('ligado'); specs.querySelectorAll('[data-n]').forEach(function(el){ var n=+el.dataset.n, t0=performance.now(); (function f(t){ var k=lim((t-t0)/900); el.textContent=Math.round(n*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(f); })(t0); }); }
+  var pequeno=matchMedia('(max-width:1023px)');
+  function chega(el){ var c=el.getBoundingClientRect(); return lim((innerHeight*.95-c.top)/(innerHeight*.45+c.height*.5)); }
+  function empilhado(){
+    rodando=false; q=null;
+    cenas.forEach(function(c){ c.style.opacity=c.style.visibility=''; c.style.removeProperty('--z'); });
+    if(fone.progresso) fone.progresso(chega(fone.parentElement));
+    if(gimbal.progresso) gimbal.progresso(chega(gimbal.parentElement));
+    mic.style.setProperty('--m',(1-suave(chega(mic.querySelector('.equip-produto')))).toFixed(3));
+    if(!contou&&specs.getBoundingClientRect().top<innerHeight*.9) contar();
+  }
   function quadro(){
+    if(pequeno.matches) return empilhado();
     var alvo=Math.max(0,Math.min(3,(innerHeight*ANTES-eq.getBoundingClientRect().top)/passo()));
     q=q===null?alvo:q+(alvo-q)*.14; if(Math.abs(alvo-q)<.0006) q=alvo;
     cenas.forEach(function(c,i){
