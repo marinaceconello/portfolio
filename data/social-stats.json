@@ -3,10 +3,11 @@
   "fonte": "Instagram (valores copiados do portfólio; atualização diária pendente de conectar o Reportei)",
   "extras": {
     "videos_editados": {
-      "base_grupo_atlas": 180,
+      "base_grupo_atlas": 188,
       "howling_clickup": 134,
-      "total": 314,
+      "total": 322,
       "atualizado_em": "2026-12-30",
+      "base_detalhe": "vídeos finalizados na pasta do Grupo Atlas no Drive: 45 de 2024, 77 de 2025 e 66 de 2026, sem brutos, vinhetas finais e repetidos",
       "regra": "tarefas do ClickUp (workspace Howling) com a Marina como responsável, status postado, tag de vídeo (curto, longo ou cortes), sem tag freela e sem [Nome de outro editor] no título; 134 sem contar repetidas (137 com repetidas)"
     }
   },
