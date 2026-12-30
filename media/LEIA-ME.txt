@@ -12,6 +12,5 @@ design/
 social-media/    vídeos da aba Social Media, com posters/
 endomarketing/   fotos das campanhas
 geral/           ícones usados em mais de uma página
-sem-uso/         arquivos que nenhuma página usa hoje
 
 Se mudar um arquivo de nome ou de pasta, o caminho no código precisa mudar junto.

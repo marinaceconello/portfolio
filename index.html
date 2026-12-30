@@ -75,17 +75,17 @@
    Cada quadro é calculado em uma tela minúscula (72 px de altura) que o navegador amplia; sem clique, nada roda. */
 (function(){
   var home=document.querySelector('.home'), video=home.querySelector('.home-video'), cv=document.createElement('canvas'), c=cv.getContext('2d');
-  var W=0,H=72,img=null,ondas=[],rodando=false,DUR=3600;
+  var W=0,H=72,img=null,ondas=[],rodando=false,DUR=3600,SAI=900;
   cv.className='onda-luz'; cv.setAttribute('aria-hidden','true'); video.after(cv);
   function medir(){ W=Math.max(32,Math.min(192,Math.round(H*home.clientWidth/home.clientHeight))); cv.width=W; cv.height=H; img=c.createImageData(W,H); }
   function suave(x){ return x<=0?0:x>=1?1:x*x*(3-2*x); }
   function quadro(t){
-    ondas=ondas.filter(function(o){ return t-o.t<DUR; });
+    ondas=ondas.filter(function(o){ return t-o.t<DUR && !(o.fim && t-o.fim>=SAI); });
     var d=img.data, L=ondas.map(function(o){
       var k=Math.max(0,(t-o.t)/DUR), s=k*DUR/1000, ex=new Float32Array(H), ey=new Float32Array(W), i;
       for(i=0;i<H;i++) ex[i]=.13*Math.sin(i/H*5.1+s*1.5+o.f)+.07*Math.sin(i/H*10.7-s*2.1+o.f*2);     /* a borda e o miolo ondulam */
       for(i=0;i<W;i++) ey[i]=.13*Math.sin(i/H*4.3-s*1.3+o.f*1.7)+.07*Math.sin(i/H*9.1+s*1.9+o.f);
-      return {o:o,ex:ex,ey:ey,R:.02+(o.max+.5)*(1-Math.pow(1-k,2.2)),a:suave(k/.1)*(1-suave((k-.35)/.65)),s:s};
+      return {o:o,ex:ex,ey:ey,R:.02+(o.max+.5)*(1-Math.pow(1-k,2.2)),a:suave(k/.1)*(1-suave((k-.35)/.65))*(o.fim?1-suave((t-o.fim)/SAI):1),s:s};
     });
     for(var y=0,p=3;y<H;y++) for(var x=0;x<W;x++,p+=4){
       var a=0;
@@ -103,7 +103,9 @@
     if(e.button) return;
     if(!rodando) medir();
     var r=home.getBoundingClientRect(), x=(e.clientX-r.left)/r.height, y=(e.clientY-r.top)/r.height, w=r.width/r.height;
-    if(ondas.length>2) ondas.shift();
+    if(ondas.length>11) return;                                   /* limite de segurança para cliques muito rápidos */
+    var vivas=ondas.filter(function(o){ return !o.fim; });
+    if(vivas.length>2) vivas[0].fim=performance.now();            /* no máximo 3 cheias: a mais antiga sai com fade out */
     ondas.push({x:x,y:y,t:performance.now(),f:Math.random()*6.28,max:Math.hypot(Math.max(x,w-x),Math.max(y,1-y))});
     if(!rodando){ rodando=true; requestAnimationFrame(quadro); }
   });
