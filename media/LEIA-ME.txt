@@ -1,30 +1,17 @@
-Marina, é só colocar os arquivos aqui dentro com estes nomes exatos
-que eles aparecem sozinhos no site (sem precisar mexer no código):
+Onde fica cada mídia do site
 
-FOTO DE CAPA DA PÁGINA INICIAL
-  capa.jpg
+inicio/          vídeo de fundo da página inicial
+sobre-mim/       fotos, logos e certificados
+videos/          vídeos da aba Vídeos
+  posters/       imagem que aparece antes de cada vídeo carregar
+  captacao/      equipamentos de captação (microfone, celular e gimbal)
+design/
+  identidade-visual/   Taiken e Grupo Atlas
+  posts/               posts de cada perfil
+  materiais/           fotos do escritório; em recorte/, os materiais com fundo transparente
+social-media/    vídeos da aba Social Media, com posters/
+endomarketing/   fotos das campanhas
+geral/           ícones usados em mais de uma página
+sem-uso/         arquivos que nenhuma página usa hoje
 
-PÁGINA SOCIAL MEDIA
-  video-social-1.mp4   ("POV: você trabalha só com mulheres")
-  video-social-2.mp4   ("POV: única mulher")
-  video-social-3.mp4   ("POV: o patrão deu liberdade / laCreme")
-
-PÁGINA VÍDEO
-  video-institucional.mp4
-  video-reel.mp4
-
-PÁGINA 3D
-  modelo-3d-1.jpg   (ou troque a linha no HTML pra .mp4 se for um giro renderizado)
-  modelo-3d-2.jpg
-
-PÁGINA DESIGN
-  identidade-taiken.jpg
-  uniformes.jpg
-  peca-design.jpg
-
-Dicas rápidas:
-- Vídeos em .mp4, fotos em .jpg (funciona com .png também, só troque a extensão no HTML).
-- Pra vídeo, tenta manter o arquivo abaixo de 20-30MB pra carregar rápido.
-- A capa.jpg é a foto de fundo da página inicial, atrás do "Portfólio".
-  Se você não colocar nada, a página inicial continua limpa, só com o texto.
-- Pode apagar este arquivo quando terminar, ele é só um lembrete e não aparece pro visitante.
+Se mudar um arquivo de nome ou de pasta, o caminho no código precisa mudar junto.

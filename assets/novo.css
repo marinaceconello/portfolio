@@ -26,7 +26,7 @@
 /* ---------- HOME ---------- */
 .home{ position:relative; min-height:100vh; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; padding:128px 14.5vw 127px; }
 .home-video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
-.home > *:not(.home-video):not(.onda-clique){ position:relative; z-index:1; }
+.home > *:not(.home-video):not(.onda-luz){ position:relative; z-index:1; }
 .home-topo{ display:grid; grid-template-columns:1fr auto 1fr; align-items:center; }
 .home-topo .rotulo{ justify-self:start; }
 .home-topo .nome{ font-family:'LoveloBlack',sans-serif; font-style:normal; font-weight:400; font-size:var(--t-corpo); line-height:1; text-transform:uppercase; letter-spacing:-0.01em; }
@@ -396,6 +396,13 @@
 
 /* carrossel infinito dos vídeos (Social Media) */
 .carrossel-faixa{ overflow:hidden; margin-inline:calc(var(--margem) * -1); padding:16px 0 24px; }
+/* só no carrossel do computador: os vídeos somem aos poucos na cor do fundo, nas duas bordas */
+@media (min-width:768px) and (hover:hover){
+  .carrossel-faixa{ position:relative; }
+  .carrossel-faixa::before,.carrossel-faixa::after{ content:""; position:absolute; z-index:2; top:0; bottom:0; width:clamp(80px,11vw,208px); pointer-events:none; }
+  .carrossel-faixa::before{ left:0; background:linear-gradient(to right,#0A0016,rgba(10,0,22,0)); }
+  .carrossel-faixa::after{ right:0; background:linear-gradient(to left,#0A0016,rgba(10,0,22,0)); }
+}
 .carrossel-trilho{ display:flex; align-items:flex-start; width:max-content; animation:passar 150s linear infinite; }
 .carrossel-trilho.parado{ animation-play-state:paused; }
 .carrossel-faixa .reel-card{ flex:none; width:320px; margin-right:24px; }
@@ -475,11 +482,8 @@ a.ver-behance:hover{ text-decoration:underline; text-underline-offset:2px; }
 #post-zoom img{ cursor:default; }
 @media (max-width:767px){ .zoom-seta{ width:48px; height:48px; margin-top:-24px; } .zoom-seta.ant{ left:8px; } .zoom-seta.prox{ right:8px; } }
 
-/* Home: brilho em ondas no clique */
-.home > .onda-clique{ position:absolute; z-index:0; width:min(960px,150vw); aspect-ratio:1; pointer-events:none; background:url(../media/onda-clique.webp) center/100% 100% no-repeat; opacity:0; will-change:transform,opacity; animation:onda-clique 2.4s cubic-bezier(.16,.6,.3,1) both !important; }
-@keyframes onda-clique{ 0%{ transform:translate(-50%,-50%) rotate(var(--g)) scale(.08); opacity:0; } 18%{ opacity:.34; } 100%{ transform:translate(-50%,-50%) rotate(calc(var(--g) + 24deg)) scale(1); opacity:0; } }
-
-#posts .posts-perfil{ font-family:'GlacialIndifference',sans-serif; font-weight:400; }
+/* Home: onda de luz no clique (desenhada em baixa resolução e ampliada, por isso é leve e desfocada) */
+.home > .onda-luz{ position:absolute; inset:0; z-index:0; width:100%; height:100%; pointer-events:none; }
 
 /* Materiais recortados: item solto por cima de um quadrado de cor chapada, com o nome embaixo */
 .flutua-grid{ display:flex; flex-wrap:wrap; justify-content:center; gap:56px 32px; padding:16px 0 0; }

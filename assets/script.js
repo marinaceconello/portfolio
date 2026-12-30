@@ -17,7 +17,7 @@ const observador = new IntersectionObserver((entradas) => {
 document.querySelectorAll('.surge').forEach((el) => observador.observe(el));
 
 /* nomes dos arquivos: prefixo + número (com zeros à esquerda se precisar) + extensão */
-const EXTS = ['jpg', 'jpeg', 'png', 'webp'];
+const EXTS = ['png', 'jpg', 'jpeg', 'webp'];
 function caminho(prefixo, n, pad, ext){ return encodeURI(prefixo + String(n).padStart(pad, '0') + '.' + ext); }
 
 /* cor do X: olha o canto superior direito da imagem e escolhe escuro ou claro (igual aos certificados) */
